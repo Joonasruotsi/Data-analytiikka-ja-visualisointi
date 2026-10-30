@@ -1,0 +1,70 @@
+table Main_ID
+	lineageTag: c3c9e7ad-5099-4a2c-91a4-187e9660dc63
+
+	column 'Company name Latin alphabet'
+		dataType: string
+		lineageTag: 16b79d9f-e69e-4414-a3a2-6f6debd45994
+		summarizeBy: none
+		sourceColumn: Company name Latin alphabet
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BvD ID number'
+		dataType: string
+		lineageTag: 2a853a4f-80b9-402e-86c2-af925e58ef6f
+		summarizeBy: none
+		sourceColumn: BvD ID number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country ISO code'
+		dataType: string
+		lineageTag: 5d18a040-fed7-40e4-960d-f6be55689358
+		summarizeBy: none
+		sourceColumn: Country ISO code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NACE Rev. 2 code'
+		dataType: int64
+		formatString: 0
+		lineageTag: e37af959-723a-4636-8c9c-bc8f17c8a278
+		summarizeBy: none
+		sourceColumn: NACE Rev. 2 code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Consolidation code'
+		dataType: string
+		lineageTag: 0e86b0bf-1835-4aba-a1f4-071a71fba240
+		summarizeBy: none
+		sourceColumn: Consolidation code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ticker symbol'
+		dataType: string
+		lineageTag: 2c4c8d74-1581-4944-9a5a-76732cea7e23
+		summarizeBy: none
+		sourceColumn: Ticker symbol
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Main_ID = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataPath & "Main_ID_combined.xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Column1", type text}, {"Company name Latin alphabet", type text}, {"BvD ID number", type text}, {"Country ISO code", type text}, {"NACE Rev. 2, core code (4 digits)", Int64.Type}, {"Consolidation code", type text}, {"Ticker symbol", type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each true),
+				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows",{"Column1"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"NACE Rev. 2, core code (4 digits)", "NACE Rev. 2 code"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

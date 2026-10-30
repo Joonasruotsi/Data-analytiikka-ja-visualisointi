@@ -1,0 +1,35 @@
+table Country_Codes
+	lineageTag: 2814f3e1-6520-42be-bb9b-9578874578c6
+
+	column Country_name
+		dataType: string
+		lineageTag: a57ab96a-3177-468e-89c0-afe09af284e6
+		summarizeBy: none
+		sourceColumn: Country_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country_ISO_Code
+		dataType: string
+		lineageTag: 72608f4e-58e3-4b44-aed1-106026abcf2b
+		summarizeBy: none
+		sourceColumn: Country_ISO_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Country_Codes = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataPath & "Country_Codes.csv"),[Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"Name", type text}, {"Code", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type1",{{"Code", "Country_ISO_Code"}, {"Name", "Country_name"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

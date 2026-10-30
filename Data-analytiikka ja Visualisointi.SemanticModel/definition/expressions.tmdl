@@ -1,0 +1,7 @@
+expression DataPath = "C:\Users\Joona\OneDrive\Tiedostot\GitHub\Data-analytiikka-ja-visualisointi\Data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: dd333687-8413-47da-a89d-0d8b48d78119
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

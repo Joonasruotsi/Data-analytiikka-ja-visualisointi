@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Data-analytiikka ja Visualisointi"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bc737468-b328-45d4-a80e-9d128a6205d2"
+  }
+}

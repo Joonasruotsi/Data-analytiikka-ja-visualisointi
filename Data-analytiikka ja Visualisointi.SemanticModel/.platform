@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Data-analytiikka ja Visualisointi"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e14e93b0-15c7-4b28-8b0c-3e85118414ad"
+  }
+}

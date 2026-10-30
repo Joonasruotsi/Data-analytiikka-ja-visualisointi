@@ -1,0 +1,35 @@
+table Finance_ID
+	lineageTag: c12759d0-6992-40ee-8cbb-5057b12e3846
+
+	column 'BvD ID number'
+		dataType: string
+		lineageTag: ca0c2a0f-6c96-45ae-a45b-d71941d12a6b
+		summarizeBy: none
+		sourceColumn: BvD ID number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ticker symbol'
+		dataType: string
+		lineageTag: 65c1ab16-9bb5-440b-ba1f-0d5a4aa2877c
+		summarizeBy: none
+		sourceColumn: Ticker symbol
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Finance_ID = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataPath & "Finance_ID.xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Sheet1_Sheet,{{"Column1", type text}, {"Column2", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Column1", "BvD ID number"}, {"Column2", "Ticker symbol"}}),
+				    #"Removed Top Rows" = Table.Skip(#"Renamed Columns",1)
+				in
+				    #"Removed Top Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

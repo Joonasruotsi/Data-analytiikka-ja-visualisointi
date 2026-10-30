@@ -1,0 +1,44 @@
+relationship AutoDetected_68bb6622-1ad7-4a00-a672-7ea5366cb899
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Finance_ID.'BvD ID number'
+	toColumn: Main_ID.'BvD ID number'
+
+relationship AutoDetected_38095bd6-7e93-4563-8e36-2b151cd3406c
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Finance_ID.'BvD ID number'
+	toColumn: Operating_revenue.'BvD ID number'
+
+relationship AutoDetected_4202ac6a-bc2b-4ab9-8a03-2e89043e32f4
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Finance_ID.'BvD ID number'
+	toColumn: Total_assets.'BvD ID number'
+
+relationship AutoDetected_b0ea8d87-e300-4d52-a5c3-49f9a0dff65a
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Finance_ID.'BvD ID number'
+	toColumn: P/L_before_tax.'BvD ID number'
+
+relationship AutoDetected_965daa0b-27a5-4feb-9ae1-7cd76d9f68a5
+	fromColumn: Main_ID.'Country ISO code'
+	toColumn: Country_Codes.Country_ISO_Code
+
+relationship a9cf35f9-265a-fbdd-197c-1e31448737d7
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: GDP_2015-2026.Country_name
+	toColumn: Country_Codes.Country_name
+
+relationship AutoDetected_7fbdf6b7-b7da-4f08-86cb-5d88ae46bafd
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: GDP_growth_rate_2015-2025.Country_name
+	toColumn: Country_Codes.Country_name
+
+relationship dfa4280d-1a68-f58e-95b7-abce55e9ed49
+	fromColumn: Main_ID.'NACE Rev. 2 code'
+	toColumn: 'NACERev 2_EN'.'NACE Rev. 2 code'
+

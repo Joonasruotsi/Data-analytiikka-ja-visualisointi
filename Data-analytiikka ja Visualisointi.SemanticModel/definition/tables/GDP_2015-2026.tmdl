@@ -1,0 +1,141 @@
+table GDP_2015-2026
+	lineageTag: f34e2a59-d0c7-4c81-b0b0-88ea0f30e9fa
+
+	column Country_name
+		dataType: string
+		lineageTag: c69ed14f-c22d-44a7-9476-ecdea49ed386
+		summarizeBy: none
+		sourceColumn: Country_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 2015
+		dataType: double
+		lineageTag: 80a188e7-6dea-4d61-bc50-f93adf1a540d
+		summarizeBy: sum
+		sourceColumn: 2015
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 2016
+		dataType: double
+		lineageTag: dc8c80d4-2731-4e5e-abe2-3d5ff20480a4
+		summarizeBy: sum
+		sourceColumn: 2016
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 2017
+		dataType: double
+		lineageTag: 9a5309e4-3b90-4b28-beb9-41c7c0501b8e
+		summarizeBy: sum
+		sourceColumn: 2017
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 2018
+		dataType: double
+		lineageTag: f7d66fd2-11f5-4f2d-9269-4e19538968b1
+		summarizeBy: sum
+		sourceColumn: 2018
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 2019
+		dataType: double
+		lineageTag: 091ea1f1-1f68-41ff-825d-7805b4a4a115
+		summarizeBy: sum
+		sourceColumn: 2019
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 2020
+		dataType: double
+		lineageTag: c4e321de-1496-46b1-bf14-2b395900b4a1
+		summarizeBy: sum
+		sourceColumn: 2020
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 2021
+		dataType: double
+		lineageTag: 7ff19902-ab3f-4490-bf0b-4909ffbc2416
+		summarizeBy: sum
+		sourceColumn: 2021
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 2022
+		dataType: double
+		lineageTag: 1aaaedf5-ddee-4c36-85ee-8f37e05daae2
+		summarizeBy: sum
+		sourceColumn: 2022
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 2023
+		dataType: double
+		lineageTag: 31b79812-0faf-4429-81e9-eb7b26d0d730
+		summarizeBy: sum
+		sourceColumn: 2023
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 2024
+		dataType: double
+		lineageTag: e950a3e0-af8c-4868-ac16-4c8ae41f1ae2
+		summarizeBy: sum
+		sourceColumn: 2024
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 2025
+		dataType: string
+		lineageTag: 9809c876-9e47-4990-a07c-2b49a3fbf207
+		summarizeBy: none
+		sourceColumn: 2025
+
+		annotation SummarizationSetBy = Automatic
+
+	partition GDP_2015-2026 = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataPath & "GDP 2015-2026.xlsx"), null, true),
+				    #"Sheet 1_Sheet" = Source{[Item="Sheet 1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Sheet 1_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Data extracted on 28/10/2026 10:05:49 from [ESTAT]", type text}, {"Column2", type any}, {"Column3", type text}, {"Column4", type number}, {"Column5", type text}, {"Column6", type number}, {"Column7", type text}, {"Column8", type number}, {"Column9", type text}, {"Column10", type number}, {"Column11", type text}, {"Column12", type number}, {"Column13", type text}, {"Column14", type number}, {"Column15", type text}, {"Column16", type number}, {"Column17", type text}, {"Column18", type number}, {"Column19", type text}, {"Column20", type number}, {"Column21", type text}, {"Column22", type any}, {"Column23", type text}}),
+				    #"Removed Bottom Rows" = Table.RemoveLastN(#"Changed Type",7),
+				    #"Removed Top Rows" = Table.Skip(#"Removed Bottom Rows",7),
+				    #"Promoted Headers1" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers1",{{"TIME", type text}, {"2015", type number}, {"", type text}, {"2016", type number}, {"_1", type text}, {"2017", type number}, {"_2", type text}, {"2018", type number}, {"_3", type text}, {"2019", type number}, {"_4", type text}, {"2020", type number}, {"_5", type text}, {"2021", type number}, {"_6", type text}, {"2022", type number}, {"_7", type text}, {"2023", type number}, {"_8", type text}, {"2024", type number}, {"_9", type text}, {"2025", type any}, {"_10", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type1",{"", "_1", "_2", "_3", "_4", "_5", "_6", "_7", "_8", "_9", "_10"}),
+				    #"Removed Top Rows1" = Table.Skip(#"Removed Columns",1),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Top Rows1",{{"TIME", "Country_name"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

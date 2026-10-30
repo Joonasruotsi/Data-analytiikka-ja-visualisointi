@@ -1,0 +1,69 @@
+table 'NACERev 2_EN'
+	lineageTag: 7aa241b9-c805-4be9-ae19-9e7cda177725
+
+	column Ebene
+		dataType: int64
+		formatString: 0
+		lineageTag: ced7bc5f-e66f-4eb5-af54-19ad8e8a3019
+		summarizeBy: none
+		sourceColumn: Ebene
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EDV-Code.1'
+		dataType: string
+		lineageTag: 5979d31a-f09e-4f15-9eb7-92228fc249f3
+		summarizeBy: none
+		sourceColumn: EDV-Code.1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NACE Rev. 2 code'
+		dataType: string
+		lineageTag: cab04a23-77e5-4b3e-b88b-7b3fdd2f0473
+		summarizeBy: none
+		sourceColumn: NACE Rev. 2 code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Code
+		dataType: string
+		lineageTag: 8b6e5a60-f796-465d-a230-c17b2298235d
+		summarizeBy: none
+		sourceColumn: Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Titel
+		dataType: string
+		lineageTag: 1c81eebb-530e-4b14-861f-bc5a6b943b8a
+		summarizeBy: none
+		sourceColumn: Titel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kurztitel
+		dataType: string
+		lineageTag: 809925fe-28c8-424e-a747-7f232e1fdf12
+		summarizeBy: none
+		sourceColumn: Kurztitel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'NACERev 2_EN' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataPath & "NACERev.2_EN.csv"),[Delimiter=";", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Ebene", Int64.Type}, {"EDV-Code", type text}, {"Code", type text}, {"Titel", type text}, {"Kurztitel", type text}}),
+				    #"Split Column by Position" = Table.SplitColumn(#"Changed Type", "EDV-Code", Splitter.SplitTextByPositions({0, 1}, false), {"EDV-Code.1", "EDV-Code.2"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Split Column by Position",{{"EDV-Code.2", "NACE Rev. 2 code"}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns", each [#"NACE Rev. 2 code"] <> null and [#"NACE Rev. 2 code"] <> "")
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

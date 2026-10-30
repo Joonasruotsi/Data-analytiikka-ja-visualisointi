@@ -1,0 +1,125 @@
+table Operating_revenue
+	lineageTag: 3d7c9746-a70c-442b-9930-5e6224a81ad7
+
+	column 'Company name Latin alphabet'
+		dataType: string
+		lineageTag: ea8014f8-1f6b-4340-88fd-fdd980702916
+		summarizeBy: none
+		sourceColumn: Company name Latin alphabet
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BvD ID number'
+		dataType: string
+		lineageTag: 0203ef5b-0616-4c2b-92e2-d88bbfb055eb
+		summarizeBy: none
+		sourceColumn: BvD ID number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Operating revenue (Turnover) th EUR 2025'
+		dataType: string
+		lineageTag: 58dfe7bc-6a7a-4224-8466-e5ab84a45e9f
+		summarizeBy: none
+		sourceColumn: Operating revenue (Turnover) th EUR 2025
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Operating revenue (Turnover) th EUR 2024'
+		dataType: string
+		lineageTag: bf051200-2143-4eb0-a020-97feba24d262
+		summarizeBy: none
+		sourceColumn: Operating revenue (Turnover) th EUR 2024
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Operating revenue (Turnover) th EUR 2023'
+		dataType: string
+		lineageTag: 668d672e-41c2-4a87-b8df-05747b52d59f
+		summarizeBy: none
+		sourceColumn: Operating revenue (Turnover) th EUR 2023
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Operating revenue (Turnover) th EUR 2022'
+		dataType: string
+		lineageTag: f49af58b-5b8c-4762-9c57-59d796f5119c
+		summarizeBy: none
+		sourceColumn: Operating revenue (Turnover) th EUR 2022
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Operating revenue (Turnover) th EUR 2021'
+		dataType: string
+		lineageTag: 3084dad9-0ec0-4f3d-a7e9-8686c88f1d6f
+		summarizeBy: none
+		sourceColumn: Operating revenue (Turnover) th EUR 2021
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Operating revenue (Turnover) th EUR 2020'
+		dataType: string
+		lineageTag: 60c266c4-2977-4156-a67d-248720eefe74
+		summarizeBy: none
+		sourceColumn: Operating revenue (Turnover) th EUR 2020
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Operating revenue (Turnover) th EUR 2019'
+		dataType: string
+		lineageTag: 7319f240-6342-4565-a57d-7122e8ac136e
+		summarizeBy: none
+		sourceColumn: Operating revenue (Turnover) th EUR 2019
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Operating revenue (Turnover) th EUR 2018'
+		dataType: string
+		lineageTag: 3167ca9f-1f48-45e7-ad26-01abb2458ae7
+		summarizeBy: none
+		sourceColumn: Operating revenue (Turnover) th EUR 2018
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Operating revenue (Turnover) th EUR 2017'
+		dataType: string
+		lineageTag: d8c98f27-b9bc-4a08-9c81-7f1a11a64093
+		summarizeBy: none
+		sourceColumn: Operating revenue (Turnover) th EUR 2017
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Operating revenue (Turnover) th EUR 2016'
+		dataType: string
+		lineageTag: 3bdb69eb-a3cc-4020-b4c6-1c840b4479a0
+		summarizeBy: none
+		sourceColumn: Operating revenue (Turnover) th EUR 2016
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Operating revenue (Turnover) th EUR 2015'
+		dataType: string
+		lineageTag: e7e4fd87-a5f0-49c9-8f17-9187cf838b62
+		summarizeBy: none
+		sourceColumn: Operating revenue (Turnover) th EUR 2015
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Operating_revenue = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataPath & "Revenue_combined.xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Column1", type text}, {"Company name Latin alphabet", type text}, {"BvD ID number", type text}, {"Operating revenue (Turnover) th EUR 2025", type any}, {"Operating revenue (Turnover) th EUR 2024", type any}, {"Operating revenue (Turnover) th EUR 2023", type any}, {"Operating revenue (Turnover) th EUR 2022", type any}, {"Operating revenue (Turnover) th EUR 2021", type any}, {"Operating revenue (Turnover) th EUR 2020", type any}, {"Operating revenue (Turnover) th EUR 2019", type any}, {"Operating revenue (Turnover) th EUR 2018", type any}, {"Operating revenue (Turnover) th EUR 2017", type any}, {"Operating revenue (Turnover) th EUR 2016", type any}, {"Operating revenue (Turnover) th EUR 2015", type any}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type","n.a.",null,Replacer.ReplaceValue,{"Operating revenue (Turnover) th EUR 2025", "Operating revenue (Turnover) th EUR 2024", "Operating revenue (Turnover) th EUR 2023", "Operating revenue (Turnover) th EUR 2022", "Operating revenue (Turnover) th EUR 2021", "Operating revenue (Turnover) th EUR 2020", "Operating revenue (Turnover) th EUR 2019", "Operating revenue (Turnover) th EUR 2018", "Operating revenue (Turnover) th EUR 2017", "Operating revenue (Turnover) th EUR 2016", "Operating revenue (Turnover) th EUR 2015"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Replaced Value",{"Column1"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Removed Columns","n.a.",null,Replacer.ReplaceValue,{"Company name Latin alphabet", "BvD ID number"})
+				in
+				    #"Replaced Value1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
