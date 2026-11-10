@@ -5,3 +5,11 @@ expression DataPath = "C:\Users\Joona\OneDrive\Tiedostot\GitHub\Data-analytiikka
 
 	annotation PBI_ResultType = Text
 
+/// Markku
+expression DataPath1 = "C:\Users\aahma\OneDrive\Tiedostot\GitHub\Data-analytiikka-ja-visualisointi" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 323b9965-246e-4b95-8c49-5f4188eeb7f5
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
