@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["Main_ID","Operating_revenue","Total_assets","P/L_before_tax","DataPath","Finance_ID","GDP_2015-2026","Country_Codes","GDP_growth_rate_2015-2025","NACERev 2_EN","DataPath1"]
+annotation PBI_QueryOrder = ["Main_ID","Operating_revenue","Total_assets","P/L_before_tax","DataPath","Finance_ID","GDP_2015-2026","Country_Codes","GDP_growth_rate_2015-2025","NACERev 2_EN","DataPath Markku","Datapath_Joonas","DataPath Pyry","DataPath Aaro"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
