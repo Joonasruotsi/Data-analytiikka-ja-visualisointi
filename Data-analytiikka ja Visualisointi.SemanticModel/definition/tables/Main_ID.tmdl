@@ -52,9 +52,11 @@ table Main_ID
 
 	partition Main_ID = m
 		mode: import
-		source =
+		source = ```
 				let
-				    Source = Excel.Workbook(File.Contents(DataPath & "Main_ID_combined.xlsx"), null, true),
+				    Source = 
+				                    try Excel.Workbook(File.Contents(DataPath & "Main_ID_combined.xlsx"), null, true)
+				        otherwise   try Excel.Workbook(File.Contents(DataPath1 & "Main_ID_combined.xlsx"), null, true),
 				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Column1", type text}, {"Company name Latin alphabet", type text}, {"BvD ID number", type text}, {"Country ISO code", type text}, {"NACE Rev. 2, core code (4 digits)", Int64.Type}, {"Consolidation code", type text}, {"Ticker symbol", type text}}),
@@ -63,6 +65,7 @@ table Main_ID
 				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"NACE Rev. 2, core code (4 digits)", "NACE Rev. 2 code"}})
 				in
 				    #"Renamed Columns"
+				```
 
 	annotation PBI_NavigationStepName = Navigation
 
