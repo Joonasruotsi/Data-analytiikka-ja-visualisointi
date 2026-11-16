@@ -56,7 +56,9 @@ table Main_ID
 				let
 				    Source = 
 				                    try Excel.Workbook(File.Contents(DataPath & "Main_ID_combined.xlsx"), null, true)
-				        otherwise   try Excel.Workbook(File.Contents(#"DataPath Markku" & "Main_ID_combined.xlsx"), null, true),
+				        otherwise   try Excel.Workbook(File.Contents(#"DataPath Markku" & "Main_ID_combined.xlsx"), null, true)
+				        otherwise try Excel.Workbook(File.Contents(#"DataPath Pyry" & "Main_ID_combined.xlsx"), null, true)
+				        otherwise Excel.Workbook(File.Contents(#"DataPath Aaro" & "Main_ID_combined.xlsx"), null, true),
 				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Column1", type text}, {"Company name Latin alphabet", type text}, {"BvD ID number", type text}, {"Country ISO code", type text}, {"NACE Rev. 2, core code (4 digits)", Int64.Type}, {"Consolidation code", type text}, {"Ticker symbol", type text}}),

@@ -21,7 +21,13 @@ table Country_Codes
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataPath & "Country_Codes.csv"),[Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    FileContent =
+				        try Binary.Buffer(File.Contents(DataPath & "Country_Codes.csv"))
+				        otherwise try Binary.Buffer(File.Contents(#"DataPath Markku" & "Country_Codes.csv"))
+				        otherwise try Binary.Buffer(File.Contents(#"DataPath Pyry" & "Country_Codes.csv"))
+				        otherwise Binary.Buffer(File.Contents(#"DataPath Aaro" & "Country_Codes.csv")),
+				    Source =
+				        Csv.Document(FileContent, [Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}}),
 				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
 				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"Name", type text}, {"Code", type text}}),

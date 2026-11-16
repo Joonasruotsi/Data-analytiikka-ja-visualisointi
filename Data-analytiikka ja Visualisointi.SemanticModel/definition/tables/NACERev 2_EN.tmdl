@@ -54,7 +54,13 @@ table 'NACERev 2_EN'
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataPath & "NACERev.2_EN.csv"),[Delimiter=";", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    FileContent =
+				        try Binary.Buffer(File.Contents(DataPath & "NACERev.2_EN.csv"))
+				        otherwise try Binary.Buffer(File.Contents(#"DataPath Markku" & "NACERev.2_EN.csv"))
+				        otherwise try Binary.Buffer(File.Contents(#"DataPath Pyry" & "NACERev.2_EN.csv"))
+				        otherwise Binary.Buffer(File.Contents(#"DataPath Aaro" & "NACERev.2_EN.csv")),
+				    Source =
+				        Csv.Document(FileContent, [Delimiter=";", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Ebene", Int64.Type}, {"EDV-Code", type text}, {"Code", type text}, {"Titel", type text}, {"Kurztitel", type text}}),
 				    #"Split Column by Position" = Table.SplitColumn(#"Changed Type", "EDV-Code", Splitter.SplitTextByPositions({0, 1}, false), {"EDV-Code.1", "EDV-Code.2"}),

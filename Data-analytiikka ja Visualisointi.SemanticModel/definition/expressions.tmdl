@@ -20,7 +20,7 @@ expression Datapath_Joonas = "C:\Users\Joona\OneDrive\Tiedostot\GitHub\Data-anal
 
 	annotation PBI_ResultType = Text
 
-expression 'DataPath Pyry' = "x" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression 'DataPath Pyry' = "C:\Users\pyrym\OneDrive\Documents\GitHub\Data-analytiikka-ja-visualisointi\Data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 3b5c4941-a2ff-46b7-9e88-cf5fd70acb27
 
 	annotation PBI_NavigationStepName = Navigation
@@ -29,4 +29,8 @@ expression 'DataPath Pyry' = "x" meta [IsParameterQuery=true, Type="Text", IsPar
 
 expression 'DataPath Aaro' = "x" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 197838b1-a948-48f3-9e13-cc4a092e37eb
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
 

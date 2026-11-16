@@ -109,7 +109,11 @@ table P/L_before_tax
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents(DataPath & "Profit or Loss_combined.xlsx"), null, true),
+				    Source =
+				        try Excel.Workbook(File.Contents(DataPath & "Profit or Loss_combined.xlsx"), null, true)
+				        otherwise try Excel.Workbook(File.Contents(#"DataPath Markku" & "Profit or Loss_combined.xlsx"), null, true)
+				        otherwise try Excel.Workbook(File.Contents(#"DataPath Pyry" & "Profit or Loss_combined.xlsx"), null, true)
+				        otherwise Excel.Workbook(File.Contents(#"DataPath Aaro" & "Profit or Loss_combined.xlsx"), null, true),
 				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Column1", type text}, {"Company name Latin alphabet", type text}, {"BvD ID number", type text}, {"P/L before tax th EUR 2024", type any}, {"P/L before tax th EUR 2025", type any}, {"P/L before tax th EUR 2023", type any}, {"P/L before tax th EUR 2022", type any}, {"P/L before tax th EUR 2021", type any}, {"P/L before tax th EUR 2020", type any}, {"P/L before tax th EUR 2019", type any}, {"P/L before tax th EUR 2018", type any}, {"P/L before tax th EUR 2017", type any}, {"P/L before tax th EUR 2016", type any}, {"P/L before tax th EUR 2015", type any}}),

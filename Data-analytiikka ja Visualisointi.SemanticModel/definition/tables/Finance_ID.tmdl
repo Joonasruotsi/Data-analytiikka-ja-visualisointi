@@ -21,7 +21,11 @@ table Finance_ID
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents(DataPath & "Finance_ID.xlsx"), null, true),
+				    Source =
+				        try Excel.Workbook(File.Contents(DataPath & "Finance_ID.xlsx"), null, true)
+				        otherwise try Excel.Workbook(File.Contents(#"DataPath Markku" & "Finance_ID.xlsx"), null, true)
+				        otherwise try Excel.Workbook(File.Contents(#"DataPath Pyry" & "Finance_ID.xlsx"), null, true)
+				        otherwise Excel.Workbook(File.Contents(#"DataPath Aaro" & "Finance_ID.xlsx"), null, true),
 				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(Sheet1_Sheet,{{"Column1", type text}, {"Column2", type text}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Column1", "BvD ID number"}, {"Column2", "Ticker symbol"}}),
