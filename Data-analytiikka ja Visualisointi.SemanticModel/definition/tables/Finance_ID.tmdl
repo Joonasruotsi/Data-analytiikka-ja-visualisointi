@@ -1,7 +1,7 @@
 table Finance_ID
 	lineageTag: c12759d0-6992-40ee-8cbb-5057b12e3846
 
-	measure Revenue = SUM(Operating_revenue[Operating_revenue])
+	measure Revenue = SUM(Operating_revenue[Operating_revenue(eur)])
 		formatString: 0
 		lineageTag: 9384064e-8e97-4caf-bf82-e3c7822efad3
 
@@ -9,8 +9,27 @@ table Finance_ID
 		formatString: 0
 		lineageTag: 1fadcc14-f925-4cdb-b66f-93077804b1ca
 
-	measure 'Pre-tax Margin %' = DIVIDE([Profit before Tax],[Revenue]) * 100
+	measure 'Pre-tax Margin(%)(excluding companies with negative and 0 revenue)' = ```
+			
+			VAR ValidCompanies=
+			    FILTER(
+			        VALUES(Main_ID[BvD ID number]),
+			        [Revenue]  > 0
+			            && NOT ISBLANK([Profit before Tax])
+			    )
+			RETURN
+			        DIVIDE(
+			            SUMX(ValidCompanies, [Profit before Tax]),
+			            SUMX(ValidCompanies, [Revenue])
+			        )*100
+			    
+			```
 		lineageTag: 9d1c5a8a-1118-4d72-ab3d-c149953f2cfe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Pretaxpercentage = DIVIDE([Profit before Tax], [Revenue])*100
+		lineageTag: eabef141-63d5-4dec-876a-72c01a1c97c6
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 

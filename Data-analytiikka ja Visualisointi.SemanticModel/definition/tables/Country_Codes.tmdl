@@ -1,6 +1,10 @@
 table Country_Codes
 	lineageTag: 2814f3e1-6520-42be-bb9b-9578874578c6
 
+	measure 'Company count' = COUNTROWS('Main_ID')
+		formatString: 0
+		lineageTag: 136c5954-fad3-4169-88b7-a74f8f5356f4
+
 	column Country_name
 		dataType: string
 		lineageTag: a57ab96a-3177-468e-89c0-afe09af284e6

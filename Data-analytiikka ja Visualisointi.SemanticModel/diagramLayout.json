@@ -5,7 +5,7 @@
       "ordinal": 0,
       "scrollPosition": {
         "x": 0,
-        "y": 863.708617273662
+        "y": 796.97448534835394
       },
       "nodes": [
         {
@@ -175,7 +175,7 @@
             "height": 200,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 13
         }
       ],
       "name": "All tables",
