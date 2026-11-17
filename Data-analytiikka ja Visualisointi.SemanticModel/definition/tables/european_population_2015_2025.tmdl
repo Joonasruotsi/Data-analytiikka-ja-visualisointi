@@ -1,0 +1,56 @@
+table european_population_2015_2025
+	lineageTag: 2cc3d870-85bd-42dd-806a-b9d66cc251d3
+
+	column country
+		dataType: string
+		lineageTag: c6b9e603-f204-4577-bf79-6f6ae116f6f4
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso2
+		dataType: string
+		lineageTag: 41effc76-16f5-483e-9b18-bda5aa7a8648
+		summarizeBy: none
+		sourceColumn: iso2
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 215edb75-c629-4925-888e-b4d285df3e63
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column population
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f9865de-fd9b-4de0-9ce8-9934337dd792
+		summarizeBy: sum
+		sourceColumn: population
+
+		annotation SummarizationSetBy = Automatic
+
+	partition european_population_2015_2025 = m
+		mode: import
+		source =
+				let
+				    FileContent =
+				        try Binary.Buffer(File.Contents(DataPath & "european_population_2015_2025.csv"))
+				        otherwise try Binary.Buffer(File.Contents(#"DataPath Markku" & "european_population_2015_2025.csv"))
+				        otherwise try Binary.Buffer(File.Contents(#"DataPath Pyry" & "european_population_2015_2025.csv"))
+				        otherwise Binary.Buffer(File.Contents(#"DataPath Aaro" & "european_population_2015_2025.csv")),
+				    #"Imported CSV" = Csv.Document(FileContent,[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"country", type text}, {"iso2", type text}, {"year", Int64.Type}, {"population", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

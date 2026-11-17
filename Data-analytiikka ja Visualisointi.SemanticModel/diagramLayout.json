@@ -5,13 +5,13 @@
       "ordinal": 0,
       "scrollPosition": {
         "x": 0,
-        "y": 796.97448534835394
+        "y": 1615.5185647352498
       },
       "nodes": [
         {
           "location": {
             "x": 850.43601584582575,
-            "y": 1267.9828308734241
+            "y": 2537.8509259613274
           },
           "nodeIndex": "Main_ID",
           "nodeLineageTag": "c3c9e7ad-5099-4a2c-91a4-187e9660dc63",
@@ -24,7 +24,7 @@
         {
           "location": {
             "x": 505.45982482623583,
-            "y": 1819.8289785749848
+            "y": 3089.6970736628882
           },
           "nodeIndex": "Operating_revenue",
           "nodeLineageTag": "3d7c9746-a70c-442b-9930-5e6224a81ad7",
@@ -37,7 +37,7 @@
         {
           "location": {
             "x": 834.00805824792769,
-            "y": 1821.4840446780863
+            "y": 3091.3521397659897
           },
           "nodeIndex": "Total_assets",
           "nodeLineageTag": "3f00170a-5881-46d5-a096-40748d83e24f",
@@ -50,7 +50,7 @@
         {
           "location": {
             "x": 1174.6606796246238,
-            "y": 1828.4849593108529
+            "y": 3098.3530543987563
           },
           "nodeIndex": "P/L_before_tax",
           "nodeLineageTag": "1323385d-f8d0-4dc4-ae6b-a03aa10106d9",
@@ -63,7 +63,7 @@
         {
           "location": {
             "x": 846.49157774104083,
-            "y": 1581.2505294642442
+            "y": 2851.1186245521476
           },
           "nodeIndex": "Finance_ID",
           "nodeLineageTag": "c12759d0-6992-40ee-8cbb-5057b12e3846",
@@ -76,7 +76,7 @@
         {
           "location": {
             "x": 1468.7168455693234,
-            "y": 1466.8733155356649
+            "y": 2736.7414106235683
           },
           "nodeIndex": "GDP_2015-2026",
           "nodeLineageTag": "f34e2a59-d0c7-4c81-b0b0-88ea0f30e9fa",
@@ -89,7 +89,7 @@
         {
           "location": {
             "x": 1188.7335324438873,
-            "y": 1331.0414351256231
+            "y": 2600.9095302135265
           },
           "nodeIndex": "Country_Codes",
           "nodeLineageTag": "2814f3e1-6520-42be-bb9b-9578874578c6",
@@ -102,7 +102,7 @@
         {
           "location": {
             "x": 1478.2673038748233,
-            "y": 1015.8944760703225
+            "y": 2285.7625711582259
           },
           "nodeIndex": "GDP_growth_rate_2015-2025",
           "nodeLineageTag": "200b447e-74c1-4a15-a33b-7af4db2ae754",
@@ -115,7 +115,7 @@
         {
           "location": {
             "x": 456.43601584582569,
-            "y": 1278.7798049162711
+            "y": 2548.6479000041745
           },
           "nodeIndex": "NACERev 2_EN",
           "nodeLineageTag": "7aa241b9-c805-4be9-ae19-9e7cda177725",
@@ -128,7 +128,7 @@
         {
           "location": {
             "x": 1530.2672886160342,
-            "y": 1847.6822428318073
+            "y": 3117.5503379197107
           },
           "nodeIndex": "Stock_closing_Q",
           "nodeLineageTag": "63525793-0ac2-437b-aea7-c24936132790",
@@ -141,7 +141,7 @@
         {
           "location": {
             "x": 1859.8228293366558,
-            "y": 1843.8603584259135
+            "y": 3113.7284535138169
           },
           "nodeIndex": "Stock_market_cap",
           "nodeLineageTag": "c9acf7a9-1fea-40c1-9c56-20934f7d7bef",
@@ -154,7 +154,7 @@
         {
           "location": {
             "x": 532.70385177427409,
-            "y": 2208.0073745808095
+            "y": 3477.8754696687129
           },
           "nodeIndex": "Years",
           "nodeLineageTag": "565169cf-6963-4bca-b16c-fd1726c72da9",
@@ -167,7 +167,7 @@
         {
           "location": {
             "x": 1661.6318031923192,
-            "y": 2257.8951480450146
+            "y": 3527.7632431329175
           },
           "nodeIndex": "DATES",
           "nodeLineageTag": "ac31eb2b-784c-4feb-b6d0-ec7196015b5c",
@@ -176,10 +176,23 @@
             "width": 234
           },
           "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 1763.431099823229,
+            "y": 2592.3366271556688
+          },
+          "nodeIndex": "european_population_2015_2025",
+          "nodeLineageTag": "2cc3d870-85bd-42dd-806a-b9d66cc251d3",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",
-      "zoomValue": 69.889313929107516,
+      "zoomValue": 39.450695702325589,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

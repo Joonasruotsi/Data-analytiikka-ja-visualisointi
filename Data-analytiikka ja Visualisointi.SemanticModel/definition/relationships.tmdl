@@ -75,3 +75,7 @@ relationship cb2dca06-2a1a-b942-a34f-178d08029b2c
 	fromColumn: Stock_market_cap.Date
 	toColumn: DATES.Date
 
+relationship AutoDetected_b7e3788e-ced3-4912-8567-c3274cd86e77
+	fromColumn: european_population_2015_2025.country
+	toColumn: Country_Codes.Country_name
+

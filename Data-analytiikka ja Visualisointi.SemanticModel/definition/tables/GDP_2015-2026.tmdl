@@ -19,18 +19,48 @@ table GDP_2015-2026
 		annotation SummarizationSetBy = Automatic
 
 	column GDP_Meur
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: ddd711e0-142f-430e-8f0a-777d0a8ad8e0
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: GDP_Meur
 
 		annotation SummarizationSetBy = Automatic
 
 	column GDP_eur
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: 0691803c-d6dd-43b8-96f6-a78ac323276d
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: GDP_eur
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GDP group' = ```
+			
+			VAR g = 
+			VAR pop = LOOKUPVALUE(
+			    'european_population_2015_2025'[population],
+			    european_population_2015_2025[country], 'GDP_2015-2026'[Country_name],
+			    european_population_2015_2025[year], 'GDP_2015-2026'[Year]
+			    )
+			    RETURN
+			        DIVIDE('GDP_2015-2026'[GDP_eur], pop)
+			
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(g), "No data",
+			        g < 15000, "1: Under 15k€",
+			        g < 25000, "2: 15k€–25k€",
+			        g < 35000, "3: 25k€–35k€",
+			        g < 50000, "4: 35k€–50k€",
+			        g < 75000, "5: 50k€–75k€",
+			        "6: Over 75k€"
+			    )
+			```
+		lineageTag: ab029e20-e0b8-49cf-bcb4-65fd58663fd8
+		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 
@@ -58,9 +88,10 @@ table GDP_2015-2026
 				  #"Changed column type" = Table.TransformColumnTypes(#"Renamed columns 1", {{"Year", Int64.Type}}),
 				  #"Renamed columns 2" = Table.RenameColumns(#"Changed column type", {{"Value", "GDP_Meur"}}),
 				  #"Added custom" = Table.AddColumn(#"Renamed columns 2", "GDP_eur", each if [GDP_Meur] = "n.a." then null
-				else Number.From([GDP_Meur])* 1000000)
+				else Number.From([GDP_Meur])* 1000000),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added custom",{{"GDP_eur", Int64.Type}, {"GDP_Meur", Int64.Type}})
 				in
-				    #"Added custom"
+				    #"Changed Type2"
 
 	annotation PBI_NavigationStepName = Navigation
 

@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["Main_ID","Operating_revenue","Total_assets","P/L_before_tax","DataPath","Finance_ID","GDP_2015-2026","Country_Codes","GDP_growth_rate_2015-2025","NACERev 2_EN","DataPath Markku","Datapath_Joonas","DataPath Pyry","DataPath Aaro","Stock_closing_Q","Stock_market_cap"]
+annotation PBI_QueryOrder = ["Main_ID","Operating_revenue","Total_assets","P/L_before_tax","DataPath","Finance_ID","GDP_2015-2026","Country_Codes","GDP_growth_rate_2015-2025","NACERev 2_EN","DataPath Markku","Datapath_Joonas","DataPath Pyry","DataPath Aaro","Stock_closing_Q","Stock_market_cap","european_population_2015_2025"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -28,6 +28,7 @@ ref table DateTableTemplate_b3efdf36-7f87-4511-8acb-c1afe4160fd0
 ref table Years
 ref table DATES
 ref table LocalDateTable_41b5f7f5-9d61-4dd3-9f17-7fc6bd0d6f26
+ref table european_population_2015_2025
 
 ref cultureInfo en-US
 
