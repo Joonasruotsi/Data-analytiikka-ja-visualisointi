@@ -42,3 +42,15 @@ relationship dfa4280d-1a68-f58e-95b7-abce55e9ed49
 	fromColumn: Main_ID.'NACE Rev. 2 code'
 	toColumn: 'NACERev 2_EN'.'NACE Rev. 2 code'
 
+relationship 84d52813-2890-e9ab-3173-a8838c1297fb
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Stock_closing_Q.'BvD ID number'
+	toColumn: Finance_ID.'BvD ID number'
+
+relationship bb427ef6-6c03-3a2f-1813-7ed40b5bd84d
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Stock_market_cap.'BvD ID number'
+	toColumn: Finance_ID.'BvD ID number'
+

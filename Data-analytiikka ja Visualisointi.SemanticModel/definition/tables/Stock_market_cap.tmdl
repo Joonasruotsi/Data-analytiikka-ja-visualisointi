@@ -1,0 +1,391 @@
+table Stock_market_cap
+	lineageTag: c9acf7a9-1fea-40c1-9c56-20934f7d7bef
+
+	column 'BvD ID number'
+		dataType: string
+		lineageTag: d760626c-b555-4d57-a267-3922c7a748cf
+		summarizeBy: none
+		sourceColumn: BvD ID number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ticker symbol'
+		dataType: string
+		lineageTag: 5b323bef-5fa0-4848-9918-ad99a627bead
+		summarizeBy: none
+		sourceColumn: Ticker symbol
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - March th EUR 2025'
+		dataType: string
+		lineageTag: 60b19345-0afd-481c-be86-983ebaf8fe9e
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - March th EUR 2025
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - March th EUR 2024'
+		dataType: string
+		lineageTag: 15a5aa3a-14b1-4df2-8052-c02c76fc53d7
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - March th EUR 2024
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - March th EUR 2023'
+		dataType: string
+		lineageTag: dd295b9c-3e52-4b01-9b1a-f5df5e035911
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - March th EUR 2023
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - March th EUR 2022'
+		dataType: string
+		lineageTag: e0886b78-3c8a-4008-b5a9-8776f39c4abf
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - March th EUR 2022
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - March th EUR 2021'
+		dataType: string
+		lineageTag: 3246de58-b356-4268-9a3b-a3306d90cd3d
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - March th EUR 2021
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - March th EUR 2020'
+		dataType: string
+		lineageTag: fafc5fc0-9bb9-4bb5-9a1a-43429036311b
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - March th EUR 2020
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - March th EUR 2019'
+		dataType: string
+		lineageTag: 269e79d6-34f2-4b90-8d87-9f916624ce38
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - March th EUR 2019
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - March th EUR 2018'
+		dataType: string
+		lineageTag: 2a79bbe2-c88c-4939-80de-e21e2aa86afb
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - March th EUR 2018
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - March th EUR 2017'
+		dataType: string
+		lineageTag: dc3c2be0-7982-4377-ab20-39a6e50c0a84
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - March th EUR 2017
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - March th EUR 2016'
+		dataType: string
+		lineageTag: e5fcf38c-665b-4aaa-a542-f2c64fe0e27f
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - March th EUR 2016
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - March th EUR 2015'
+		dataType: string
+		lineageTag: d5442b6f-d96e-49ad-a2da-8e137b9f5be3
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - March th EUR 2015
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - June th EUR 2025'
+		dataType: string
+		lineageTag: 34971ad2-2ef0-49b7-91fe-0e8a9d96d014
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - June th EUR 2025
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - June th EUR 2024'
+		dataType: string
+		lineageTag: 65a98a45-569e-498c-bbfe-af596854acca
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - June th EUR 2024
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - June th EUR 2023'
+		dataType: string
+		lineageTag: 2ad6a140-40f5-4049-80f8-96ad912f7561
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - June th EUR 2023
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - June th EUR 2022'
+		dataType: string
+		lineageTag: 7d7f988c-15aa-48a6-a225-6effec591ae3
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - June th EUR 2022
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - June th EUR 2021'
+		dataType: string
+		lineageTag: 89055f3b-901f-41d3-b5e0-29bb30b5d372
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - June th EUR 2021
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - June th EUR 2020'
+		dataType: string
+		lineageTag: a3357796-7ef9-4809-8009-5c863a3c858a
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - June th EUR 2020
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - June th EUR 2019'
+		dataType: string
+		lineageTag: d23e1cdc-cec3-4a76-becd-e3c6bd22adbb
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - June th EUR 2019
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - June th EUR 2018'
+		dataType: string
+		lineageTag: 46bd7132-a86e-4877-9f69-72016c2b81b6
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - June th EUR 2018
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - June th EUR 2017'
+		dataType: string
+		lineageTag: d9eaf893-dc9f-4002-8673-a56f8dfc5857
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - June th EUR 2017
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - June th EUR 2016'
+		dataType: string
+		lineageTag: 1e63d1aa-a35f-4f6d-be89-e4f775b0a172
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - June th EUR 2016
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - June th EUR 2015'
+		dataType: string
+		lineageTag: dd82971e-3b70-4025-82e5-edbdaffdf5e6
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - June th EUR 2015
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - September th EUR 2025'
+		dataType: string
+		lineageTag: 4da0424c-e598-4067-8520-f195cb3979c2
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - September th EUR 2025
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - September th EUR 2024'
+		dataType: string
+		lineageTag: 3238ce02-5cb0-46e5-8344-c737ef8a702a
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - September th EUR 2024
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - September th EUR 2023'
+		dataType: string
+		lineageTag: 5f1933c1-15a9-462c-984c-2251fb26219e
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - September th EUR 2023
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - September th EUR 2022'
+		dataType: string
+		lineageTag: 346cb375-bc1d-4c74-b84f-73cda6979c34
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - September th EUR 2022
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - September th EUR 2021'
+		dataType: string
+		lineageTag: 48de0938-36a1-47ea-983e-c3da8d5fb524
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - September th EUR 2021
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - September th EUR 2020'
+		dataType: string
+		lineageTag: 4aa48a7a-d0c1-4849-b553-dc37d740dd46
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - September th EUR 2020
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - September th EUR 2019'
+		dataType: string
+		lineageTag: 2e27b91d-ef62-476c-9b1e-5e7dcab17c98
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - September th EUR 2019
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - September th EUR 2018'
+		dataType: string
+		lineageTag: 8ceccfbf-477b-44bf-9362-26f5f35415f5
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - September th EUR 2018
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - September th EUR 2017'
+		dataType: string
+		lineageTag: fbe0701f-af9f-4bd8-9efe-7cb443a4b956
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - September th EUR 2017
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - September th EUR 2016'
+		dataType: string
+		lineageTag: 02f968b0-649b-4b2a-b533-fb474f66a7c9
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - September th EUR 2016
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - September th EUR 2015'
+		dataType: string
+		lineageTag: 586663cc-9126-46cd-8b91-fe0455aa391a
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - September th EUR 2015
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - December th EUR 2025'
+		dataType: string
+		lineageTag: ce85887f-bb1f-4e72-af3c-d75c915710a5
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - December th EUR 2025
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - December th EUR 2024'
+		dataType: string
+		lineageTag: 9fd0e909-3bc5-4213-a4ea-c4cc7da4302c
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - December th EUR 2024
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - December th EUR 2023'
+		dataType: string
+		lineageTag: 7baca7ce-cf84-404b-b225-2671b0037e6f
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - December th EUR 2023
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - December th EUR 2022'
+		dataType: string
+		lineageTag: 20696f74-7da3-49cf-b18c-b0eba403a215
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - December th EUR 2022
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - December th EUR 2021'
+		dataType: string
+		lineageTag: 76f4d045-a1f0-4abc-9281-023f20c32085
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - December th EUR 2021
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - December th EUR 2020'
+		dataType: string
+		lineageTag: a365ec6a-1b80-463c-adb9-59b9c1ef85b0
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - December th EUR 2020
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - December th EUR 2019'
+		dataType: string
+		lineageTag: 2931aacd-228f-47ab-b09b-4e5970030c00
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - December th EUR 2019
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - December th EUR 2018'
+		dataType: string
+		lineageTag: 25f134f3-ce83-485c-bbf9-5e24b92b53ec
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - December th EUR 2018
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - December th EUR 2017'
+		dataType: string
+		lineageTag: fcf7da71-9d64-4473-b039-0c8f4405a094
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - December th EUR 2017
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - December th EUR 2016'
+		dataType: string
+		lineageTag: 778d7268-b9ba-4e0a-b567-e625f2737970
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - December th EUR 2016
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly - Market Capitalisation - December th EUR 2015'
+		dataType: string
+		lineageTag: 8a0e8f71-1c12-425b-803d-2ec8b744d67e
+		summarizeBy: none
+		sourceColumn: Monthly - Market Capitalisation - December th EUR 2015
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Stock_market_cap = m
+		mode: import
+		source = ```
+				let
+				    Source = 
+				                    try Excel.Workbook(File.Contents(DataPath & "Stock_market_cap_2.xlsx"), null, true)
+				        otherwise   try Excel.Workbook(File.Contents(#"DataPath Markku" & "Stock_market_cap_2.xlsx"), null, true)
+				        otherwise try Excel.Workbook(File.Contents(#"DataPath Pyry" & "Stock_market_cap_2.xlsx"), null, true)
+				        otherwise Excel.Workbook(File.Contents(#"DataPath Aaro" & "Stock_market_cap_2.xlsx"), null, true),
+				    Results_Sheet = Source{[Item="Results",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Results_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"BvD ID number", type text}, {"Ticker symbol", type text}, {"Monthly - Market Capitalisation - March th EUR 2025", type any}, {"Monthly - Market Capitalisation - March th EUR 2024", type any}, {"Monthly - Market Capitalisation - March th EUR 2023", type any}, {"Monthly - Market Capitalisation - March th EUR 2022", type any}, {"Monthly - Market Capitalisation - March th EUR 2021", type any}, {"Monthly - Market Capitalisation - March th EUR 2020", type any}, {"Monthly - Market Capitalisation - March th EUR 2019", type any}, {"Monthly - Market Capitalisation - March th EUR 2018", type any}, {"Monthly - Market Capitalisation - March th EUR 2017", type any}, {"Monthly - Market Capitalisation - March th EUR 2016", type any}, {"Monthly - Market Capitalisation - March th EUR 2015", type any}, {"Monthly - Market Capitalisation - June th EUR 2025", type any}, {"Monthly - Market Capitalisation - June th EUR 2024", type any}, {"Monthly - Market Capitalisation - June th EUR 2023", type any}, {"Monthly - Market Capitalisation - June th EUR 2022", type any}, {"Monthly - Market Capitalisation - June th EUR 2021", type any}, {"Monthly - Market Capitalisation - June th EUR 2020", type any}, {"Monthly - Market Capitalisation - June th EUR 2019", type any}, {"Monthly - Market Capitalisation - June th EUR 2018", type any}, {"Monthly - Market Capitalisation - June th EUR 2017", type any}, {"Monthly - Market Capitalisation - June th EUR 2016", type any}, {"Monthly - Market Capitalisation - June th EUR 2015", type any}, {"Monthly - Market Capitalisation - September th EUR 2025", type any}, {"Monthly - Market Capitalisation - September th EUR 2024", type any}, {"Monthly - Market Capitalisation - September th EUR 2023", type any}, {"Monthly - Market Capitalisation - September th EUR 2022", type any}, {"Monthly - Market Capitalisation - September th EUR 2021", type any}, {"Monthly - Market Capitalisation - September th EUR 2020", type any}, {"Monthly - Market Capitalisation - September th EUR 2019", type any}, {"Monthly - Market Capitalisation - September th EUR 2018", type any}, {"Monthly - Market Capitalisation - September th EUR 2017", type any}, {"Monthly - Market Capitalisation - September th EUR 2016", type any}, {"Monthly - Market Capitalisation - September th EUR 2015", type any}, {"Monthly - Market Capitalisation - December th EUR 2025", type any}, {"Monthly - Market Capitalisation - December th EUR 2024", type any}, {"Monthly - Market Capitalisation - December th EUR 2023", type any}, {"Monthly - Market Capitalisation - December th EUR 2022", type any}, {"Monthly - Market Capitalisation - December th EUR 2021", type any}, {"Monthly - Market Capitalisation - December th EUR 2020", type any}, {"Monthly - Market Capitalisation - December th EUR 2019", type any}, {"Monthly - Market Capitalisation - December th EUR 2018", type any}, {"Monthly - Market Capitalisation - December th EUR 2017", type any}, {"Monthly - Market Capitalisation - December th EUR 2016", type any}, {"Monthly - Market Capitalisation - December th EUR 2015", type any}})
+				in
+				    #"Changed Type"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
