@@ -42,11 +42,6 @@ table Stock_market_cap
 		summarizeBy: none
 		sourceColumn: Date
 
-		variation Variation
-			isDefault
-			relationship: d9e6a134-cd9e-47e4-b637-fb314849ec24
-			defaultHierarchy: LocalDateTable_949c72d2-23c3-496c-81db-f1f728691f1a.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date

@@ -1,0 +1,47 @@
+table DATES
+	lineageTag: ac31eb2b-784c-4feb-b6d0-ec7196015b5c
+
+	column Date
+		formatString: General Date
+		lineageTag: a17abc9d-4140-490f-b956-08e9c74db746
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 25dbdb1a-556f-4f4f-9d6e-ed2388857334
+			defaultHierarchy: LocalDateTable_41b5f7f5-9d61-4dd3-9f17-7fc6bd0d6f26.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 37b35fbc-ddc4-4f13-9ac5-acd8339c939a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 7b75c491-a283-4153-b066-afb4edd52f41
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DATES = calculated
+		mode: import
+		source = ```
+				
+				    ADDCOLUMNS(
+				        CALENDAR(DATE(2015,1,1),DATE(2025,12,31)),
+				        "Year", YEAR ( [Date]),
+				        "Quarter", "Q" & QUARTER([Date])
+				    )
+				```
+
+	annotation PBI_Id = d6e717bacd5942499d1f900fc746fcc4
+

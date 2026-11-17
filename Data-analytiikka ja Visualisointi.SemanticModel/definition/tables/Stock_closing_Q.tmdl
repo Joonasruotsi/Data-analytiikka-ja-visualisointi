@@ -42,11 +42,6 @@ table Stock_closing_Q
 		summarizeBy: none
 		sourceColumn: Date
 
-		variation Variation
-			isDefault
-			relationship: 5b2b3fed-e7dc-4083-a6de-c25c2a81f108
-			defaultHierarchy: LocalDateTable_76181db8-40dc-4fd6-9e1f-3d5cc20fa04e.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date

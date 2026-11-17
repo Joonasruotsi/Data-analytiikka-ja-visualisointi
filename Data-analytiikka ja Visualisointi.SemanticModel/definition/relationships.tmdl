@@ -47,13 +47,31 @@ relationship 25da2987-a1bd-fd56-1c47-49874cba6944
 	fromColumn: Operating_revenue.'BvD ID number'
 	toColumn: Finance_ID.'BvD ID number'
 
-relationship 5b2b3fed-e7dc-4083-a6de-c25c2a81f108
-	joinOnDateBehavior: datePartOnly
-	fromColumn: Stock_closing_Q.Date
-	toColumn: LocalDateTable_76181db8-40dc-4fd6-9e1f-3d5cc20fa04e.Date
+relationship 849459fd-5537-eac8-7004-f85f612e63cf
+	fromColumn: Operating_revenue.Year
+	toColumn: Years.Year
 
-relationship d9e6a134-cd9e-47e4-b637-fb314849ec24
+relationship 6052be60-2531-a1d7-c668-d8299e160e6a
+	isActive: false
+	fromColumn: Total_assets.Year
+	toColumn: Years.Year
+
+relationship 41086790-9672-1f81-bcdc-759bbb1c46d0
+	isActive: false
+	fromColumn: P/L_before_tax.Year
+	toColumn: Years.Year
+
+relationship 25dbdb1a-556f-4f4f-9d6e-ed2388857334
 	joinOnDateBehavior: datePartOnly
+	fromColumn: DATES.Date
+	toColumn: LocalDateTable_41b5f7f5-9d61-4dd3-9f17-7fc6bd0d6f26.Date
+
+relationship 48350f50-1756-5226-13c5-dd83e96637b1
+	fromColumn: Stock_closing_Q.Date
+	toColumn: DATES.Date
+
+relationship cb2dca06-2a1a-b942-a34f-178d08029b2c
+	isActive: false
 	fromColumn: Stock_market_cap.Date
-	toColumn: LocalDateTable_949c72d2-23c3-496c-81db-f1f728691f1a.Date
+	toColumn: DATES.Date
 

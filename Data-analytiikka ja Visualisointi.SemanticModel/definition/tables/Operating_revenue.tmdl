@@ -21,7 +21,7 @@ table Operating_revenue
 		dataType: int64
 		formatString: 0
 		lineageTag: cc49fad3-0fcf-45ae-aa27-dd02fe818f14
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Year
 
 		annotation SummarizationSetBy = Automatic

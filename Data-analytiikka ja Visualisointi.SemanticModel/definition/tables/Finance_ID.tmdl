@@ -1,6 +1,19 @@
 table Finance_ID
 	lineageTag: c12759d0-6992-40ee-8cbb-5057b12e3846
 
+	measure Revenue = SUM(Operating_revenue[Operating_revenue])
+		formatString: 0
+		lineageTag: 9384064e-8e97-4caf-bf82-e3c7822efad3
+
+	measure 'Profit before Tax' = SUM('P/L_before_tax'[P/L_before_tax])
+		formatString: 0
+		lineageTag: 1fadcc14-f925-4cdb-b66f-93077804b1ca
+
+	measure 'Pre-tax Margin %' = DIVIDE([Profit before Tax],[Revenue]) * 100
+		lineageTag: 9d1c5a8a-1118-4d72-ab3d-c149953f2cfe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column 'BvD ID number'
 		dataType: string
 		lineageTag: ca0c2a0f-6c96-45ae-a45b-d71941d12a6b
