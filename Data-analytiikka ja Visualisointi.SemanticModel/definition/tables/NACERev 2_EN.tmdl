@@ -50,6 +50,14 @@ table 'NACERev 2_EN'
 
 		annotation SummarizationSetBy = Automatic
 
+	column Industry
+		dataType: string
+		lineageTag: d70fcb0c-89e1-45db-8af0-4992530f0904
+		summarizeBy: none
+		sourceColumn: Industry
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'NACERev 2_EN' = m
 		mode: import
 		source =
@@ -65,9 +73,37 @@ table 'NACERev 2_EN'
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Ebene", Int64.Type}, {"EDV-Code", type text}, {"Code", type text}, {"Titel", type text}, {"Kurztitel", type text}}),
 				    #"Split Column by Position" = Table.SplitColumn(#"Changed Type", "EDV-Code", Splitter.SplitTextByPositions({0, 1}, false), {"EDV-Code.1", "EDV-Code.2"}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Split Column by Position",{{"EDV-Code.2", "NACE Rev. 2 code"}}),
-				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns", each [#"NACE Rev. 2 code"] <> null and [#"NACE Rev. 2 code"] <> "")
+				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns", each ([NACE Rev. 2 code] <> "")),
+				  #"Added custom" = Table.AddColumn(#"Filtered Rows", "Industry", each let
+				    IndustryNames = [
+				        A = "Agriculture, forestry and fishing",
+				        B = "Mining and quarrying",
+				        C = "Manufacturing",
+				        D = "Electricity, gas, steam and air conditioning supply",
+				        E = "Water supply; sewerage, waste management and remediation activities",
+				        F = "Construction",
+				        G = "Wholesale and retail trade; repair of motor vehicles and motorcycles",
+				        H = "Transportation and storage",
+				        I = "Accommodation and food service activities",
+				        J = "Information and communication",
+				        K = "Financial and insurance activities",
+				        L = "Real estate activities",
+				        M = "Professional, scientific and technical activities",
+				        N = "Administrative and support service activities",
+				        O = "Public administration and defence; compulsory social security",
+				        P = "Education",
+				        Q = "Human health and social work activities",
+				        R = "Arts, entertainment and recreation",
+				        S = "Other service activities",
+				        T = "Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use",
+				        U = "Activities of extraterritorial organisations and bodies"
+				    ],
+				    Section = if [#"EDV-Code.1"] = null then ""
+				              else Text.Upper(Text.Trim(Text.From([#"EDV-Code.1"])))
 				in
-				    #"Filtered Rows"
+				    Record.FieldOrDefault(IndustryNames, Section, null))
+				in
+				    #"Added custom"
 
 	annotation PBI_NavigationStepName = Navigation
 

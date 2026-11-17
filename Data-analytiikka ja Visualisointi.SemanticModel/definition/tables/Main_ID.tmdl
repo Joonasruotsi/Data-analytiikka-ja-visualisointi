@@ -26,8 +26,7 @@ table Main_ID
 		annotation SummarizationSetBy = Automatic
 
 	column 'NACE Rev. 2 code'
-		dataType: int64
-		formatString: 0
+		dataType: string
 		lineageTag: e37af959-723a-4636-8c9c-bc8f17c8a278
 		summarizeBy: none
 		sourceColumn: NACE Rev. 2 code
@@ -61,12 +60,12 @@ table Main_ID
 				        otherwise Excel.Workbook(File.Contents(#"DataPath Aaro" & "Main_ID_combined.xlsx"), null, true),
 				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Column1", type text}, {"Company name Latin alphabet", type text}, {"BvD ID number", type text}, {"Country ISO code", type text}, {"NACE Rev. 2, core code (4 digits)", Int64.Type}, {"Consolidation code", type text}, {"Ticker symbol", type text}}),
-				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each true),
+				    #"Filtered Rows" = Table.SelectRows(#"Promoted Headers", each true),
 				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows",{"Column1"}),
-				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"NACE Rev. 2, core code (4 digits)", "NACE Rev. 2 code"}})
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"NACE Rev. 2, core code (4 digits)", "NACE Rev. 2 code"}}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Renamed Columns", {{"NACE Rev. 2 code", type text}})
 				in
-				    #"Renamed Columns"
+				    #"Changed column type"
 				```
 
 	annotation PBI_NavigationStepName = Navigation
