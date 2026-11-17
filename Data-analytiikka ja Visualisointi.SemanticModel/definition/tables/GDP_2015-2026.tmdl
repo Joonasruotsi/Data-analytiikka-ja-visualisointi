@@ -9,111 +9,28 @@ table GDP_2015-2026
 
 		annotation SummarizationSetBy = Automatic
 
-	column 2015
-		dataType: double
-		lineageTag: 80a188e7-6dea-4d61-bc50-f93adf1a540d
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: b35ee99d-902c-4baf-be1a-0640bf4dec66
 		summarizeBy: sum
-		sourceColumn: 2015
+		sourceColumn: Year
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 2016
-		dataType: double
-		lineageTag: dc8c80d4-2731-4e5e-abe2-3d5ff20480a4
-		summarizeBy: sum
-		sourceColumn: 2016
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 2017
-		dataType: double
-		lineageTag: 9a5309e4-3b90-4b28-beb9-41c7c0501b8e
-		summarizeBy: sum
-		sourceColumn: 2017
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 2018
-		dataType: double
-		lineageTag: f7d66fd2-11f5-4f2d-9269-4e19538968b1
-		summarizeBy: sum
-		sourceColumn: 2018
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 2019
-		dataType: double
-		lineageTag: 091ea1f1-1f68-41ff-825d-7805b4a4a115
-		summarizeBy: sum
-		sourceColumn: 2019
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 2020
-		dataType: double
-		lineageTag: c4e321de-1496-46b1-bf14-2b395900b4a1
-		summarizeBy: sum
-		sourceColumn: 2020
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 2021
-		dataType: double
-		lineageTag: 7ff19902-ab3f-4490-bf0b-4909ffbc2416
-		summarizeBy: sum
-		sourceColumn: 2021
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 2022
-		dataType: double
-		lineageTag: 1aaaedf5-ddee-4c36-85ee-8f37e05daae2
-		summarizeBy: sum
-		sourceColumn: 2022
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 2023
-		dataType: double
-		lineageTag: 31b79812-0faf-4429-81e9-eb7b26d0d730
-		summarizeBy: sum
-		sourceColumn: 2023
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 2024
-		dataType: double
-		lineageTag: e950a3e0-af8c-4868-ac16-4c8ae41f1ae2
-		summarizeBy: sum
-		sourceColumn: 2024
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 2025
+	column GDP_Meur
 		dataType: string
-		lineageTag: 9809c876-9e47-4990-a07c-2b49a3fbf207
+		lineageTag: ddd711e0-142f-430e-8f0a-777d0a8ad8e0
 		summarizeBy: none
-		sourceColumn: 2025
+		sourceColumn: GDP_Meur
+
+		annotation SummarizationSetBy = Automatic
+
+	column GDP_eur
+		dataType: string
+		lineageTag: 0691803c-d6dd-43b8-96f6-a78ac323276d
+		summarizeBy: none
+		sourceColumn: GDP_eur
 
 		annotation SummarizationSetBy = Automatic
 
@@ -135,9 +52,15 @@ table GDP_2015-2026
 				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers1",{{"TIME", type text}, {"2015", type number}, {"", type text}, {"2016", type number}, {"_1", type text}, {"2017", type number}, {"_2", type text}, {"2018", type number}, {"_3", type text}, {"2019", type number}, {"_4", type text}, {"2020", type number}, {"_5", type text}, {"2021", type number}, {"_6", type text}, {"2022", type number}, {"_7", type text}, {"2023", type number}, {"_8", type text}, {"2024", type number}, {"_9", type text}, {"2025", type any}, {"_10", type text}}),
 				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type1",{"", "_1", "_2", "_3", "_4", "_5", "_6", "_7", "_8", "_9", "_10"}),
 				    #"Removed Top Rows1" = Table.Skip(#"Removed Columns",1),
-				    #"Renamed Columns" = Table.RenameColumns(#"Removed Top Rows1",{{"TIME", "Country_name"}})
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Top Rows1",{{"TIME", "Country_name"}}),
+				  #"Unpivoted other columns" = Table.UnpivotOtherColumns(#"Renamed Columns", {"Country_name"}, "Attribute", "Value"),
+				  #"Renamed columns 1" = Table.RenameColumns(#"Unpivoted other columns", {{"Attribute", "Year"}}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Renamed columns 1", {{"Year", Int64.Type}}),
+				  #"Renamed columns 2" = Table.RenameColumns(#"Changed column type", {{"Value", "GDP_Meur"}}),
+				  #"Added custom" = Table.AddColumn(#"Renamed columns 2", "GDP_eur", each if [GDP_Meur] = "n.a." then null
+				else Number.From([GDP_Meur])* 1000000)
 				in
-				    #"Renamed Columns"
+				    #"Added custom"
 
 	annotation PBI_NavigationStepName = Navigation
 

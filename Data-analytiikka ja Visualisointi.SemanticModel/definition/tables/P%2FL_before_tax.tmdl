@@ -17,91 +17,28 @@ table P/L_before_tax
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'P/L before tax th EUR 2024'
+	column Year
 		dataType: string
-		lineageTag: 0aa632e5-7044-47c9-9379-91e8f9a1f3f0
+		lineageTag: a5bf17b2-2249-429a-8d3c-5498b82a9c98
 		summarizeBy: none
-		sourceColumn: P/L before tax th EUR 2024
+		sourceColumn: Year
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'P/L before tax th EUR 2025'
+	column P/L_before_tax_k_eur
 		dataType: string
-		lineageTag: 91c5d317-7202-405c-aeba-822e166b0f1a
+		lineageTag: 9ec61250-f80d-4c44-885e-a032207bd65e
 		summarizeBy: none
-		sourceColumn: P/L before tax th EUR 2025
+		sourceColumn: P/L_before_tax_k_eur
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'P/L before tax th EUR 2023'
-		dataType: string
-		lineageTag: a7109afd-374d-4ce4-8121-a1e56ab6b692
-		summarizeBy: none
-		sourceColumn: P/L before tax th EUR 2023
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'P/L before tax th EUR 2022'
-		dataType: string
-		lineageTag: d47a9ae8-0217-480f-bdd2-44e2183c7a2f
-		summarizeBy: none
-		sourceColumn: P/L before tax th EUR 2022
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'P/L before tax th EUR 2021'
-		dataType: string
-		lineageTag: 75af2954-77a3-4725-ad64-7248312eea05
-		summarizeBy: none
-		sourceColumn: P/L before tax th EUR 2021
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'P/L before tax th EUR 2020'
-		dataType: string
-		lineageTag: f00a51fb-0c72-4bed-bb5e-606efb8aa046
-		summarizeBy: none
-		sourceColumn: P/L before tax th EUR 2020
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'P/L before tax th EUR 2019'
-		dataType: string
-		lineageTag: 32e77e94-48f6-4f2c-9b1b-2f8a9b9bf0c1
-		summarizeBy: none
-		sourceColumn: P/L before tax th EUR 2019
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'P/L before tax th EUR 2018'
-		dataType: string
-		lineageTag: ed4ad715-8036-4568-b97e-d34bc773044a
-		summarizeBy: none
-		sourceColumn: P/L before tax th EUR 2018
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'P/L before tax th EUR 2017'
-		dataType: string
-		lineageTag: 20501b70-f446-468e-a1ce-b531d6742802
-		summarizeBy: none
-		sourceColumn: P/L before tax th EUR 2017
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'P/L before tax th EUR 2016'
-		dataType: string
-		lineageTag: 986ded2a-2a22-4851-bed1-9ed72a2dc691
-		summarizeBy: none
-		sourceColumn: P/L before tax th EUR 2016
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'P/L before tax th EUR 2015'
-		dataType: string
-		lineageTag: e45fdd8c-840f-4889-b311-dd9f837ae829
-		summarizeBy: none
-		sourceColumn: P/L before tax th EUR 2015
+	column P/L_before_tax
+		dataType: int64
+		formatString: 0
+		lineageTag: a4b8a3d4-3518-4a62-8eb0-e1c7b3fd2bd4
+		summarizeBy: sum
+		sourceColumn: P/L_before_tax
 
 		annotation SummarizationSetBy = Automatic
 
@@ -118,9 +55,17 @@ table P/L_before_tax
 				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Column1", type text}, {"Company name Latin alphabet", type text}, {"BvD ID number", type text}, {"P/L before tax th EUR 2024", type any}, {"P/L before tax th EUR 2025", type any}, {"P/L before tax th EUR 2023", type any}, {"P/L before tax th EUR 2022", type any}, {"P/L before tax th EUR 2021", type any}, {"P/L before tax th EUR 2020", type any}, {"P/L before tax th EUR 2019", type any}, {"P/L before tax th EUR 2018", type any}, {"P/L before tax th EUR 2017", type any}, {"P/L before tax th EUR 2016", type any}, {"P/L before tax th EUR 2015", type any}}),
 				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"}),
-				    #"Replaced Value" = Table.ReplaceValue(#"Removed Columns","n.a.",null,Replacer.ReplaceValue,{"Company name Latin alphabet", "BvD ID number", "P/L before tax th EUR 2024", "P/L before tax th EUR 2025", "P/L before tax th EUR 2023", "P/L before tax th EUR 2022", "P/L before tax th EUR 2021", "P/L before tax th EUR 2020", "P/L before tax th EUR 2019", "P/L before tax th EUR 2018", "P/L before tax th EUR 2017", "P/L before tax th EUR 2016", "P/L before tax th EUR 2015"})
+				    #"Replaced Value" = Table.ReplaceValue(#"Removed Columns","n.a.",null,Replacer.ReplaceValue,{"Company name Latin alphabet", "BvD ID number", "P/L before tax th EUR 2024", "P/L before tax th EUR 2025", "P/L before tax th EUR 2023", "P/L before tax th EUR 2022", "P/L before tax th EUR 2021", "P/L before tax th EUR 2020", "P/L before tax th EUR 2019", "P/L before tax th EUR 2018", "P/L before tax th EUR 2017", "P/L before tax th EUR 2016", "P/L before tax th EUR 2015"}),
+				  #"Unpivoted other columns" = Table.UnpivotOtherColumns(#"Replaced Value", {"Company name Latin alphabet", "BvD ID number"}, "Attribute", "Value"),
+				  #"Renamed columns" = Table.RenameColumns(#"Unpivoted other columns", {{"Attribute", "Year"}}),
+				  #"Extracted last characters" = Table.TransformColumns(#"Renamed columns", {{"Year", each Text.End(_, 4), type text}}),
+				  #"Renamed columns 1" = Table.RenameColumns(#"Extracted last characters", {{"Value", "P/L_before_tax_k_eur"}}),
+				  #"Added custom" = Table.AddColumn(#"Renamed columns 1", "Custom", each if [#"P/L_before_tax_k_eur"] = "n.a." then null
+				else Number.From([#"P/L_before_tax_k_eur"]) * 1000),
+				  #"Renamed columns 2" = Table.RenameColumns(#"Added custom", {{"Custom", "P/L_before_tax"}}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Renamed columns 2", {{"P/L_before_tax", Int64.Type}})
 				in
-				    #"Replaced Value"
+				    #"Changed column type"
 
 	annotation PBI_NavigationStepName = Navigation
 

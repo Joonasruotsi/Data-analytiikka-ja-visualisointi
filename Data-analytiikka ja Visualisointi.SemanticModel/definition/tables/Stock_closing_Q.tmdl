@@ -17,357 +17,39 @@ table Stock_closing_Q
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Monthly - Closing price - March EUR 2025'
+	column Attribute
 		dataType: string
-		lineageTag: 3c22cc55-e426-4b7d-87a1-77d331b8cdc3
+		lineageTag: 24417848-6d18-4056-89eb-450c08ef5053
 		summarizeBy: none
-		sourceColumn: Monthly - Closing price - March EUR 2025
+		sourceColumn: Attribute
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Monthly - Closing price - March EUR 2024'
-		dataType: string
-		lineageTag: 8b7353e9-7e45-4467-9ff8-43500c3d4ddf
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - March EUR 2024
+	column Value
+		dataType: double
+		lineageTag: 6f86bab4-7fcf-4e4f-b4c8-b8d83fc254f2
+		summarizeBy: sum
+		sourceColumn: Value
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Monthly - Closing price - March EUR 2023'
-		dataType: string
-		lineageTag: e6584885-215b-488d-a9d9-c61befa9e96a
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aa35351b-1d3a-41d6-bdc1-59d0a88dcbbf
 		summarizeBy: none
-		sourceColumn: Monthly - Closing price - March EUR 2023
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 5b2b3fed-e7dc-4083-a6de-c25c2a81f108
+			defaultHierarchy: LocalDateTable_76181db8-40dc-4fd6-9e1f-3d5cc20fa04e.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Monthly - Closing price - March EUR 2022'
-		dataType: string
-		lineageTag: 45341640-0ef5-4f9c-a3cc-48ff2f1ae5df
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - March EUR 2022
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - March EUR 2021'
-		dataType: string
-		lineageTag: 6acab304-a156-4b69-927f-eafe706da6f2
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - March EUR 2021
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - March EUR 2020'
-		dataType: string
-		lineageTag: 86bc188e-a847-49f0-ba3e-99250dcb8a59
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - March EUR 2020
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - March EUR 2019'
-		dataType: string
-		lineageTag: 4d0f1419-0883-4b82-afce-866f4a07313d
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - March EUR 2019
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - March EUR 2018'
-		dataType: string
-		lineageTag: f73ceccc-969d-4314-825d-aa6ed7918d19
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - March EUR 2018
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - March EUR 2017'
-		dataType: string
-		lineageTag: 354b5e69-fe86-4585-8ac9-6d19f764b604
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - March EUR 2017
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - March EUR 2016'
-		dataType: string
-		lineageTag: 15d4fce7-3ba8-4d07-b39d-11bca4decda2
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - March EUR 2016
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - March EUR 2015'
-		dataType: string
-		lineageTag: 7a8f3039-2786-4cbe-979d-7f117a32a3ff
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - March EUR 2015
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - June EUR 2025'
-		dataType: string
-		lineageTag: 1dee03da-e86d-4d70-af57-7cd0d723fb53
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - June EUR 2025
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - June EUR 2024'
-		dataType: string
-		lineageTag: 52472bed-5ce7-46a7-aeba-089228041a73
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - June EUR 2024
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - June EUR 2023'
-		dataType: string
-		lineageTag: 5592d2d0-478c-4b7d-8031-d225c97c499e
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - June EUR 2023
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - June EUR 2022'
-		dataType: string
-		lineageTag: b8357263-9a5e-441c-8bac-bc24b741ce12
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - June EUR 2022
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - June EUR 2021'
-		dataType: string
-		lineageTag: bee3cc1a-7eee-43e5-a77f-c20a22d60657
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - June EUR 2021
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - June EUR 2020'
-		dataType: string
-		lineageTag: 562d12dd-b76d-4822-baca-0b4ce5f8e7f3
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - June EUR 2020
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - June EUR 2019'
-		dataType: string
-		lineageTag: 0f28a588-55d2-4f14-81a5-ab925d82cbc2
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - June EUR 2019
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - June EUR 2018'
-		dataType: string
-		lineageTag: fca1ee62-5193-44c2-bbee-9319f91b380c
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - June EUR 2018
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - June EUR 2017'
-		dataType: string
-		lineageTag: c39a2b1b-14e5-45ae-92a1-1416c1862afd
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - June EUR 2017
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - June EUR 2016'
-		dataType: string
-		lineageTag: dd21c793-bfd5-4439-84ff-02f141abc838
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - June EUR 2016
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - June EUR 2015'
-		dataType: string
-		lineageTag: d724257f-5a80-4faa-991e-47771f189339
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - June EUR 2015
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - September EUR 2025'
-		dataType: string
-		lineageTag: b2727ea0-9bea-422d-891e-06f111cbb4ed
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - September EUR 2025
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - September EUR 2024'
-		dataType: string
-		lineageTag: d34a9f64-e1b3-4abc-a6a9-8906251b4036
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - September EUR 2024
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - September EUR 2023'
-		dataType: string
-		lineageTag: 32f77b4d-5407-458e-81b7-fc549d86d2dc
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - September EUR 2023
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - September EUR 2022'
-		dataType: string
-		lineageTag: ab0d521c-3c09-4a61-9c66-0e5d24722a7a
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - September EUR 2022
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - September EUR 2021'
-		dataType: string
-		lineageTag: fb2d7339-d54f-41a1-a9a4-cfe445e039dc
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - September EUR 2021
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - September EUR 2020'
-		dataType: string
-		lineageTag: bdc8a366-3579-4c02-aa58-5e4dd9022e67
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - September EUR 2020
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - September EUR 2019'
-		dataType: string
-		lineageTag: 3ba79677-6ac9-4547-b221-3d6e006e7d2b
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - September EUR 2019
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - September EUR 2018'
-		dataType: string
-		lineageTag: 09a36561-4529-4a36-8034-fe562690cbe5
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - September EUR 2018
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - September EUR 2017'
-		dataType: string
-		lineageTag: 6af4a5e7-d08c-4ca3-b84e-0d570657d2d0
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - September EUR 2017
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - September EUR 2016'
-		dataType: string
-		lineageTag: a290a74c-9a8b-4a73-89a6-ace6e5c44ea4
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - September EUR 2016
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - September EUR 2015'
-		dataType: string
-		lineageTag: b3a33b5f-22e3-4735-ba57-3e9dd76b8403
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - September EUR 2015
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - December EUR 2025'
-		dataType: string
-		lineageTag: 2adf7189-c0ed-4797-bb4f-c057b09f46ca
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - December EUR 2025
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - December EUR 2024'
-		dataType: string
-		lineageTag: 4d5bb769-2119-45ca-83a7-d37d73f3f939
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - December EUR 2024
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - December EUR 2023'
-		dataType: string
-		lineageTag: 25b90147-e5b0-4f5d-b1b0-17338c7fef35
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - December EUR 2023
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - December EUR 2022'
-		dataType: string
-		lineageTag: 88a7be8f-ba74-467c-b284-20e0f0d57c5c
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - December EUR 2022
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - December EUR 2021'
-		dataType: string
-		lineageTag: 42c4bb8c-b7e3-46d8-a584-20b565f5fa8c
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - December EUR 2021
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - December EUR 2020'
-		dataType: string
-		lineageTag: 2fa99478-4e19-41c1-98fe-daee64f57027
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - December EUR 2020
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - December EUR 2019'
-		dataType: string
-		lineageTag: c711adf1-3a2e-478b-be4d-57d6639d28ef
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - December EUR 2019
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - December EUR 2018'
-		dataType: string
-		lineageTag: 52e31895-cbc5-4c34-9cf4-ec479caef408
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - December EUR 2018
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - December EUR 2017'
-		dataType: string
-		lineageTag: 8a2b7294-6d16-41d9-a390-05bc16333622
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - December EUR 2017
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - December EUR 2016'
-		dataType: string
-		lineageTag: bbce386a-15df-4431-9e9d-48e05bc3a610
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - December EUR 2016
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Monthly - Closing price - December EUR 2015'
-		dataType: string
-		lineageTag: 4090c2a6-8a37-4364-b3aa-515dcb604217
-		summarizeBy: none
-		sourceColumn: Monthly - Closing price - December EUR 2015
-
-		annotation SummarizationSetBy = Automatic
+		annotation UnderlyingDateTimeDataType = Date
 
 	partition Stock_closing_Q = m
 		mode: import
@@ -380,9 +62,25 @@ table Stock_closing_Q
 				        otherwise Excel.Workbook(File.Contents(#"DataPath Aaro" & "Stock_closing_data_2.xlsx"), null, true),
 				    Results_Sheet = Source{[Item="Results",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(Results_Sheet, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"BvD ID number", type text}, {"Ticker symbol", type text}, {"Monthly - Closing price - March EUR 2025", type any}, {"Monthly - Closing price - March EUR 2024", type any}, {"Monthly - Closing price - March EUR 2023", type any}, {"Monthly - Closing price - March EUR 2022", type any}, {"Monthly - Closing price - March EUR 2021", type any}, {"Monthly - Closing price - March EUR 2020", type any}, {"Monthly - Closing price - March EUR 2019", type any}, {"Monthly - Closing price - March EUR 2018", type any}, {"Monthly - Closing price - March EUR 2017", type any}, {"Monthly - Closing price - March EUR 2016", type any}, {"Monthly - Closing price - March EUR 2015", type any}, {"Monthly - Closing price - June EUR 2025", type any}, {"Monthly - Closing price - June EUR 2024", type any}, {"Monthly - Closing price - June EUR 2023", type any}, {"Monthly - Closing price - June EUR 2022", type any}, {"Monthly - Closing price - June EUR 2021", type any}, {"Monthly - Closing price - June EUR 2020", type any}, {"Monthly - Closing price - June EUR 2019", type any}, {"Monthly - Closing price - June EUR 2018", type any}, {"Monthly - Closing price - June EUR 2017", type any}, {"Monthly - Closing price - June EUR 2016", type any}, {"Monthly - Closing price - June EUR 2015", type any}, {"Monthly - Closing price - September EUR 2025", type any}, {"Monthly - Closing price - September EUR 2024", type any}, {"Monthly - Closing price - September EUR 2023", type any}, {"Monthly - Closing price - September EUR 2022", type any}, {"Monthly - Closing price - September EUR 2021", type any}, {"Monthly - Closing price - September EUR 2020", type any}, {"Monthly - Closing price - September EUR 2019", type any}, {"Monthly - Closing price - September EUR 2018", type any}, {"Monthly - Closing price - September EUR 2017", type any}, {"Monthly - Closing price - September EUR 2016", type any}, {"Monthly - Closing price - September EUR 2015", type any}, {"Monthly - Closing price - December EUR 2025", type any}, {"Monthly - Closing price - December EUR 2024", type any}, {"Monthly - Closing price - December EUR 2023", type any}, {"Monthly - Closing price - December EUR 2022", type any}, {"Monthly - Closing price - December EUR 2021", type any}, {"Monthly - Closing price - December EUR 2020", type any}, {"Monthly - Closing price - December EUR 2019", type any}, {"Monthly - Closing price - December EUR 2018", type any}, {"Monthly - Closing price - December EUR 2017", type any}, {"Monthly - Closing price - December EUR 2016", type any}, {"Monthly - Closing price - December EUR 2015", type any}})
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"BvD ID number", type text}, {"Ticker symbol", type text}, {"Monthly - Closing price - March EUR 2025", type any}, {"Monthly - Closing price - March EUR 2024", type any}, {"Monthly - Closing price - March EUR 2023", type any}, {"Monthly - Closing price - March EUR 2022", type any}, {"Monthly - Closing price - March EUR 2021", type any}, {"Monthly - Closing price - March EUR 2020", type any}, {"Monthly - Closing price - March EUR 2019", type any}, {"Monthly - Closing price - March EUR 2018", type any}, {"Monthly - Closing price - March EUR 2017", type any}, {"Monthly - Closing price - March EUR 2016", type any}, {"Monthly - Closing price - March EUR 2015", type any}, {"Monthly - Closing price - June EUR 2025", type any}, {"Monthly - Closing price - June EUR 2024", type any}, {"Monthly - Closing price - June EUR 2023", type any}, {"Monthly - Closing price - June EUR 2022", type any}, {"Monthly - Closing price - June EUR 2021", type any}, {"Monthly - Closing price - June EUR 2020", type any}, {"Monthly - Closing price - June EUR 2019", type any}, {"Monthly - Closing price - June EUR 2018", type any}, {"Monthly - Closing price - June EUR 2017", type any}, {"Monthly - Closing price - June EUR 2016", type any}, {"Monthly - Closing price - June EUR 2015", type any}, {"Monthly - Closing price - September EUR 2025", type any}, {"Monthly - Closing price - September EUR 2024", type any}, {"Monthly - Closing price - September EUR 2023", type any}, {"Monthly - Closing price - September EUR 2022", type any}, {"Monthly - Closing price - September EUR 2021", type any}, {"Monthly - Closing price - September EUR 2020", type any}, {"Monthly - Closing price - September EUR 2019", type any}, {"Monthly - Closing price - September EUR 2018", type any}, {"Monthly - Closing price - September EUR 2017", type any}, {"Monthly - Closing price - September EUR 2016", type any}, {"Monthly - Closing price - September EUR 2015", type any}, {"Monthly - Closing price - December EUR 2025", type any}, {"Monthly - Closing price - December EUR 2024", type any}, {"Monthly - Closing price - December EUR 2023", type any}, {"Monthly - Closing price - December EUR 2022", type any}, {"Monthly - Closing price - December EUR 2021", type any}, {"Monthly - Closing price - December EUR 2020", type any}, {"Monthly - Closing price - December EUR 2019", type any}, {"Monthly - Closing price - December EUR 2018", type any}, {"Monthly - Closing price - December EUR 2017", type any}, {"Monthly - Closing price - December EUR 2016", type any}, {"Monthly - Closing price - December EUR 2015", type any}}),
+				  #"Unpivoted other columns" = Table.UnpivotOtherColumns(#"Changed Type", {"Ticker symbol", "BvD ID number"}, "Attribute", "Value"),
+				  #"Added custom" = Table.AddColumn(#"Unpivoted other columns", "Date", each let
+				    MonthText = Text.BeforeDelimiter(
+				        Text.AfterDelimiter([Attribute], " - ", {0, RelativePosition.FromEnd}),
+				        " "
+				    ),
+				    YearText = Text.End(Text.Trim([Attribute]), 4)
 				in
-				    #"Changed Type"
+				    Date.EndOfMonth(
+				        Date.FromText(
+				            "1 " & MonthText & " " & YearText,
+				            [Format = "d MMMM yyyy", Culture = "en-US"]
+				        )
+				    )),
+				  #"Replaced value" = Table.ReplaceValue(#"Added custom", "n.a.", "", Replacer.ReplaceValue, {"Value"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Replaced value", {{"Value", type number}, {"Date", type date}})
+				in
+				    #"Changed column type"
 				```
 
 	annotation PBI_NavigationStepName = Navigation

@@ -17,91 +17,29 @@ table Operating_revenue
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Operating revenue (Turnover) th EUR 2025'
-		dataType: string
-		lineageTag: 58dfe7bc-6a7a-4224-8466-e5ab84a45e9f
-		summarizeBy: none
-		sourceColumn: Operating revenue (Turnover) th EUR 2025
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: cc49fad3-0fcf-45ae-aa27-dd02fe818f14
+		summarizeBy: sum
+		sourceColumn: Year
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Operating revenue (Turnover) th EUR 2024'
+	column Operating_revenue_k_eur
 		dataType: string
-		lineageTag: bf051200-2143-4eb0-a020-97feba24d262
+		lineageTag: da5ad065-29fc-4e0f-821b-f82e4560854d
 		summarizeBy: none
-		sourceColumn: Operating revenue (Turnover) th EUR 2024
+		sourceColumn: Operating_revenue_k_eur
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Operating revenue (Turnover) th EUR 2023'
-		dataType: string
-		lineageTag: 668d672e-41c2-4a87-b8df-05747b52d59f
-		summarizeBy: none
-		sourceColumn: Operating revenue (Turnover) th EUR 2023
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Operating revenue (Turnover) th EUR 2022'
-		dataType: string
-		lineageTag: f49af58b-5b8c-4762-9c57-59d796f5119c
-		summarizeBy: none
-		sourceColumn: Operating revenue (Turnover) th EUR 2022
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Operating revenue (Turnover) th EUR 2021'
-		dataType: string
-		lineageTag: 3084dad9-0ec0-4f3d-a7e9-8686c88f1d6f
-		summarizeBy: none
-		sourceColumn: Operating revenue (Turnover) th EUR 2021
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Operating revenue (Turnover) th EUR 2020'
-		dataType: string
-		lineageTag: 60c266c4-2977-4156-a67d-248720eefe74
-		summarizeBy: none
-		sourceColumn: Operating revenue (Turnover) th EUR 2020
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Operating revenue (Turnover) th EUR 2019'
-		dataType: string
-		lineageTag: 7319f240-6342-4565-a57d-7122e8ac136e
-		summarizeBy: none
-		sourceColumn: Operating revenue (Turnover) th EUR 2019
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Operating revenue (Turnover) th EUR 2018'
-		dataType: string
-		lineageTag: 3167ca9f-1f48-45e7-ad26-01abb2458ae7
-		summarizeBy: none
-		sourceColumn: Operating revenue (Turnover) th EUR 2018
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Operating revenue (Turnover) th EUR 2017'
-		dataType: string
-		lineageTag: d8c98f27-b9bc-4a08-9c81-7f1a11a64093
-		summarizeBy: none
-		sourceColumn: Operating revenue (Turnover) th EUR 2017
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Operating revenue (Turnover) th EUR 2016'
-		dataType: string
-		lineageTag: 3bdb69eb-a3cc-4020-b4c6-1c840b4479a0
-		summarizeBy: none
-		sourceColumn: Operating revenue (Turnover) th EUR 2016
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Operating revenue (Turnover) th EUR 2015'
-		dataType: string
-		lineageTag: e7e4fd87-a5f0-49c9-8f17-9187cf838b62
-		summarizeBy: none
-		sourceColumn: Operating revenue (Turnover) th EUR 2015
+	column Operating_revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: fd75684a-23af-4c53-9a19-4ea56b795ece
+		summarizeBy: sum
+		sourceColumn: Operating_revenue
 
 		annotation SummarizationSetBy = Automatic
 
@@ -119,9 +57,18 @@ table Operating_revenue
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Column1", type text}, {"Company name Latin alphabet", type text}, {"BvD ID number", type text}, {"Operating revenue (Turnover) th EUR 2025", type any}, {"Operating revenue (Turnover) th EUR 2024", type any}, {"Operating revenue (Turnover) th EUR 2023", type any}, {"Operating revenue (Turnover) th EUR 2022", type any}, {"Operating revenue (Turnover) th EUR 2021", type any}, {"Operating revenue (Turnover) th EUR 2020", type any}, {"Operating revenue (Turnover) th EUR 2019", type any}, {"Operating revenue (Turnover) th EUR 2018", type any}, {"Operating revenue (Turnover) th EUR 2017", type any}, {"Operating revenue (Turnover) th EUR 2016", type any}, {"Operating revenue (Turnover) th EUR 2015", type any}}),
 				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type","n.a.",null,Replacer.ReplaceValue,{"Operating revenue (Turnover) th EUR 2025", "Operating revenue (Turnover) th EUR 2024", "Operating revenue (Turnover) th EUR 2023", "Operating revenue (Turnover) th EUR 2022", "Operating revenue (Turnover) th EUR 2021", "Operating revenue (Turnover) th EUR 2020", "Operating revenue (Turnover) th EUR 2019", "Operating revenue (Turnover) th EUR 2018", "Operating revenue (Turnover) th EUR 2017", "Operating revenue (Turnover) th EUR 2016", "Operating revenue (Turnover) th EUR 2015"}),
 				    #"Removed Columns" = Table.RemoveColumns(#"Replaced Value",{"Column1"}),
-				    #"Replaced Value1" = Table.ReplaceValue(#"Removed Columns","n.a.",null,Replacer.ReplaceValue,{"Company name Latin alphabet", "BvD ID number"})
+				    #"Replaced Value1" = Table.ReplaceValue(#"Removed Columns","n.a.",null,Replacer.ReplaceValue,{"Company name Latin alphabet", "BvD ID number"}),
+				  #"Unpivoted other columns" = Table.UnpivotOtherColumns(#"Replaced Value1", {"Company name Latin alphabet", "BvD ID number"}, "Attribute", "Value"),
+				  #"Renamed columns" = Table.RenameColumns(#"Unpivoted other columns", {{"Attribute", "Year"}}),
+				  #"Extracted last characters" = Table.TransformColumns(#"Renamed columns", {{"Year", each Text.End(_, 4), type text}}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Extracted last characters", {{"Year", Int64.Type}}),
+				  #"Renamed columns 1" = Table.RenameColumns(#"Changed column type", {{"Value", "Operating_revenue_k_eur"}}),
+				  #"Added custom" = Table.AddColumn(#"Renamed columns 1", "Custom", each if [Operating_revenue_k_eur] = "n.a." then null
+				else Number.From([Operating_revenue_k_eur]) * 1000),
+				  #"Renamed columns 2" = Table.RenameColumns(#"Added custom", {{"Custom", "Operating_revenue"}}),
+				  #"Changed column type 1" = Table.TransformColumnTypes(#"Renamed columns 2", {{"Operating_revenue", Int64.Type}})
 				in
-				    #"Replaced Value1"
+				    #"Changed column type 1"
 
 	annotation PBI_NavigationStepName = Navigation
 

@@ -24,6 +24,9 @@ ref table GDP_growth_rate_2015-2025
 ref table 'NACERev 2_EN'
 ref table Stock_closing_Q
 ref table Stock_market_cap
+ref table DateTableTemplate_b3efdf36-7f87-4511-8acb-c1afe4160fd0
+ref table LocalDateTable_76181db8-40dc-4fd6-9e1f-3d5cc20fa04e
+ref table LocalDateTable_949c72d2-23c3-496c-81db-f1f728691f1a
 
 ref cultureInfo en-US
 

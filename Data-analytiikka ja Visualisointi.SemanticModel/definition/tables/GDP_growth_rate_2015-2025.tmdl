@@ -9,111 +9,19 @@ table GDP_growth_rate_2015-2025
 
 		annotation SummarizationSetBy = Automatic
 
-	column 2015
-		dataType: double
-		lineageTag: 15656257-a5cd-4843-8f15-697aa7fa8eb1
-		summarizeBy: sum
-		sourceColumn: 2015
+	column Year
+		dataType: string
+		lineageTag: b75fe18e-990e-4475-85d3-47f9ccbf74f5
+		summarizeBy: none
+		sourceColumn: Year
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 2016
+	column GDP_Growth(%)
 		dataType: double
-		lineageTag: 23594539-3d07-4eb0-a779-aba03f5e5d5e
+		lineageTag: cde5eece-e485-446f-aa68-b10da1d36a7c
 		summarizeBy: sum
-		sourceColumn: 2016
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 2017
-		dataType: double
-		lineageTag: 1693c3e1-4668-40d6-83a2-5452e0d52670
-		summarizeBy: sum
-		sourceColumn: 2017
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 2018
-		dataType: double
-		lineageTag: fad43cff-8a9c-4a17-8550-75881fdd2f8d
-		summarizeBy: sum
-		sourceColumn: 2018
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 2019
-		dataType: double
-		lineageTag: cac5de14-630c-4520-83f9-e1bcd810824d
-		summarizeBy: sum
-		sourceColumn: 2019
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 2020
-		dataType: double
-		lineageTag: b976ea29-0def-4e22-a37d-447fb54ccfac
-		summarizeBy: sum
-		sourceColumn: 2020
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 2021
-		dataType: double
-		lineageTag: 0c97baeb-4c31-4a0c-91bc-a817870b4984
-		summarizeBy: sum
-		sourceColumn: 2021
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 2022
-		dataType: double
-		lineageTag: f0a5143d-b531-42ad-93cf-c5f52633f497
-		summarizeBy: sum
-		sourceColumn: 2022
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 2023
-		dataType: double
-		lineageTag: 843402b5-f668-437c-9b75-aeeea8531cfb
-		summarizeBy: sum
-		sourceColumn: 2023
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 2024
-		dataType: double
-		lineageTag: a4844d41-2155-4437-8e69-026de1b63352
-		summarizeBy: sum
-		sourceColumn: 2024
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 2025
-		dataType: double
-		lineageTag: 65f16126-32ab-46c8-9b67-f588b367069c
-		summarizeBy: sum
-		sourceColumn: 2025
+		sourceColumn: GDP_Growth(%)
 
 		annotation SummarizationSetBy = Automatic
 
@@ -138,9 +46,11 @@ table GDP_growth_rate_2015-2025
 				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type1",{"Time period_1"}),
 				    #"Removed Top Rows1" = Table.Skip(#"Removed Columns",1),
 				    #"Removed Columns1" = Table.RemoveColumns(#"Removed Top Rows1",{"Column14"}),
-				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns1",{{"Time period", "Country_name"}})
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns1",{{"Time period", "Country_name"}}),
+				  #"Unpivoted other columns" = Table.UnpivotOtherColumns(#"Renamed Columns", {"Country_name"}, "Attribute", "Value"),
+				  #"Renamed columns 1" = Table.RenameColumns(#"Unpivoted other columns", {{"Attribute", "Year"}, {"Value", "GDP_Growth(%)"}})
 				in
-				    #"Renamed Columns"
+				    #"Renamed columns 1"
 
 	annotation PBI_NavigationStepName = Navigation
 
