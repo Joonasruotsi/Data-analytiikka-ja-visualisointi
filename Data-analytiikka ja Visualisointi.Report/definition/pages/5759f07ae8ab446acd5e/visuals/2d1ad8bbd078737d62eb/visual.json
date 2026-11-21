@@ -4,10 +4,10 @@
   "position": {
     "x": 0,
     "y": 0,
-    "z": 3,
+    "z": 2000,
     "height": 524.75884244372992,
     "width": 832.41157556270093,
-    "tabOrder": 3
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -142,70 +142,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "2715ec1f88b0d7260938",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "NACERev 2_EN"
-              }
-            },
-            "Property": "Industry"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "04183252800aa1d8b6be",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Operating_revenue"
-                  }
-                },
-                "Property": "Operating_revenue(eur)"
-              }
-            },
-            "Function": 0
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "9dafc65100b688780a39",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Finance_ID"
-              }
-            },
-            "Property": "Pre-tax Margin(%)(excluding companies with negative and 0 revenue)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "b168f44044009635027c",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Finance_ID"
-              }
-            },
-            "Property": "Pretaxpercentage"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

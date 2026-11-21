@@ -4,10 +4,10 @@
   "position": {
     "x": 1619.6319018404906,
     "y": 90.306748466257659,
-    "z": 2,
+    "z": 1000,
     "height": 124.66257668711656,
     "width": 300.3680981595092,
-    "tabOrder": 2
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "listSlicer",
@@ -96,20 +96,6 @@
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "fcef351512ad14a3d956",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Country_Codes"
-              }
-            },
-            "Property": "Country_name"
-          }
-        },
-        "type": "Categorical"
-      },
       {
         "name": "e5c6f3f222506d088b1c",
         "field": {

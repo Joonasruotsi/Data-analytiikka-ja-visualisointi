@@ -4,14 +4,14 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 0,
-        "y": 1615.5185647352498
+        "x": 360.39825836851,
+        "y": 3616.2342853395712
       },
       "nodes": [
         {
           "location": {
-            "x": 850.43601584582575,
-            "y": 2537.8509259613274
+            "x": 789.60058677990628,
+            "y": 3647.7796874630676
           },
           "nodeIndex": "Main_ID",
           "nodeLineageTag": "c3c9e7ad-5099-4a2c-91a4-187e9660dc63",
@@ -19,12 +19,12 @@
             "height": 248,
             "width": 234
           },
-          "zIndex": 4
+          "zIndex": 5
         },
         {
           "location": {
-            "x": 505.45982482623583,
-            "y": 3089.6970736628882
+            "x": 411.116704295362,
+            "y": 3940.2663006544021
           },
           "nodeIndex": "Operating_revenue",
           "nodeLineageTag": "3d7c9746-a70c-442b-9930-5e6224a81ad7",
@@ -32,12 +32,12 @@
             "height": 300,
             "width": 294.33699566819712
           },
-          "zIndex": 12
+          "zIndex": 11
         },
         {
           "location": {
-            "x": 834.00805824792769,
-            "y": 3091.3521397659897
+            "x": 325.41822937368119,
+            "y": 4310.9208096063949
           },
           "nodeIndex": "Total_assets",
           "nodeLineageTag": "3f00170a-5881-46d5-a096-40748d83e24f",
@@ -45,41 +45,15 @@
             "height": 300,
             "width": 242.79914520161208
           },
-          "zIndex": 5
-        },
-        {
-          "location": {
-            "x": 1174.6606796246238,
-            "y": 3098.3530543987563
-          },
-          "nodeIndex": "P/L_before_tax",
-          "nodeLineageTag": "1323385d-f8d0-4dc4-ae6b-a03aa10106d9",
-          "size": {
-            "height": 300,
-            "width": 234
-          },
           "zIndex": 6
         },
         {
           "location": {
-            "x": 846.49157774104083,
-            "y": 2851.1186245521476
+            "x": 1043.0792027225425,
+            "y": 4328.5171749354358
           },
-          "nodeIndex": "Finance_ID",
-          "nodeLineageTag": "c12759d0-6992-40ee-8cbb-5057b12e3846",
-          "size": {
-            "height": 145,
-            "width": 234
-          },
-          "zIndex": 9
-        },
-        {
-          "location": {
-            "x": 1468.7168455693234,
-            "y": 2736.7414106235683
-          },
-          "nodeIndex": "GDP_2015-2026",
-          "nodeLineageTag": "f34e2a59-d0c7-4c81-b0b0-88ea0f30e9fa",
+          "nodeIndex": "P/L_before_tax",
+          "nodeLineageTag": "1323385d-f8d0-4dc4-ae6b-a03aa10106d9",
           "size": {
             "height": 300,
             "width": 234
@@ -88,8 +62,34 @@
         },
         {
           "location": {
-            "x": 1188.7335324438873,
-            "y": 2600.9095302135265
+            "x": 790.72576776394794,
+            "y": 4001.6043387645004
+          },
+          "nodeIndex": "Finance_ID",
+          "nodeLineageTag": "c12759d0-6992-40ee-8cbb-5057b12e3846",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 1468.7168455693234,
+            "y": 3879.6226962026813
+          },
+          "nodeIndex": "GDP_2015-2026",
+          "nodeLineageTag": "f34e2a59-d0c7-4c81-b0b0-88ea0f30e9fa",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1163.2095759171307,
+            "y": 3722.0954527448966
           },
           "nodeIndex": "Country_Codes",
           "nodeLineageTag": "2814f3e1-6520-42be-bb9b-9578874578c6",
@@ -97,15 +97,41 @@
             "height": 145,
             "width": 234
           },
-          "zIndex": 3
+          "zIndex": 4
         },
         {
           "location": {
             "x": 1478.2673038748233,
-            "y": 2285.7625711582259
+            "y": 3428.6438567373389
           },
           "nodeIndex": "GDP_growth_rate_2015-2025",
           "nodeLineageTag": "200b447e-74c1-4a15-a33b-7af4db2ae754",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 442.01853345115171,
+            "y": 3648.6308705191473
+          },
+          "nodeIndex": "NACERev 2_EN",
+          "nodeLineageTag": "7aa241b9-c805-4be9-ae19-9e7cda177725",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1362.9698586847558,
+            "y": 4232.5487185102775
+          },
+          "nodeIndex": "Stock_closing_Q",
+          "nodeLineageTag": "63525793-0ac2-437b-aea7-c24936132790",
           "size": {
             "height": 300,
             "width": 234
@@ -114,34 +140,8 @@
         },
         {
           "location": {
-            "x": 456.43601584582569,
-            "y": 2548.6479000041745
-          },
-          "nodeIndex": "NACERev 2_EN",
-          "nodeLineageTag": "7aa241b9-c805-4be9-ae19-9e7cda177725",
-          "size": {
-            "height": 224,
-            "width": 234
-          },
-          "zIndex": 8
-        },
-        {
-          "location": {
-            "x": 1530.2672886160342,
-            "y": 3117.5503379197107
-          },
-          "nodeIndex": "Stock_closing_Q",
-          "nodeLineageTag": "63525793-0ac2-437b-aea7-c24936132790",
-          "size": {
-            "height": 300,
-            "width": 234
-          },
-          "zIndex": 1
-        },
-        {
-          "location": {
             "x": 1859.8228293366558,
-            "y": 3113.7284535138169
+            "y": 4256.60973909293
           },
           "nodeIndex": "Stock_market_cap",
           "nodeLineageTag": "c9acf7a9-1fea-40c1-9c56-20934f7d7bef",
@@ -153,8 +153,8 @@
         },
         {
           "location": {
-            "x": 532.70385177427409,
-            "y": 3477.8754696687129
+            "x": 711.95429898886255,
+            "y": 4541.00697819425
           },
           "nodeIndex": "Years",
           "nodeLineageTag": "565169cf-6963-4bca-b16c-fd1726c72da9",
@@ -162,12 +162,12 @@
             "height": 145,
             "width": 234
           },
-          "zIndex": 11
+          "zIndex": 14
         },
         {
           "location": {
             "x": 1661.6318031923192,
-            "y": 3527.7632431329175
+            "y": 4670.6445287120305
           },
           "nodeIndex": "DATES",
           "nodeLineageTag": "ac31eb2b-784c-4feb-b6d0-ec7196015b5c",
@@ -175,12 +175,12 @@
             "height": 200,
             "width": 234
           },
-          "zIndex": 13
+          "zIndex": 12
         },
         {
           "location": {
             "x": 1763.431099823229,
-            "y": 2592.3366271556688
+            "y": 3735.2179127347817
           },
           "nodeIndex": "european_population_2015_2025",
           "nodeLineageTag": "2cc3d870-85bd-42dd-806a-b9d66cc251d3",
@@ -188,11 +188,11 @@
             "height": 176,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 1
         }
       ],
       "name": "All tables",
-      "zoomValue": 39.450695702325589,
+      "zoomValue": 78.35775765812059,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

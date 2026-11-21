@@ -4,10 +4,10 @@
   "position": {
     "x": 732.5,
     "y": 0,
-    "z": 1,
+    "z": 1000,
     "height": 112.5,
     "width": 1145,
-    "tabOrder": 1
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "slicer",
@@ -88,7 +88,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "2015L"
+                                "Value": "2025L"
                               }
                             }
                           ]
@@ -267,7 +267,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "1a51800f708733028419",
+        "name": "94cb88e29e168ca15dcd",
         "field": {
           "Column": {
             "Expression": {

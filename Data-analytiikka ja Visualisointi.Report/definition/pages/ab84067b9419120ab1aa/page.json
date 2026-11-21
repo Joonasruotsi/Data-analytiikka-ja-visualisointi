@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ab84067b9419120ab1aa",
+  "displayName": "European Industry Performance (Markku)",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "pageBinding": {
+    "name": "0b11b9f83d0e66c3c792",
+    "type": "Default",
+    "parameters": []
+  }
+}

@@ -605,56 +605,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "ea83fa4a9c58420030d9",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Country_Codes"
-              }
-            },
-            "Property": "Country_ISO_Code"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "19ab869d001931b4a830",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "GDP_2015-2026"
-              }
-            },
-            "Property": "GDP group"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "7ad81a055916c9cc1a0b",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "GDP_2015-2026"
-                  }
-                },
-                "Property": "Year"
-              }
-            },
-            "Function": 0
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

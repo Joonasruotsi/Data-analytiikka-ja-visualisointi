@@ -4,10 +4,10 @@
   "position": {
     "x": 1619.5498392282957,
     "y": 0,
-    "z": 1,
+    "z": 0,
     "height": 98.159509202453989,
     "width": 300.3680981595092,
-    "tabOrder": 1
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "listSlicer",
@@ -110,23 +110,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "2dd7b2f3ba14e332e8cd",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Years"
-              }
-            },
-            "Property": "Year"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

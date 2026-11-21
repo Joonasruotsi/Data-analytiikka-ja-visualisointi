@@ -21,6 +21,22 @@ table Country_Codes
 
 		annotation SummarizationSetBy = Automatic
 
+	column Region
+		dataType: string
+		lineageTag: 9f8775c8-0cf5-41ee-9904-fa316b233701
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'European Countries'
+		dataType: string
+		lineageTag: 51599e46-d6cd-4031-a085-bc9aaa1d66e8
+		summarizeBy: none
+		sourceColumn: European Countries
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Country_Codes = m
 		mode: import
 		source =
@@ -35,9 +51,11 @@ table Country_Codes
 				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}}),
 				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
 				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"Name", type text}, {"Code", type text}}),
-				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type1",{{"Code", "Country_ISO_Code"}, {"Name", "Country_name"}})
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type1",{{"Code", "Country_ISO_Code"}, {"Name", "Country_name"}}),
+				  #"Inserted conditional column" = Table.AddColumn(#"Renamed Columns", "Region", each if [Country_name] = "Finland" then "Nordic Europe" else if [Country_name] = "Sweden" then "Nordic Europe" else if [Country_name] = "Norway" then "Nordic Europe" else if [Country_name] = "Denmark" then "Nordic Europe" else if [Country_name] = "Iceland" then "Nordic Europe" else if [Country_name] = "Estonia" then "Baltic Countries" else if [Country_name] = "Latvia" then "Baltic Countries" else if [Country_name] = "Lithuania" then "Baltic Countries" else if [Country_name] = "Germany" then "Central Europe" else if [Country_name] = "Austria" then "Central Europe" else if [Country_name] = "Switzerland" then "Central Europe" else if [Country_name] = "Lichtenstein" then "Central Europe" else if [Country_name] = "Belgium" then "Benelux" else if [Country_name] = "Netherlands" then "Benelux" else if [Country_name] = "Luxemburg" then "Benelux" else if [Country_name] = "Spain" then "Western Europe" else if [Country_name] = "Portugal" then "Western Europe" else if [Country_name] = "France" then "Western Europe" else if [Country_name] = "Ireland" then "Western Europe" else if [Country_name] = "Poland" then "Visregrad" else if [Country_name] = "Hungary" then "Visregrad" else if [Country_name] = "Czechia" then "Visregrad" else if [Country_name] = "Slovakia" then "Visregrad" else if [Country_name] = "Italy" then "Southern Europe" else if [Country_name] = "Greece" then "Southern Europe" else if [Country_name] = "Cyprus" then "Southern Europe" else if [Country_name] = "Malta" then "Southern Europe" else if [Country_name] = "Slovenia" then "Southern Europe" else if [Country_name] = "Albania" then "Balkan and Eastern Europe" else if [Country_name] = "Croatia" then "Balkan and Eastern Europe" else if [Country_name] = "Bulgaria" then "Balkan and Eastern Europe" else if [Country_name] = "Romania" then "Balkan and Eastern Europe" else if [Country_name] = "Serbia" then "Balkan and Eastern Europe" else if [Country_name] = "Montenegro" then "Balkan and Eastern Europe" else if [Country_name] = "Bosnia and Hertzegovina" then "Balkan and Eastern Europe" else if [Country_name] = "Kosovo" then "Balkan and Eastern Europe" else if [Country_name] = "Turkey" then "Balkan and Eastern Europe" else if [Country_name] = "North Macedonia" then "Balkan and Eastern Europe" else if [Country_name] = "Moldova" then "Balkan and Eastern Europe" else if [Country_name] = "Ukraine" then "Balkan and Eastern Europe" else "-"),
+				  #"Inserted conditional column 1" = Table.AddColumn(#"Inserted conditional column", "European Countries", each if not Text.Contains([Region], "-") then [Country_name] else "")
 				in
-				    #"Renamed Columns"
+				    #"Inserted conditional column 1"
 
 	annotation PBI_NavigationStepName = Navigation
 

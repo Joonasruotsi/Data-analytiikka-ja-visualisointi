@@ -33,6 +33,48 @@ table Finance_ID
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 'Previous Year Revenue' =
+			
+			VAR CurrentYear =
+			    SELECTEDVALUE('Years'[Year])
+			RETURN
+			    CALCULATE(
+			        [Revenue],
+			        REMOVEFILTERS('Years'),
+			        'Years'[Year] = CurrentYear - 1
+			    )
+		formatString: 0
+		lineageTag: def0f0bb-6dea-4c6d-a42b-98e43ff9d7d3
+
+	measure 'Revenue Growth %' =
+			
+			DIVIDE(
+			    [Revenue] - [Previous Year Revenue],
+			    [Previous Year Revenue])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: d24d111e-38ba-4f4b-83e4-ab2ccd8b2ad1
+
+	measure 'Previous Year Profit' =
+			VAR CurrentYear =
+			    SELECTEDVALUE('Years'[Year])
+			RETURN
+			    CALCULATE(
+			        [Profit before Tax],
+			        REMOVEFILTERS('Years'),
+			        'Years'[Year] = CurrentYear - 1
+			    )
+		formatString: 0
+		lineageTag: 978528e5-bf59-457e-8153-8b556850eaf9
+
+	measure 'Profit Growth %' =
+			
+			DIVIDE(
+			    [Profit before Tax] - [Previous Year Profit],
+			    [Previous Year Profit])
+		lineageTag: 340dd747-2869-4965-8575-dcfdb32d6220
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column 'BvD ID number'
 		dataType: string
 		lineageTag: ca0c2a0f-6c96-45ae-a45b-d71941d12a6b
