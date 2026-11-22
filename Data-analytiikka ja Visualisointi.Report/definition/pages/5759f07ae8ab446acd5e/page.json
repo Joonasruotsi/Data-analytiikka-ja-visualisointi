@@ -1,8 +1,49 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "5759f07ae8ab446acd5e",
-  "displayName": "Industry comparin(Pyry)",
+  "displayName": "Industry comparison(Pyry)",
   "displayOption": "FitToPage",
   "height": 1080,
-  "width": 1920
+  "width": 1920,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "8f10c52fec496c58438d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Finance_ID"
+              }
+            },
+            "Property": "Pre-tax Margin %"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "aa9a5b1fb94fda48db07",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "45e5bafc8db25ba8983d",
+        "boundFilter": "8f10c52fec496c58438d",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Finance_ID"
+              }
+            },
+            "Property": "Pre-tax Margin %"
+          }
+        }
+      }
+    ]
+  }
 }

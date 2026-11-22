@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
-  "name": "e57211e0c8bb14e656cd",
+  "name": "3b1a83739187dc6c6536",
   "position": {
-    "x": 841.67202572347264,
+    "x": 0,
     "y": 0,
-    "z": 3000,
-    "height": 525,
-    "width": 778,
-    "tabOrder": 3000
+    "z": 1002,
+    "height": 622.67515923566884,
+    "width": 705.22292993630572,
+    "tabOrder": 1002
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -32,24 +32,6 @@
             }
           ]
         },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Finance_ID"
-                    }
-                  },
-                  "Property": "Pretaxpercentage"
-                }
-              },
-              "queryRef": "Finance_ID.Pretaxpercentage",
-              "nativeQueryRef": "Pretaxpercentage"
-            }
-          ]
-        },
         "Y": {
           "projections": [
             {
@@ -60,11 +42,11 @@
                       "Entity": "Finance_ID"
                     }
                   },
-                  "Property": "Pre-tax Margin(%)(excluding companies with negative and 0 revenue)"
+                  "Property": "Revenue"
                 }
               },
-              "queryRef": "Finance_ID.Pre-tax Margin(%)",
-              "nativeQueryRef": "Pre-tax Margin(%)(excluding companies with negative and 0 revenue)"
+              "queryRef": "Finance_ID.Revenue",
+              "nativeQueryRef": "Revenue"
             }
           ]
         }
@@ -79,7 +61,7 @@
                     "Entity": "Finance_ID"
                   }
                 },
-                "Property": "Pre-tax Margin(%)(excluding companies with negative and 0 revenue)"
+                "Property": "Revenue"
               }
             },
             "direction": "Descending"
