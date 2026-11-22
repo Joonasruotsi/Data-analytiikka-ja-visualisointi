@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "8bd15ef28cc28c9a497d",
+  "position": {
+    "x": 9,
+    "y": 218,
+    "z": 3,
+    "height": 150,
+    "width": 580,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Finance_ID"
+                    }
+                  },
+                  "Property": "Revenue (bn eur)"
+                }
+              },
+              "queryRef": "Finance_ID.Revenue (bn eur)",
+              "nativeQueryRef": "Revenue (bn eur)",
+              "format": "#,0.00 \"€\";-#,0.00 \"€\";#,0.00 \"€\""
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Finance_ID"
+                  }
+                },
+                "Property": "Revenue (bn eur)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a5df4dbe8bf2df840c66",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Finance_ID"
+              }
+            },
+            "Property": "Revenue (bn eur)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

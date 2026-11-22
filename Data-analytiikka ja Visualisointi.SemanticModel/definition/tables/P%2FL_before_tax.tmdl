@@ -42,6 +42,17 @@ table P/L_before_tax
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'P/L_before_tax (bn eur)'
+		dataType: decimal
+		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
+		lineageTag: 578468f7-35a5-492f-ac60-f1ade4f941c7
+		summarizeBy: sum
+		sourceColumn: P/L_before_tax (bn eur)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"fi-FI"}
+
 	partition P/L_before_tax = m
 		mode: import
 		source =
@@ -63,9 +74,11 @@ table P/L_before_tax
 				  #"Added custom" = Table.AddColumn(#"Renamed columns 1", "Custom", each if [#"P/L_before_tax_k_eur"] = "n.a." then null
 				else Number.From([#"P/L_before_tax_k_eur"]) * 1000),
 				  #"Renamed columns 2" = Table.RenameColumns(#"Added custom", {{"Custom", "P/L_before_tax"}}),
-				  #"Changed column type" = Table.TransformColumnTypes(#"Renamed columns 2", {{"P/L_before_tax", Int64.Type}})
+				  #"Changed column type" = Table.TransformColumnTypes(#"Renamed columns 2", {{"P/L_before_tax", Int64.Type}}),
+				  #"Added custom 1" = Table.AddColumn(#"Changed column type", "P/L_before_tax (bn eur)", each [#"P/L_before_tax"] / 1000000000),
+				  #"Changed column type 1" = Table.TransformColumnTypes(#"Added custom 1", {{"P/L_before_tax (bn eur)", Currency.Type}})
 				in
-				    #"Changed column type"
+				    #"Changed column type 1"
 
 	annotation PBI_NavigationStepName = Navigation
 

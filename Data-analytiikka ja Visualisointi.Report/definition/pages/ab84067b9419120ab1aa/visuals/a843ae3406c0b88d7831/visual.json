@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "a843ae3406c0b88d7831",
+  "position": {
+    "x": 998.593180228318,
+    "y": 129.8536919344516,
+    "z": 5,
+    "height": 168.26112194323306,
+    "width": 420.65280485808267,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Finance_ID"
+                    }
+                  },
+                  "Property": "Pre-tax Margin(%)(excluding companies with negative and 0 revenue)"
+                }
+              },
+              "queryRef": "Finance_ID.Pre-tax Margin(%)(excluding companies with negative and 0 revenue)",
+              "nativeQueryRef": "Pre-tax Margin(%)(excluding companies with negative and 0 revenue)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Finance_ID"
+                  }
+                },
+                "Property": "Pre-tax Margin(%)(excluding companies with negative and 0 revenue)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

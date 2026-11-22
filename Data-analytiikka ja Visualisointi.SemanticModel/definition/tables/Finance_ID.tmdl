@@ -9,6 +9,8 @@ table Finance_ID
 		formatString: 0
 		lineageTag: 1fadcc14-f925-4cdb-b66f-93077804b1ca
 
+		annotation PBI_FormatHint = {"isDecimal":true}
+
 	measure 'Pre-tax Margin(%)(excluding companies with negative and 0 revenue)' = ```
 			
 			VAR ValidCompanies=
@@ -48,9 +50,35 @@ table Finance_ID
 
 	measure 'Revenue Growth %' =
 			
-			DIVIDE(
-			    [Revenue] - [Previous Year Revenue],
-			    [Previous Year Revenue])
+			VAR StartYear =
+			    MIN('Operating_revenue'[Year])
+			
+			VAR EndYear =
+			    MAX('Operating_revenue'[Year])
+			
+			VAR StartRevenue =
+			    CALCULATE(
+			        [Revenue],
+			        REMOVEFILTERS('Operating_revenue'[Year]),
+			        'Operating_revenue'[Year] = StartYear
+			    )
+			
+			VAR EndRevenue =
+			    CALCULATE(
+			        [Revenue],
+			        REMOVEFILTERS('Operating_revenue'[Year]),
+			        'Operating_revenue'[Year] = EndYear
+			    )
+			
+			RETURN
+			    IF(
+			        StartYear = EndYear,
+			        BLANK(),
+			        DIVIDE(
+			            EndRevenue - StartRevenue,
+			            StartRevenue
+			        )
+			    )
 		formatString: 0.00\ %;-0.00\ %;0.00\ %
 		lineageTag: d24d111e-38ba-4f4b-83e4-ab2ccd8b2ad1
 
@@ -74,6 +102,18 @@ table Finance_ID
 		lineageTag: 340dd747-2869-4965-8575-dcfdb32d6220
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue (bn eur)' = sum(Operating_revenue[Operating_revenue (Billion eur)])
+		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
+		lineageTag: 187c1c30-b67b-4896-9783-369e8662f685
+
+		annotation PBI_FormatHint = {"currencyCulture":"fi-FI"}
+
+	measure 'Profit before Tax (bn eur)' = ```
+			SUM('P/L_before_tax'[P/L_before_tax (bn eur)]) 
+			```
+		formatString: 0
+		lineageTag: 725bd870-79be-4a76-ae5b-f366f699efb0
 
 	column 'BvD ID number'
 		dataType: string

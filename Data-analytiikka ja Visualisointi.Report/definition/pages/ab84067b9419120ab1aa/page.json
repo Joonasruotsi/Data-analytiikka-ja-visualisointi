@@ -9,5 +9,20 @@
     "name": "0b11b9f83d0e66c3c792",
     "type": "Default",
     "parameters": []
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "308L"
+              }
+            }
+          }
+        }
+      }
+    ]
   }
 }
