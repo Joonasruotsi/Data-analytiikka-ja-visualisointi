@@ -47,9 +47,10 @@ table Stock_market_cap
 		annotation UnderlyingDateTimeDataType = Date
 
 	column Value(eur)
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: b5ec48c5-15e9-45f1-b371-44ae8daad9bc
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: Value(eur)
 
 		annotation SummarizationSetBy = Automatic
@@ -86,7 +87,7 @@ table Stock_market_cap
 				  #"Added custom 1" = Table.AddColumn(#"Added custom", "Value", each if [Value_k_eur] = "n.a." then null
 				else Number.From([Value_k_eur])*1000),
 				  #"Renamed columns 1" = Table.RenameColumns(#"Added custom 1", {{"Value", "Value(eur)"}}),
-				  #"Changed column type 1" = Table.TransformColumnTypes(#"Renamed columns 1", {{"Date", type date}})
+				  #"Changed column type 1" = Table.TransformColumnTypes(#"Renamed columns 1", {{"Date", type date}, {"Value(eur)", Int64.Type}})
 				in
 				    #"Changed column type 1"
 				```

@@ -237,7 +237,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "3af0e6b2cc57cd6951cd",
+        "name": "1c374f4fba5c6fb0522c",
         "field": {
           "Column": {
             "Expression": {
@@ -251,21 +251,21 @@
         "type": "Categorical"
       },
       {
-        "name": "f0b70d131f2f7c661493",
+        "name": "89a4396223c547700d0d",
         "field": {
-          "Measure": {
+          "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Finance_ID"
+                "Entity": "NACERev 2_EN"
               }
             },
-            "Property": "Revenue"
+            "Property": "Titel"
           }
         },
-        "type": "Advanced"
+        "type": "Categorical"
       },
       {
-        "name": "b5dfe6994409ca74543e",
+        "name": "636e181c6105e5fd1960",
         "field": {
           "Measure": {
             "Expression": {
@@ -279,18 +279,18 @@
         "type": "Advanced"
       },
       {
-        "name": "d735f1f84acca887108d",
+        "name": "64720a32bc54f0405b23",
         "field": {
-          "Column": {
+          "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "NACERev 2_EN"
+                "Entity": "Finance_ID"
               }
             },
-            "Property": "Titel"
+            "Property": "Revenue"
           }
         },
-        "type": "Categorical"
+        "type": "Advanced"
       }
     ]
   }
