@@ -4,10 +4,10 @@
   "position": {
     "x": 497.4676648756456,
     "y": 129.8536919344516,
-    "z": 4,
+    "z": 4000,
     "height": 168,
     "width": 472,
-    "tabOrder": 4
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -52,23 +52,5 @@
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "7873b2736aabef2df67d",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Finance_ID"
-              }
-            },
-            "Property": "Revenue Growth %"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

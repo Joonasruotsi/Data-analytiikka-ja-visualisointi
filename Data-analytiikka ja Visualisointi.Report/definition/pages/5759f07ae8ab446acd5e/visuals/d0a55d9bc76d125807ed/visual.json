@@ -1,0 +1,233 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "d0a55d9bc76d125807ed",
+  "position": {
+    "x": 1004.4444444444445,
+    "y": 557.77777777777771,
+    "z": 7000,
+    "height": 522.22222222222217,
+    "width": 915.55555555555554,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "hundredPercentStackedBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NACERev 2_EN"
+                    }
+                  },
+                  "Property": "Industry"
+                }
+              },
+              "queryRef": "NACERev 2_EN.Industry",
+              "nativeQueryRef": "Industry",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NACERev 2_EN"
+                    }
+                  },
+                  "Property": "Titel"
+                }
+              },
+              "queryRef": "NACERev 2_EN.Titel",
+              "nativeQueryRef": "Titel",
+              "active": false
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "P/L_before_tax"
+                    }
+                  },
+                  "Property": "Profit or Loss"
+                }
+              },
+              "queryRef": "P/L_before_tax.Profit or Loss",
+              "nativeQueryRef": "Profit or Loss"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "P/L_before_tax"
+                        }
+                      },
+                      "Property": "BvD ID number"
+                    }
+                  },
+                  "Function": 2
+                }
+              },
+              "queryRef": "CountNonNull(P/L_before_tax.BvD ID number)",
+              "nativeQueryRef": "Count of BvD ID number1"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "P/L_before_tax"
+                      }
+                    },
+                    "Property": "BvD ID number"
+                  }
+                },
+                "Function": 2
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableValueDataLabel": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Share of companies by pre tax result'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "863a9a548ba1eaacb564",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "NACERev 2_EN"
+              }
+            },
+            "Property": "Industry"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "17a62b09f00afe011d16",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "NACERev 2_EN"
+              }
+            },
+            "Property": "Titel"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "a04f761e249f903f2020",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "P/L_before_tax"
+                  }
+                },
+                "Property": "BvD ID number"
+              }
+            },
+            "Function": 2
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "45460f62228a9d83af31",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "P/L_before_tax"
+              }
+            },
+            "Property": "Profit or Loss"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

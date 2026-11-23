@@ -21,7 +21,7 @@ table Total_assets
 		dataType: int64
 		formatString: 0
 		lineageTag: 2430b4d2-f696-4b04-86c1-6036bbb3ac9d
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Year
 
 		annotation SummarizationSetBy = Automatic

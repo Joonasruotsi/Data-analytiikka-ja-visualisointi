@@ -1,0 +1,165 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "baa2f6a27381f4dde1ba",
+  "position": {
+    "x": 1004.4444444444445,
+    "y": 95.555555555555557,
+    "z": 4000,
+    "height": 462.22222222222223,
+    "width": 915.55555555555554,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NACERev 2_EN"
+                    }
+                  },
+                  "Property": "Industry"
+                }
+              },
+              "queryRef": "NACERev 2_EN.Industry",
+              "nativeQueryRef": "Industry",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NACERev 2_EN"
+                    }
+                  },
+                  "Property": "Titel"
+                }
+              },
+              "queryRef": "NACERev 2_EN.Titel",
+              "nativeQueryRef": "Titel",
+              "active": false
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Finance_ID"
+                    }
+                  },
+                  "Property": "Profit before tax (%)"
+                }
+              },
+              "queryRef": "Finance_ID.Profit before tax (%)",
+              "nativeQueryRef": "Profit before tax (%)",
+              "format": "0.00"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Finance_ID"
+                  }
+                },
+                "Property": "Profit before tax (%)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "2163d40e16f5a07634f7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "NACERev 2_EN"
+              }
+            },
+            "Property": "Industry"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "943941bde4c4d430d094",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Finance_ID"
+              }
+            },
+            "Property": "Profit before tax (%)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "458638282bcb77b25ee5",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "NACERev 2_EN"
+              }
+            },
+            "Property": "Titel"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

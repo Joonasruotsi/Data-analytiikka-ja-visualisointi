@@ -222,20 +222,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "19d842708e1e59bf275e",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Country_Codes"
-              }
-            },
-            "Property": "European Country"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
         "name": "e628ef245865e8680b55",
         "type": "Exclude",
         "filter": {

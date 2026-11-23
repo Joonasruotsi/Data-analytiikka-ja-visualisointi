@@ -5,45 +5,17 @@
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "8f10c52fec496c58438d",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Finance_ID"
-              }
-            },
-            "Property": "Pre-tax Margin %"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "Drillthrough"
-      }
-    ]
-  },
   "pageBinding": {
-    "name": "aa9a5b1fb94fda48db07",
-    "type": "Drillthrough",
-    "parameters": [
-      {
-        "name": "45e5bafc8db25ba8983d",
-        "boundFilter": "8f10c52fec496c58438d",
-        "asAggregation": false,
-        "qnaSingleSelectRequired": false,
-        "fieldExpr": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Finance_ID"
-              }
-            },
-            "Property": "Pre-tax Margin %"
-          }
-        }
-      }
-    ]
-  }
+    "name": "926e5a7270ed2a216a59",
+    "type": "Default",
+    "parameters": [],
+    "referenceScope": "CrossReport"
+  },
+  "visualInteractions": [
+    {
+      "source": "d923062b4bc0f0388b60",
+      "target": "d0a55d9bc76d125807ed",
+      "type": "NoFilter"
+    }
+  ]
 }

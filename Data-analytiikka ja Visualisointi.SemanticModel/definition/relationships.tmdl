@@ -13,12 +13,10 @@ relationship dfa4280d-1a68-f58e-95b7-abce55e9ed49
 	toColumn: 'NACERev 2_EN'.'NACE Rev. 2 code'
 
 relationship 2b1e8dfd-5a69-f995-a71e-c90e721d5ea6
-	crossFilteringBehavior: bothDirections
 	fromColumn: Total_assets.'BvD ID number'
 	toColumn: Finance_ID.'BvD ID number'
 
 relationship d7c640f0-ffd0-1dd7-0bd0-9bf407ce3538
-	crossFilteringBehavior: bothDirections
 	fromColumn: P/L_before_tax.'BvD ID number'
 	toColumn: Finance_ID.'BvD ID number'
 
@@ -33,17 +31,14 @@ relationship 61e1ae12-5b86-1867-879d-3f21d943becf
 	toColumn: Country_Codes.Country_name
 
 relationship d279f624-a93f-630c-b79b-81161f347122
-	crossFilteringBehavior: bothDirections
 	fromColumn: Stock_closing_Q.'BvD ID number'
 	toColumn: Finance_ID.'BvD ID number'
 
 relationship 1919cf4e-9cf5-13a6-9e76-14cc9732a230
-	crossFilteringBehavior: bothDirections
 	fromColumn: Stock_market_cap.'BvD ID number'
 	toColumn: Finance_ID.'BvD ID number'
 
 relationship 25da2987-a1bd-fd56-1c47-49874cba6944
-	crossFilteringBehavior: bothDirections
 	fromColumn: Operating_revenue.'BvD ID number'
 	toColumn: Finance_ID.'BvD ID number'
 
@@ -52,12 +47,10 @@ relationship 849459fd-5537-eac8-7004-f85f612e63cf
 	toColumn: Years.Year
 
 relationship 6052be60-2531-a1d7-c668-d8299e160e6a
-	isActive: false
 	fromColumn: Total_assets.Year
 	toColumn: Years.Year
 
 relationship 41086790-9672-1f81-bcdc-759bbb1c46d0
-	isActive: false
 	fromColumn: P/L_before_tax.Year
 	toColumn: Years.Year
 
@@ -71,7 +64,6 @@ relationship 48350f50-1756-5226-13c5-dd83e96637b1
 	toColumn: DATES.Date
 
 relationship cb2dca06-2a1a-b942-a34f-178d08029b2c
-	isActive: false
 	fromColumn: Stock_market_cap.Date
 	toColumn: DATES.Date
 

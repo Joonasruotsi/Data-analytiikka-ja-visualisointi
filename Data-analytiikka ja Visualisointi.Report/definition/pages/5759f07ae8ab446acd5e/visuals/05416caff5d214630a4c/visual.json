@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "05416caff5d214630a4c",
   "position": {
-    "x": 715,
-    "y": 0,
-    "z": 1003,
-    "height": 623,
-    "width": 705,
-    "tabOrder": 1003
+    "x": 0,
+    "y": 557.77777777777771,
+    "z": 3000,
+    "height": 522.22222222222217,
+    "width": 1004.4444444444445,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -29,14 +29,169 @@
               "queryRef": "NACERev 2_EN.Industry",
               "nativeQueryRef": "Industry",
               "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NACERev 2_EN"
+                    }
+                  },
+                  "Property": "Titel"
+                }
+              },
+              "queryRef": "NACERev 2_EN.Titel",
+              "nativeQueryRef": "Titel",
+              "active": false
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Finance_ID"
+                    }
+                  },
+                  "Property": "Profit before tax (%)"
+                }
+              },
+              "queryRef": "Finance_ID.Profit before tax (%)",
+              "nativeQueryRef": "Profit before tax (%)"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Finance_ID"
+                    }
+                  },
+                  "Property": "Profit before Tax"
+                }
+              },
+              "queryRef": "Finance_ID.Profit before Tax",
+              "nativeQueryRef": "Profit before Tax",
+              "format": "#,0"
             }
           ]
         }
       },
       "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Finance_ID"
+                  }
+                },
+                "Property": "Profit before Tax"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
         "isDefaultSort": true
       }
     },
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "0a9023c2ad509df87c04",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "NACERev 2_EN"
+              }
+            },
+            "Property": "Industry"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "6ed082b43d19e18cf100",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Finance_ID"
+              }
+            },
+            "Property": "Profit before Tax"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6abc8e4dd4725b8f6d11",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Finance_ID"
+              }
+            },
+            "Property": "Profit before tax (%)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8835bc8845911b931f06",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "NACERev 2_EN"
+              }
+            },
+            "Property": "Titel"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

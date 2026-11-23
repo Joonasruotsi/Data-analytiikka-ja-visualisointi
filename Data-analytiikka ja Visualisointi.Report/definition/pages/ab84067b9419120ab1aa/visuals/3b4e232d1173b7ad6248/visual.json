@@ -4,10 +4,10 @@
   "position": {
     "x": 607.2031791864498,
     "y": 347.49579531754654,
-    "z": 7,
+    "z": 7000,
     "height": 720.59654397428073,
     "width": 641.95275871820445,
-    "tabOrder": 7
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -115,20 +115,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "d0fdd2cd2cf2cab1a62b",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Finance_ID"
-              }
-            },
-            "Property": "Revenue Growth %"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
         "name": "1d58046ae455f8800225",
         "field": {
           "Column": {
@@ -233,20 +219,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "8dd3a5dca58eb39e54cb",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Country_Codes"
-              }
-            },
-            "Property": "European Country"
-          }
-        },
-        "type": "Categorical"
       }
     ]
   }

@@ -53,6 +53,14 @@ table P/L_before_tax
 
 		annotation PBI_FormatHint = {"currencyCulture":"fi-FI"}
 
+	column 'Profit or Loss'
+		dataType: string
+		lineageTag: 46512579-cda1-4aa1-be42-0c9102232757
+		summarizeBy: none
+		sourceColumn: Profit or Loss
+
+		annotation SummarizationSetBy = Automatic
+
 	partition P/L_before_tax = m
 		mode: import
 		source =
@@ -76,9 +84,12 @@ table P/L_before_tax
 				  #"Renamed columns 2" = Table.RenameColumns(#"Added custom", {{"Custom", "P/L_before_tax"}}),
 				  #"Changed column type" = Table.TransformColumnTypes(#"Renamed columns 2", {{"P/L_before_tax", Int64.Type}}),
 				  #"Added custom 1" = Table.AddColumn(#"Changed column type", "P/L_before_tax (bn eur)", each [#"P/L_before_tax"] / 1000000000),
-				  #"Changed column type 1" = Table.TransformColumnTypes(#"Added custom 1", {{"P/L_before_tax (bn eur)", Currency.Type}})
+				  #"Changed column type 1" = Table.TransformColumnTypes(#"Added custom 1", {{"P/L_before_tax (bn eur)", Currency.Type}}),
+				  #"Added custom 2" = Table.AddColumn(#"Changed column type 1", "Profit or Loss", each if [#"P/L_before_tax"] = null then null
+				else if [#"P/L_before_tax"] > 0 then "Profit"
+				else "Loss")
 				in
-				    #"Changed column type 1"
+				    #"Added custom 2"
 
 	annotation PBI_NavigationStepName = Navigation
 

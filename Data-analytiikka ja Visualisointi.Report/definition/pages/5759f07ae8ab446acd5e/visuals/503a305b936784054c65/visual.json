@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "503a305b936784054c65",
   "position": {
-    "x": 1619.6319018404906,
-    "y": 90.306748466257659,
+    "x": 925,
+    "y": 0,
     "z": 1000,
-    "height": 124.66257668711656,
-    "width": 300.3680981595092,
+    "height": 96,
+    "width": 308,
     "tabOrder": 1000
   },
   "visual": {
@@ -62,13 +62,6 @@
                   "Value": "true"
                 }
               }
-            },
-            "isInvertedSelectionMode": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
             }
           }
         }
@@ -85,6 +78,34 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Country'"
                 }
               }
             }
@@ -143,6 +164,20 @@
             }
           ]
         }
+      },
+      {
+        "name": "d6d2cbc2778de29f54c5",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country_Codes"
+              }
+            },
+            "Property": "Country_name"
+          }
+        },
+        "type": "Categorical"
       }
     ]
   }

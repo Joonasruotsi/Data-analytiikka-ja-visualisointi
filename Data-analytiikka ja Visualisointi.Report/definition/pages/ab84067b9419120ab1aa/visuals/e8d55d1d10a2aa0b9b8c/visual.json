@@ -4,10 +4,10 @@
   "position": {
     "x": 0,
     "y": 347.49579531754654,
-    "z": 6,
+    "z": 6000,
     "height": 733.39902064387456,
     "width": 585.256076324289,
-    "tabOrder": 6
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "azureMap",
