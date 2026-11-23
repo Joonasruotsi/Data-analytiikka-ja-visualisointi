@@ -75,5 +75,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a2d823c89cc79ffbfed3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "P/L_before_tax"
+              }
+            },
+            "Property": "Profit or Loss"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }
