@@ -1,4 +1,4 @@
-expression DataPath = "C:\Users\Joona\OneDrive\Tiedostot\GitHub\Data-analytiikka-ja-visualisointi\Data\" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
+expression DataPath = "C:\Users\Joona\OneDrive\Tiedostot\GitHub\Data-analytiikka-ja-visualisointi\Data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: dd333687-8413-47da-a89d-0d8b48d78119
 
 	annotation PBI_NavigationStepName = Navigation
@@ -6,28 +6,28 @@ expression DataPath = "C:\Users\Joona\OneDrive\Tiedostot\GitHub\Data-analytiikka
 	annotation PBI_ResultType = Text
 
 /// Markku
-expression 'DataPath Markku' = "C:\Users\aahma\OneDrive\Tiedostot\GitHub\Data-analytiikka-ja-visualisointi\Data\" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
+expression 'DataPath Markku' = "C:\Users\aahma\OneDrive\Tiedostot\GitHub\Data-analytiikka-ja-visualisointi\Data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 323b9965-246e-4b95-8c49-5f4188eeb7f5
 
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Text
 
-expression Datapath_Joonas = "C:\Users\Joona\OneDrive\Tiedostot\GitHub\Data-analytiikka-ja-visualisointi\Data\" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type any]
+expression Datapath_Joonas = "C:\Users\Joona\OneDrive\Tiedostot\GitHub\Data-analytiikka-ja-visualisointi\Data\" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
 	lineageTag: 52309f17-4e0e-4025-bd6e-b5410dee4cbd
 
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Text
 
-expression 'DataPath Pyry' = "C:\Users\pyrym\OneDrive\Documents\GitHub\Data-analytiikka-ja-visualisointi\Data\" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
+expression 'DataPath Pyry' = "C:\Users\pyrym\OneDrive\Documents\GitHub\Data-analytiikka-ja-visualisointi\Data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 3b5c4941-a2ff-46b7-9e88-cf5fd70acb27
 
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Text
 
-expression 'DataPath Aaro' = "x" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
+expression 'DataPath Aaro' = "C:\Users\Aaro Ajalin\Documents\GitHub\Data-analytiikka-ja-visualisointi\Data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 197838b1-a948-48f3-9e13-cc4a092e37eb
 
 	annotation PBI_NavigationStepName = Navigation
