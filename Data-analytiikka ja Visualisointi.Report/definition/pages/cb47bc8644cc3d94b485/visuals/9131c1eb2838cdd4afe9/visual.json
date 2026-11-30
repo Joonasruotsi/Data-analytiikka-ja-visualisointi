@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "9131c1eb2838cdd4afe9",
   "position": {
     "x": 1017,
     "y": 526,
-    "z": 2006,
+    "z": 8000,
     "height": 554,
     "width": 899,
-    "tabOrder": 2006
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "lineChart",
@@ -92,34 +92,6 @@
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "777d63124d9360e5d07c",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DATES"
-              }
-            },
-            "Property": "Date"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "d388d5e81aae759aec55",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Finance_ID"
-              }
-            },
-            "Property": "Indexed share price"
-          }
-        },
-        "type": "Advanced"
-      },
       {
         "name": "8f727d1ac5c49441ab0b",
         "field": {

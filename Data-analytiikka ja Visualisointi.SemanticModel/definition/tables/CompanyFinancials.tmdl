@@ -1,0 +1,76 @@
+table CompanyFinancials
+	lineageTag: de16bb34-9590-4a30-b979-4982b2daeec9
+
+	column 'Company name Latin alphabet'
+		dataType: string
+		lineageTag: d11cecbb-b274-4269-937e-07ed1997f20d
+		summarizeBy: none
+		sourceColumn: Company name Latin alphabet
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BvD ID number'
+		dataType: string
+		lineageTag: 77a23674-176a-4cbb-aa36-aaf47fd2d6ff
+		summarizeBy: none
+		sourceColumn: BvD ID number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: ea98a830-f3bc-43aa-9a4c-149aa75c412f
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Operating_revenue(eur)
+		dataType: int64
+		formatString: 0
+		lineageTag: d0a1eecb-9ae5-4811-9d05-460beafe5d96
+		summarizeBy: sum
+		sourceColumn: Operating_revenue(eur)
+
+		annotation SummarizationSetBy = Automatic
+
+	column P/L_before_tax(eur)
+		dataType: int64
+		formatString: 0
+		lineageTag: 06e4b081-672f-415f-aaa9-a7f2d2356019
+		summarizeBy: sum
+		sourceColumn: P/L_before_tax(eur)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Profit or Loss'
+		dataType: string
+		lineageTag: 749d8f7d-2384-4eec-8f48-6e0d92d882fd
+		summarizeBy: none
+		sourceColumn: Profit or Loss
+
+		annotation SummarizationSetBy = Automatic
+
+	column Assets(eur)
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a88f136-232a-408b-8939-bfc7db9d573b
+		summarizeBy: sum
+		sourceColumn: Assets(eur)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CompanyFinancials = m
+		mode: import
+		source =
+				let
+				  Source = Table.NestedJoin(Operating_revenue, {"BvD ID number", "Year"}, #"P/L_before_tax", {"BvD ID number", "Year"}, "P/L_before_tax", JoinKind.Inner),
+				  #"Merged queries" = Table.NestedJoin(Source, {"BvD ID number", "Year"}, Total_assets, {"BvD ID number", "Year"}, "Total_assets", JoinKind.Inner),
+				  #"Expanded P/L_before_tax" = Table.ExpandTableColumn(#"Merged queries", "P/L_before_tax", {"P/L_before_tax(eur)", "Profit or Loss"}, {"P/L_before_tax(eur)", "Profit or Loss"}),
+				  #"Expanded Total_assets" = Table.ExpandTableColumn(#"Expanded P/L_before_tax", "Total_assets", {"Assets(eur)"}, {"Assets(eur)"})
+				in
+				  #"Expanded Total_assets"
+
+	annotation PBI_ResultType = Table
+

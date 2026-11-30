@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e8d55d1d10a2aa0b9b8c",
   "position": {
     "x": 0,
@@ -56,7 +56,7 @@
                       "Entity": "Finance_ID"
                     }
                   },
-                  "Property": "Revenue"
+                  "Property": "Revenue(€)"
                 }
               },
               "queryRef": "Finance_ID.Revenue",

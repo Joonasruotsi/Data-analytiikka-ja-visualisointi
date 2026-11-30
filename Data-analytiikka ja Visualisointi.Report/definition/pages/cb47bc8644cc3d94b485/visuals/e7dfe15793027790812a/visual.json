@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e7dfe15793027790812a",
   "position": {
     "x": 1603,
     "y": 0,
-    "z": 2007,
+    "z": 9000,
     "height": 99,
     "width": 317,
-    "tabOrder": 2007
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -81,28 +81,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "eb75b0475ccedfb72f5c",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Stock_market_cap"
-                  }
-                },
-                "Property": "BvD ID number"
-              }
-            },
-            "Function": 2
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

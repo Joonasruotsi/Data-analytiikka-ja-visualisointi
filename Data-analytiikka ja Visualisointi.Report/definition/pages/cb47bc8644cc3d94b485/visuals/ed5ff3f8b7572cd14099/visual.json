@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "ed5ff3f8b7572cd14099",
   "position": {
     "x": 960,
@@ -209,20 +209,6 @@
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "6fc9c35771adfba10868",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Country_Codes"
-              }
-            },
-            "Property": "Country_name"
-          }
-        },
-        "type": "Categorical"
-      },
       {
         "name": "2e871398d48b38ea9431",
         "field": {

@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d923062b4bc0f0388b60",
   "position": {
-    "x": 1233,
+    "x": 1233.2914451425809,
     "y": 0,
-    "z": 5000,
-    "height": 96,
-    "width": 302,
-    "tabOrder": 5000
+    "z": 3000,
+    "height": 69.598840019333011,
+    "width": 301.59497341710971,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "listSlicer",
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "P/L_before_tax"
+                      "Entity": "CompanyFinancials"
                     }
                   },
                   "Property": "Profit or Loss"
                 }
               },
-              "queryRef": "P/L_before_tax.Profit or Loss",
+              "queryRef": "CompanyFinancials.Profit or Loss",
               "nativeQueryRef": "Profit or Loss",
               "active": true
             }
@@ -44,6 +44,13 @@
                   "Value": "true"
                 }
               }
+            },
+            "singleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -52,13 +59,6 @@
         {
           "properties": {
             "dropdownMode": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "isInvertedSelectionMode": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -74,24 +74,79 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "a2d823c89cc79ffbfed3",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "P/L_before_tax"
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "spacing": [
+        {
+          "properties": {
+            "spaceAbovePlotArea": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
               }
             },
-            "Property": "Profit or Loss"
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            }
           }
-        },
-        "type": "Categorical"
-      }
-    ]
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
   }
 }

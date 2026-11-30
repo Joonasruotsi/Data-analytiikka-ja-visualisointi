@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d0a55d9bc76d125807ed",
   "position": {
-    "x": 1004.4444444444445,
-    "y": 557.77777777777771,
-    "z": 7000,
-    "height": 522.22222222222217,
-    "width": 915.55555555555554,
-    "tabOrder": 7000
+    "x": 0,
+    "y": 614.15185783521815,
+    "z": 5000,
+    "height": 465.72911750825858,
+    "width": 1047.4374705049552,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "hundredPercentStackedBarChart",
@@ -54,13 +54,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "P/L_before_tax"
+                      "Entity": "CompanyFinancials"
                     }
                   },
                   "Property": "Profit or Loss"
                 }
               },
-              "queryRef": "P/L_before_tax.Profit or Loss",
+              "queryRef": "CompanyFinancials.Profit or Loss",
               "nativeQueryRef": "Profit or Loss"
             }
           ]
@@ -74,17 +74,17 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "P/L_before_tax"
+                          "Entity": "CompanyFinancials"
                         }
                       },
                       "Property": "BvD ID number"
                     }
                   },
-                  "Function": 2
+                  "Function": 5
                 }
               },
-              "queryRef": "CountNonNull(P/L_before_tax.BvD ID number)",
-              "nativeQueryRef": "Count of BvD ID number1"
+              "queryRef": "CountNonNull(CompanyFinancials.BvD ID number)",
+              "nativeQueryRef": "Count of BvD ID number"
             }
           ]
         }
@@ -98,13 +98,13 @@
                   "Column": {
                     "Expression": {
                       "SourceRef": {
-                        "Entity": "P/L_before_tax"
+                        "Entity": "CompanyFinancials"
                       }
                     },
                     "Property": "BvD ID number"
                   }
                 },
-                "Function": 2
+                "Function": 5
               }
             },
             "direction": "Descending"
@@ -128,6 +128,27 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "detailFontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "detailFontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Bold'', wf_segoe-ui_bold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "enableDetailDataLabel": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -219,6 +240,39 @@
             ]
           }
         }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "preferredCategoryWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "20L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "layout": [
+        {
+          "properties": {
+            "stackedGapSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -242,6 +296,38 @@
               "expr": {
                 "Literal": {
                   "Value": "'Share of companies by pre tax result'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
                 }
               }
             }

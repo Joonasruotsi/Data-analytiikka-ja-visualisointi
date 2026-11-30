@@ -12,14 +12,6 @@ relationship dfa4280d-1a68-f58e-95b7-abce55e9ed49
 	fromColumn: Main_ID.'NACE Rev. 2 code'
 	toColumn: 'NACERev 2_EN'.'NACE Rev. 2 code'
 
-relationship 2b1e8dfd-5a69-f995-a71e-c90e721d5ea6
-	fromColumn: Total_assets.'BvD ID number'
-	toColumn: Finance_ID.'BvD ID number'
-
-relationship d7c640f0-ffd0-1dd7-0bd0-9bf407ce3538
-	fromColumn: P/L_before_tax.'BvD ID number'
-	toColumn: Finance_ID.'BvD ID number'
-
 relationship b5c80c0d-a96c-336a-f18e-cac2d35f3dbb
 	crossFilteringBehavior: bothDirections
 	fromColumn: GDP_growth_rate_2015-2025.Country_name
@@ -38,22 +30,6 @@ relationship 1919cf4e-9cf5-13a6-9e76-14cc9732a230
 	fromColumn: Stock_market_cap.'BvD ID number'
 	toColumn: Finance_ID.'BvD ID number'
 
-relationship 25da2987-a1bd-fd56-1c47-49874cba6944
-	fromColumn: Operating_revenue.'BvD ID number'
-	toColumn: Finance_ID.'BvD ID number'
-
-relationship 849459fd-5537-eac8-7004-f85f612e63cf
-	fromColumn: Operating_revenue.Year
-	toColumn: Years.Year
-
-relationship 6052be60-2531-a1d7-c668-d8299e160e6a
-	fromColumn: Total_assets.Year
-	toColumn: Years.Year
-
-relationship 41086790-9672-1f81-bcdc-759bbb1c46d0
-	fromColumn: P/L_before_tax.Year
-	toColumn: Years.Year
-
 relationship 25dbdb1a-556f-4f4f-9d6e-ed2388857334
 	joinOnDateBehavior: datePartOnly
 	fromColumn: DATES.Date
@@ -70,4 +46,12 @@ relationship cb2dca06-2a1a-b942-a34f-178d08029b2c
 relationship AutoDetected_b7e3788e-ced3-4912-8567-c3274cd86e77
 	fromColumn: european_population_2015_2025.country
 	toColumn: Country_Codes.Country_name
+
+relationship 45a350ac-6c9e-5b65-f354-e25a994e5ede
+	fromColumn: CompanyFinancials.'BvD ID number'
+	toColumn: Finance_ID.'BvD ID number'
+
+relationship 85a92e42-15b3-54ad-30e8-274548c3f0d4
+	fromColumn: CompanyFinancials.Year
+	toColumn: Years.Year
 

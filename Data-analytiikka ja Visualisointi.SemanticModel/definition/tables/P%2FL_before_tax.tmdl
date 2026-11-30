@@ -18,40 +18,22 @@ table P/L_before_tax
 		annotation SummarizationSetBy = Automatic
 
 	column Year
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: a5bf17b2-2249-429a-8d3c-5498b82a9c98
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: Year
 
 		annotation SummarizationSetBy = Automatic
 
-	column P/L_before_tax_k_eur
-		dataType: string
-		lineageTag: 9ec61250-f80d-4c44-885e-a032207bd65e
-		summarizeBy: none
-		sourceColumn: P/L_before_tax_k_eur
-
-		annotation SummarizationSetBy = Automatic
-
-	column P/L_before_tax
+	column P/L_before_tax(eur)
 		dataType: int64
 		formatString: 0
 		lineageTag: a4b8a3d4-3518-4a62-8eb0-e1c7b3fd2bd4
 		summarizeBy: sum
-		sourceColumn: P/L_before_tax
+		sourceColumn: P/L_before_tax(eur)
 
 		annotation SummarizationSetBy = Automatic
-
-	column 'P/L_before_tax (bn eur)'
-		dataType: decimal
-		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
-		lineageTag: 578468f7-35a5-492f-ac60-f1ade4f941c7
-		summarizeBy: sum
-		sourceColumn: P/L_before_tax (bn eur)
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"currencyCulture":"fi-FI"}
 
 	column 'Profit or Loss'
 		dataType: string
@@ -87,9 +69,12 @@ table P/L_before_tax
 				  #"Changed column type 1" = Table.TransformColumnTypes(#"Added custom 1", {{"P/L_before_tax (bn eur)", Currency.Type}}),
 				  #"Added custom 2" = Table.AddColumn(#"Changed column type 1", "Profit or Loss", each if [#"P/L_before_tax"] = null then null
 				else if [#"P/L_before_tax"] > 0 then "Profit"
-				else "Loss")
+				else "Loss"),
+				  #"Changed column type 2" = Table.TransformColumnTypes(#"Added custom 2", {{"Year", Int64.Type}}),
+				  #"Removed columns 1" = Table.RemoveColumns(#"Changed column type 2", {"P/L_before_tax_k_eur", "P/L_before_tax (bn eur)"}),
+				  #"Renamed columns 3" = Table.RenameColumns(#"Removed columns 1", {{"P/L_before_tax", "P/L_before_tax(eur)"}})
 				in
-				    #"Added custom 2"
+				    #"Renamed columns 3"
 
 	annotation PBI_NavigationStepName = Navigation
 

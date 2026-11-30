@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "8e1dfa5b8a5bf9e1dc8c",
   "position": {
     "x": 0,
     "y": 108,
-    "z": 2003,
+    "z": 5000,
     "height": 418,
     "width": 1017,
-    "tabOrder": 2003
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "lineChart",
@@ -75,34 +75,6 @@
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "a8479d8e2c38c1be0a9c",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Finance_ID"
-              }
-            },
-            "Property": "Stock market cap"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "b939df528ca2951480bb",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DATES"
-              }
-            },
-            "Property": "Date"
-          }
-        },
-        "type": "Categorical"
-      },
       {
         "name": "fe822fa31f8c770ffd9a",
         "field": {

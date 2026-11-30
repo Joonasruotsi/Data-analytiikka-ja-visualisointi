@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d4fef0fab7a1fecea7ec",
   "position": {
     "x": 0,
     "y": 526,
-    "z": 2005,
+    "z": 7000,
     "height": 554,
     "width": 1017,
-    "tabOrder": 2005
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -86,51 +86,5 @@
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "13b845f39c3aecd5ed84",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "NACERev 2_EN"
-              }
-            },
-            "Property": "Industry"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "71296fdcf638fa93eb5d",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "NACERev 2_EN"
-              }
-            },
-            "Property": "Titel"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "6669d5c55154241df874",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Finance_ID"
-              }
-            },
-            "Property": "Stock market cap"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

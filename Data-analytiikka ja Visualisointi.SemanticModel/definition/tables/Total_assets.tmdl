@@ -21,24 +21,17 @@ table Total_assets
 		dataType: int64
 		formatString: 0
 		lineageTag: 2430b4d2-f696-4b04-86c1-6036bbb3ac9d
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: Year
 
 		annotation SummarizationSetBy = Automatic
 
-	column Assets_k_eur
-		dataType: string
-		lineageTag: 536f0454-e82d-4f85-9d29-5db70eab9829
-		summarizeBy: none
-		sourceColumn: Assets_k_eur
-
-		annotation SummarizationSetBy = Automatic
-
-	column Assets
-		dataType: string
+	column Assets(eur)
+		dataType: int64
+		formatString: 0
 		lineageTag: a14cd20d-2070-47e2-b505-f1c76ee38e03
-		summarizeBy: none
-		sourceColumn: Assets
+		summarizeBy: sum
+		sourceColumn: Assets(eur)
 
 		annotation SummarizationSetBy = Automatic
 
@@ -62,9 +55,12 @@ table Total_assets
 				  #"Changed column type" = Table.TransformColumnTypes(#"Extracted last characters", {{"Year", Int64.Type}}),
 				  #"Renamed columns 1" = Table.RenameColumns(#"Changed column type", {{"Value", "Assets_k_eur"}}),
 				  #"Added custom" = Table.AddColumn(#"Renamed columns 1", "Assets", each if [Assets_k_eur] = "n.a." then null
-				else Number.From([Assets_k_eur]) * 1000)
+				else Number.From([Assets_k_eur]) * 1000),
+				  #"Removed columns 1" = Table.RemoveColumns(#"Added custom", {"Assets_k_eur"}),
+				  #"Renamed columns 2" = Table.RenameColumns(#"Removed columns 1", {{"Assets", "Assets(eur)"}}),
+				  #"Changed column type 1" = Table.TransformColumnTypes(#"Renamed columns 2", {{"Assets(eur)", Int64.Type}})
 				in
-				    #"Added custom"
+				    #"Changed column type 1"
 
 	annotation PBI_NavigationStepName = Navigation
 

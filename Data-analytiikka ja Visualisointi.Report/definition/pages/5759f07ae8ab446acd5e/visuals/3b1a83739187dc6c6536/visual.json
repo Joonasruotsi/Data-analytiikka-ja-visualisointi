@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "3b1a83739187dc6c6536",
   "position": {
     "x": 0,
-    "y": 95.555555555555557,
+    "y": 69.768758848513443,
     "z": 2000,
-    "height": 462.22222222222223,
-    "width": 1004.4444444444445,
+    "height": 544.55875412930618,
+    "width": 1047.4374705049552,
     "tabOrder": 2000
   },
   "visual": {
@@ -57,11 +57,11 @@
                       "Entity": "Finance_ID"
                     }
                   },
-                  "Property": "Profit before tax (%)"
+                  "Property": "Profit before tax(€)"
                 }
               },
-              "queryRef": "Finance_ID.Profit before tax %",
-              "nativeQueryRef": "Profit before tax (%)"
+              "queryRef": "Finance_ID.Profit before tax(€)",
+              "nativeQueryRef": "Profit before tax(€)"
             }
           ]
         },
@@ -75,12 +75,11 @@
                       "Entity": "Finance_ID"
                     }
                   },
-                  "Property": "Revenue"
+                  "Property": "Revenue(€)"
                 }
               },
-              "queryRef": "Finance_ID.Revenue",
-              "nativeQueryRef": "Revenue",
-              "format": "#,0"
+              "queryRef": "Finance_ID.Revenue(€)",
+              "nativeQueryRef": "Revenue(€)"
             }
           ]
         }
@@ -95,7 +94,7 @@
                     "Entity": "Finance_ID"
                   }
                 },
-                "Property": "Revenue"
+                "Property": "Revenue(€)"
               }
             },
             "direction": "Descending"
@@ -127,6 +126,27 @@
                   "Value": "true"
                 }
               }
+            },
+            "enableTitleDataLabel": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "labelOverflow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "optimizeLabelDisplay": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -153,6 +173,55 @@
                   "Value": "false"
                 }
               }
+            },
+            "outerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "35L"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "50L"
+                }
+              }
+            },
+            "concatenateLabels": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "autoExpand": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "preferredCategoryWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
             }
           }
         }
@@ -169,6 +238,26 @@
             }
           }
         }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fillTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "borderShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -179,6 +268,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'left'"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Revenue(€) by Industry'"
                 }
               }
             }
@@ -230,6 +326,71 @@
             }
           }
         }
+      ],
+      "border": [
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "sentenceTemplate": {
+              "expr": {
+                "Literal": {
+                  "Value": "''"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
@@ -237,60 +398,57 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "1c374f4fba5c6fb0522c",
+        "name": "89a0765136ca1180d266",
         "field": {
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "NACERev 2_EN"
+                "Entity": "P/L_before_tax"
               }
             },
-            "Property": "Industry"
+            "Property": "Profit or Loss"
           }
         },
-        "type": "Categorical"
-      },
-      {
-        "name": "89a4396223c547700d0d",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "NACERev 2_EN"
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "P/L_before_tax",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "Comparison": {
+                      "ComparisonKind": 0,
+                      "Left": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "p"
+                            }
+                          },
+                          "Property": "Profit or Loss"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "null"
+                        }
+                      }
+                    }
+                  }
+                }
               }
-            },
-            "Property": "Titel"
-          }
+            }
+          ]
         },
-        "type": "Categorical"
-      },
-      {
-        "name": "636e181c6105e5fd1960",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Finance_ID"
-              }
-            },
-            "Property": "Profit before tax (%)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "64720a32bc54f0405b23",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Finance_ID"
-              }
-            },
-            "Property": "Revenue"
-          }
-        },
-        "type": "Advanced"
+        "howCreated": "User"
       }
     ]
   }
