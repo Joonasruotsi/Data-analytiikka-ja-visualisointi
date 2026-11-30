@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "5b24f00a8532a76f1bb3",
   "position": {
     "x": 898.00229211008082,
@@ -52,22 +52,7 @@
           ]
         },
         "Values": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Finance_ID"
-                    }
-                  },
-                  "Property": "Pre-tax Margin(%)(excluding companies with negative and 0 revenue)"
-                }
-              },
-              "queryRef": "Finance_ID.Pre-tax Margin(%)(excluding companies with negative and 0 revenue)",
-              "nativeQueryRef": "Pre-tax Margin(%)(excluding companies with negative and 0 revenue)"
-            }
-          ]
+          "projections": []
         }
       }
     },

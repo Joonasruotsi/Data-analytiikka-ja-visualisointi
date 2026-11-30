@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "2dbdb3d53464e959ee69",
   "position": {
     "x": 958.35682498102312,
@@ -38,10 +38,17 @@
       "data": [
         {
           "properties": {
+            "numericStart": {
+              "expr": {
+                "Literal": {
+                  "Value": "2016D"
+                }
+              }
+            },
             "numericEnd": {
               "expr": {
                 "Literal": {
-                  "Value": "2023D"
+                  "Value": "2024D"
                 }
               }
             },
@@ -71,21 +78,45 @@
                 "Where": [
                   {
                     "Condition": {
-                      "Comparison": {
-                        "ComparisonKind": 4,
+                      "And": {
                         "Left": {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Source": "y"
+                          "Comparison": {
+                            "ComparisonKind": 2,
+                            "Left": {
+                              "Column": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Source": "y"
+                                  }
+                                },
+                                "Property": "Year"
                               }
                             },
-                            "Property": "Year"
+                            "Right": {
+                              "Literal": {
+                                "Value": "2016D"
+                              }
+                            }
                           }
                         },
                         "Right": {
-                          "Literal": {
-                            "Value": "2023D"
+                          "Comparison": {
+                            "ComparisonKind": 4,
+                            "Left": {
+                              "Column": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Source": "y"
+                                  }
+                                },
+                                "Property": "Year"
+                              }
+                            },
+                            "Right": {
+                              "Literal": {
+                                "Value": "2024D"
+                              }
+                            }
                           }
                         }
                       }

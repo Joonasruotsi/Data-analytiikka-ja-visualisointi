@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "32682dcabd61f5f7d89b",
   "position": {
     "x": 623.66350633307036,
@@ -23,32 +23,16 @@
                       "Entity": "Finance_ID"
                     }
                   },
-                  "Property": "Profit before Tax (bn eur)"
+                  "Property": "Profit Margin %"
                 }
               },
-              "queryRef": "Finance_ID.Profit before Tax (bn eur)",
-              "nativeQueryRef": "Profit before Tax (bn eur)",
-              "format": "#,0.00 \"€\";-#,0.00 \"€\";#,0.00 \"€\""
+              "queryRef": "Finance_ID.Profit Margin %",
+              "nativeQueryRef": "Profit Margin %"
             }
           ]
         }
       },
       "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Finance_ID"
-                  }
-                },
-                "Property": "Profit before Tax (bn eur)"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
         "isDefaultSort": true
       }
     },

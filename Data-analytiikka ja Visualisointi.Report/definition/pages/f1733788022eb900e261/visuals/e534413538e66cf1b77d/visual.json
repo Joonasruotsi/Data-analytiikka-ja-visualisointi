@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e534413538e66cf1b77d",
   "position": {
     "x": 9.1446261925670154,
@@ -51,40 +51,10 @@
           ]
         },
         "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Finance_ID"
-                    }
-                  },
-                  "Property": "Revenue (bn eur)"
-                }
-              },
-              "queryRef": "Finance_ID.Revenue (bn eur)",
-              "nativeQueryRef": "Revenue (bn eur)"
-            }
-          ]
+          "projections": []
         }
       },
       "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Finance_ID"
-                  }
-                },
-                "Property": "Revenue (bn eur)"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
         "isDefaultSort": true
       }
     },

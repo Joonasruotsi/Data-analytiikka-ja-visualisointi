@@ -1,86 +1,6 @@
 table Finance_ID
 	lineageTag: c12759d0-6992-40ee-8cbb-5057b12e3846
 
-	measure 'Previous Year Revenue' =
-			
-			VAR CurrentYear =
-			    SELECTEDVALUE('Years'[Year])
-			RETURN
-			    CALCULATE(
-			        [Revenue(€)],
-			        REMOVEFILTERS('Years'),
-			        'Years'[Year] = CurrentYear - 1
-			    )
-		formatString: 0
-		lineageTag: def0f0bb-6dea-4c6d-a42b-98e43ff9d7d3
-
-	measure 'Revenue Growth %' =
-			
-			VAR StartYear =
-			    MIN('Operating_revenue'[Year])
-			
-			VAR EndYear =
-			    MAX('Operating_revenue'[Year])
-			
-			VAR StartRevenue =
-			    CALCULATE(
-			        [Revenue(€)],
-			        REMOVEFILTERS('Operating_revenue'[Year]),
-			        'Operating_revenue'[Year] = StartYear
-			    )
-			
-			VAR EndRevenue =
-			    CALCULATE(
-			        [Revenue(€)],
-			        REMOVEFILTERS('Operating_revenue'[Year]),
-			        'Operating_revenue'[Year] = EndYear
-			    )
-			
-			RETURN
-			    IF(
-			        StartYear = EndYear,
-			        BLANK(),
-			        DIVIDE(
-			            EndRevenue - StartRevenue,
-			            StartRevenue
-			        )
-			    )
-		formatString: 0.00\ %;-0.00\ %;0.00\ %
-		lineageTag: d24d111e-38ba-4f4b-83e4-ab2ccd8b2ad1
-
-	measure 'Previous Year Profit' =
-			VAR CurrentYear =
-			    SELECTEDVALUE('Years'[Year])
-			RETURN
-			    CALCULATE(
-			        [Profit before Tax(€)],
-			        REMOVEFILTERS('Years'),
-			        'Years'[Year] = CurrentYear - 1
-			    )
-		formatString: 0
-		lineageTag: 978528e5-bf59-457e-8153-8b556850eaf9
-
-	measure 'Profit Growth %' =
-			
-			DIVIDE(
-			    [Profit before Tax(€)] - [Previous Year Profit],
-			    [Previous Year Profit])
-		lineageTag: 340dd747-2869-4965-8575-dcfdb32d6220
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Revenue (bn eur)' = sum(Operating_revenue[Operating_revenue (Billion eur)])
-		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
-		lineageTag: 187c1c30-b67b-4896-9783-369e8662f685
-
-		annotation PBI_FormatHint = {"currencyCulture":"fi-FI"}
-
-	measure 'Profit before Tax (bn eur)' = ```
-			SUM('P/L_before_tax'[P/L_before_tax (bn eur)]) 
-			```
-		formatString: 0
-		lineageTag: 725bd870-79be-4a76-ae5b-f366f699efb0
-
 	measure 'Stock market cap' = sum(Stock_market_cap[Value(eur)])
 		formatString: 0
 		lineageTag: 5a5e9be4-7e89-4a9b-855a-012fb5d09756
@@ -127,6 +47,152 @@ table Finance_ID
 	measure ROA(%) = (sum(CompanyFinancials[P/L_before_tax(eur)])/sum(CompanyFinancials[Assets(eur)]))*100
 		formatString: 0
 		lineageTag: 5d078019-50af-4b7f-98a9-19563dd1ed81
+
+	measure 'Revenue Growth %' =
+			
+			VAR StartYear =
+			    MIN('Years'[Year])
+			
+			VAR EndYear =
+			    MAX('Years'[Year])
+			
+			VAR StartCompanies =
+			    CALCULATETABLE(
+			        VALUES('CompanyFinancials'[BvD ID number]),
+			        REMOVEFILTERS('Years'),
+			        'Years'[Year] = StartYear,
+			        NOT ISBLANK('CompanyFinancials'[Operating_revenue(eur)]),
+			        NOT ISBLANK('CompanyFinancials'[BvD ID number])
+			    )
+			
+			VAR EndCompanies =
+			    CALCULATETABLE(
+			        VALUES('CompanyFinancials'[BvD ID number]),
+			        REMOVEFILTERS('Years'),
+			        'Years'[Year] = EndYear,
+			        NOT ISBLANK('CompanyFinancials'[Operating_revenue(eur)]),
+			        NOT ISBLANK('CompanyFinancials'[BvD ID number])
+			    )
+			
+			VAR CommonCompanies =
+			    INTERSECT(StartCompanies, EndCompanies)
+			
+			VAR StartRevenue =
+			    CALCULATE(
+			        SUM('CompanyFinancials'[Operating_revenue(eur)]),
+			        REMOVEFILTERS('Years'),
+			        'Years'[Year] = StartYear,
+			        KEEPFILTERS(CommonCompanies)
+			    )
+			
+			VAR EndRevenue =
+			    CALCULATE(
+			        SUM('CompanyFinancials'[Operating_revenue(eur)]),
+			        REMOVEFILTERS('Years'),
+			        'Years'[Year] = EndYear,
+			        KEEPFILTERS(CommonCompanies)
+			    )
+			
+			VAR Growth =
+			    DIVIDE(
+			        EndRevenue - StartRevenue,
+			        StartRevenue
+			    )
+			
+			VAR MaxAllowedGrowth = 10
+			
+			RETURN
+			    IF(
+			        StartYear < EndYear &&
+			        StartRevenue > 0 &&
+			        NOT ISBLANK(EndRevenue) &&
+			        NOT ISBLANK(Growth) &&
+			        ABS(Growth) <= MaxAllowedGrowth,
+			        Growth,
+			        BLANK()
+			    )
+		lineageTag: cfbd77dd-402b-40ed-a2ac-e0786e1bcb3e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Profit Growth %' =
+			
+			VAR StartYear =
+			    MIN('Years'[Year])
+			
+			VAR EndYear =
+			    MAX('Years'[Year])
+			
+			VAR StartCompanies =
+			    CALCULATETABLE(
+			        VALUES('CompanyFinancials'[BvD ID number]),
+			        REMOVEFILTERS('Years'),
+			        'Years'[Year] = StartYear,
+			        NOT ISBLANK('CompanyFinancials'[P/L_before_tax(eur)]),
+			        NOT ISBLANK('CompanyFinancials'[BvD ID number])
+			    )
+			
+			VAR EndCompanies =
+			    CALCULATETABLE(
+			        VALUES('CompanyFinancials'[BvD ID number]),
+			        REMOVEFILTERS('Years'),
+			        'Years'[Year] = EndYear,
+			        NOT ISBLANK('CompanyFinancials'[P/L_before_tax(eur)]),
+			        NOT ISBLANK('CompanyFinancials'[BvD ID number])
+			    )
+			
+			VAR CommonCompanies =
+			    INTERSECT(StartCompanies, EndCompanies)
+			
+			VAR StartProfit =
+			    CALCULATE(
+			        SUM('CompanyFinancials'[P/L_before_tax(eur)]),
+			        REMOVEFILTERS('Years'),
+			        'Years'[Year] = StartYear,
+			        KEEPFILTERS(CommonCompanies)
+			    )
+			
+			VAR EndProfit =
+			    CALCULATE(
+			        SUM('CompanyFinancials'[P/L_before_tax(eur)]),
+			        REMOVEFILTERS('Years'),
+			        'Years'[Year] = EndYear,
+			        KEEPFILTERS(CommonCompanies)
+			    )
+			
+			VAR Growth =
+			    DIVIDE(
+			        EndProfit - StartProfit,
+			        ABS(StartProfit)
+			    )
+			
+			VAR MaxAllowedGrowth = 10
+			
+			RETURN
+			    IF(
+			        StartYear < EndYear &&
+			        NOT ISBLANK(StartProfit) &&
+			        StartProfit <> 0 &&
+			        NOT ISBLANK(EndProfit) &&
+			        NOT ISBLANK(Growth) &&
+			        ABS(Growth) <= MaxAllowedGrowth,
+			        Growth,
+			        BLANK()
+			    )
+		lineageTag: fa50641e-4052-4c16-8005-74628083c48f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Profit Margin %' =
+			
+			DIVIDE(
+			    [Profit before tax(€)],
+			    [Revenue(€)],
+			    BLANK()
+			)
+		lineageTag: 8e1db465-e3a6-4b14-9780-e37d98b5dad8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column 'BvD ID number'
 		dataType: string

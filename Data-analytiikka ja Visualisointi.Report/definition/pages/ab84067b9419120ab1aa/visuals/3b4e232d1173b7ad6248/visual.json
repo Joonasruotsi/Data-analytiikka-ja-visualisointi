@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "3b4e232d1173b7ad6248",
   "position": {
     "x": 607.2031791864498,
@@ -65,7 +65,7 @@
                 }
               },
               "queryRef": "Finance_ID.Revenue Growth %",
-              "nativeQueryRef": "Revenue Growth %"
+              "nativeQueryRef": "Revenue Growth %1"
             }
           ]
         }
@@ -115,7 +115,35 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "1d58046ae455f8800225",
+        "name": "57e0299b16c964f93bb8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country_Codes"
+              }
+            },
+            "Property": "European Country"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "38b6c703e950239f5c2a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Finance_ID"
+              }
+            },
+            "Property": "Revenue Growth %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9a361835b876072678b9",
         "field": {
           "Column": {
             "Expression": {
@@ -126,99 +154,7 @@
             "Property": "Industry"
           }
         },
-        "type": "TopN",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "subquery",
-              "Expression": {
-                "Subquery": {
-                  "Query": {
-                    "Version": 2,
-                    "From": [
-                      {
-                        "Name": "n",
-                        "Entity": "NACERev 2_EN",
-                        "Type": 0
-                      },
-                      {
-                        "Name": "o",
-                        "Entity": "Operating_revenue",
-                        "Type": 0
-                      }
-                    ],
-                    "Select": [
-                      {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Source": "n"
-                            }
-                          },
-                          "Property": "Industry"
-                        },
-                        "Name": "field"
-                      }
-                    ],
-                    "OrderBy": [
-                      {
-                        "Direction": 2,
-                        "Expression": {
-                          "Aggregation": {
-                            "Expression": {
-                              "Column": {
-                                "Expression": {
-                                  "SourceRef": {
-                                    "Source": "o"
-                                  }
-                                },
-                                "Property": "Operating_revenue (Billion eur)"
-                              }
-                            },
-                            "Function": 0
-                          }
-                        }
-                      }
-                    ],
-                    "Top": 5
-                  }
-                }
-              },
-              "Type": 2
-            },
-            {
-              "Name": "n",
-              "Entity": "NACERev 2_EN",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "n"
-                          }
-                        },
-                        "Property": "Industry"
-                      }
-                    }
-                  ],
-                  "Table": {
-                    "SourceRef": {
-                      "Source": "subquery"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
+        "type": "Categorical"
       }
     ]
   }

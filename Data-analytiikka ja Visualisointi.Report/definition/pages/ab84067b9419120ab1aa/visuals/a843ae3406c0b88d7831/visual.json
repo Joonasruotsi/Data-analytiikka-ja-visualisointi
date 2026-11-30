@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "a843ae3406c0b88d7831",
   "position": {
-    "x": 998.593180228318,
-    "y": 129.8536919344516,
+    "x": 999.76188606342384,
+    "y": 131.24287307396298,
     "z": 5000,
-    "height": 168.26112194323306,
-    "width": 420.65280485808267,
+    "height": 165.98363359354141,
+    "width": 461.28009800995812,
     "tabOrder": 5000
   },
   "visual": {
@@ -23,31 +23,16 @@
                       "Entity": "Finance_ID"
                     }
                   },
-                  "Property": "Pre-tax Margin(%)(excluding companies with negative and 0 revenue)"
+                  "Property": "Profit Growth %"
                 }
               },
-              "queryRef": "Finance_ID.Pre-tax Margin(%)(excluding companies with negative and 0 revenue)",
-              "nativeQueryRef": "Pre-tax Margin(%)(excluding companies with negative and 0 revenue)"
+              "queryRef": "Finance_ID.Profit Growth %",
+              "nativeQueryRef": "Profit Growth %"
             }
           ]
         }
       },
       "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Finance_ID"
-                  }
-                },
-                "Property": "Pre-tax Margin(%)(excluding companies with negative and 0 revenue)"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
         "isDefaultSort": true
       }
     },
