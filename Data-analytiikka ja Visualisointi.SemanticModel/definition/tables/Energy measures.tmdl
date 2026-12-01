@@ -1,0 +1,81 @@
+table 'Energy measures'
+	lineageTag: 5c99eddd-ff86-450f-8300-83b7f4084806
+
+	measure 'Avg Energy Price (€/kWh)' = AVERAGE ( Energy_prices[Price_EUR_kWh] )
+		formatString: 0.000
+		lineageTag: b345ef59-9e9c-45ff-8d6c-742e2b3115f9
+
+	measure 'Energy Price Index (2019 base)' = VAR BasePrice = CALCULATE ( [Avg Energy Price (€/kWh)], Years[Year] = 2019 ) RETURN DIVIDE ( [Avg Energy Price (€/kWh)], BasePrice ) * 100
+		formatString: 0
+		lineageTag: 6235cba8-8bba-476f-9597-a952dd1bad77
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Energy Price Change 2019-2022 %' = VAR P2019 = CALCULATE ( [Avg Energy Price (€/kWh)], Years[Year] = 2019 ) VAR P2022 = CALCULATE ( [Avg Energy Price (€/kWh)], Years[Year] = 2022 ) RETURN IF ( NOT ISBLANK ( P2019 ) && NOT ISBLANK ( P2022 ), DIVIDE ( P2022, P2019 ) - 1 )
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: 5b94a87e-9d70-4a7c-b5b1-9e193c7e00f3
+
+	measure 'Median Profit Margin' =
+			
+			MEDIANX (
+			    FILTER (
+			        ADDCOLUMNS (
+			            VALUES ( Main_ID[BvD ID number] ),
+			            "@Rev", CALCULATE ( SUM ( CompanyFinancials[Operating_revenue(eur)] ) ),
+			            "@PL",  CALCULATE ( SUM ( CompanyFinancials[P/L_before_tax(eur)] ) )
+			        ),
+			        [@Rev] > 0 && NOT ISBLANK ( [@PL] )
+			    ),
+			    DIVIDE ( [@PL], [@Rev] )
+			)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: 6d495abb-6f6e-4a3f-a460-6bb3c1296ec6
+
+	measure 'Margin Change 2019-2022 (pp)' =
+			
+			VAR Firms =
+			    FILTER (
+			        VALUES ( Main_ID[BvD ID number] ),
+			        CALCULATE ( SUM ( CompanyFinancials[Operating_revenue(eur)] ), Years[Year] = 2019 ) > 0
+			            && CALCULATE ( SUM ( CompanyFinancials[Operating_revenue(eur)] ), Years[Year] = 2022 ) > 0
+			            && NOT ISBLANK ( CALCULATE ( SUM ( CompanyFinancials[P/L_before_tax(eur)] ), Years[Year] = 2019 ) )
+			            && NOT ISBLANK ( CALCULATE ( SUM ( CompanyFinancials[P/L_before_tax(eur)] ), Years[Year] = 2022 ) )
+			    )
+			VAR M2019 = CALCULATE ( [Median Profit Margin], Years[Year] = 2019, Firms )
+			VAR M2022 = CALCULATE ( [Median Profit Margin], Years[Year] = 2022, Firms )
+			RETURN
+			    IF ( NOT ISEMPTY ( Firms ), ( M2022 - M2019 ) * 100 )
+		formatString: 0.0
+		lineageTag: e32bf567-d8ec-43c8-a0dc-0285436f8255
+
+	measure 'Energy-Intensive Margin Gap (pp)' =
+			
+			VAR Intensive = CALCULATE ( [Margin Change 2019-2022 (pp)], Industry_groups[Group] = "Energy-intensive" )
+			VAR LowIntensity = CALCULATE ( [Margin Change 2019-2022 (pp)], Industry_groups[Group] = "Low-intensity" )
+			RETURN
+			    IF ( NOT ISBLANK ( Intensive ) && NOT ISBLANK ( LowIntensity ), Intensive - LowIntensity )
+		formatString: 0.0
+		lineageTag: 88c0a03a-4b95-4861-add2-b54a1795be30
+
+	measure 'Companies With Financials' =
+			
+			COUNTROWS (
+			    FILTER (
+			        VALUES ( Main_ID[BvD ID number] ),
+			        NOT ISBLANK ( CALCULATE ( SUM ( CompanyFinancials[P/L_before_tax(eur)] ) ) )
+			    )
+			)
+		formatString: 0
+		lineageTag: b51f9ba9-7949-4d96-a5c5-ac85554a5b1d
+
+	partition 'Energy measures' = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				  #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

@@ -20,7 +20,7 @@ table Industry_groups
 	column Energy_use_TJ
 		dataType: double
 		lineageTag: a5ac6b83-2bcf-4914-b4f4-15847b900739
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Energy_use_TJ
 
 		annotation SummarizationSetBy = Automatic
@@ -30,7 +30,7 @@ table Industry_groups
 	column GVA_MEUR
 		dataType: double
 		lineageTag: 6f61273c-c7ef-4746-b961-f19a3e501b97
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: GVA_MEUR
 
 		annotation SummarizationSetBy = Automatic
@@ -40,7 +40,7 @@ table Industry_groups
 	column Energy_intensity_TJ_per_MEUR
 		dataType: double
 		lineageTag: c704a7d1-bdc5-4ce6-9e48-318194b258b3
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Energy_intensity_TJ_per_MEUR
 
 		annotation SummarizationSetBy = Automatic

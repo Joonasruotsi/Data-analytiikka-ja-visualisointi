@@ -13,7 +13,7 @@ table Energy_prices
 		dataType: int64
 		formatString: 0
 		lineageTag: 5765a996-2e02-4495-bd0a-a17146ce981d
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Year
 
 		annotation SummarizationSetBy = Automatic

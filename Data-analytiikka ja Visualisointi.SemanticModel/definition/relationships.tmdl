@@ -51,3 +51,11 @@ relationship f67075f8-a9e2-90ed-b88c-e48334fab659
 	fromColumn: CompanyStock.Date
 	toColumn: DATES.Date
 
+relationship ae0a3735-1059-944d-58e5-84955a3572e0
+	fromColumn: Main_ID.'NACE_division (2-digit code)'
+	toColumn: Industry_groups.NACE_division
+
+relationship ec432ddf-0839-05e0-382d-53e111604e35
+	fromColumn: Energy_prices.Year
+	toColumn: Years.Year
+
