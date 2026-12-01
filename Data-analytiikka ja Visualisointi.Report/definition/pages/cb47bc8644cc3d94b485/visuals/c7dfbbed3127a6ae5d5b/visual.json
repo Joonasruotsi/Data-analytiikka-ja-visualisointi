@@ -75,5 +75,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f6ae2104a4712fa6a71d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "NACERev 2_EN"
+              }
+            },
+            "Property": "Industry"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

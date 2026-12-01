@@ -22,7 +22,7 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Stock_market_cap"
+                          "Entity": "CompanyStock"
                         }
                       },
                       "Property": "BvD ID number"
@@ -31,34 +31,13 @@
                   "Function": 2
                 }
               },
-              "queryRef": "Min(Stock_market_cap.BvD ID number)",
-              "nativeQueryRef": "Count of BvD ID number",
-              "format": "#,0"
+              "queryRef": "Min(CompanyStock.BvD ID number)",
+              "nativeQueryRef": "Count of BvD ID number"
             }
           ]
         }
       },
       "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Aggregation": {
-                "Expression": {
-                  "Column": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "Stock_market_cap"
-                      }
-                    },
-                    "Property": "BvD ID number"
-                  }
-                },
-                "Function": 2
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
         "isDefaultSort": true
       }
     },

@@ -9,21 +9,16 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["Main_ID","Operating_revenue","Total_assets","P/L_before_tax","DataPath","Finance_ID","GDP_2015-2026","Country_Codes","GDP_growth_rate_2015-2025","NACERev 2_EN","DataPath Markku","Datapath_Joonas","DataPath Pyry","DataPath Aaro","Stock_closing_Q","Stock_market_cap","european_population_2015_2025","CompanyFinancials","Electricity_staging","Gas_staging","Energy_prices","Energy_use_staging","GVA_staging","Manufacturing_intensity","Industry_groups"]
+annotation PBI_QueryOrder = ["Main_ID","Operating_revenue","Total_assets","P/L_before_tax","DataPath","Finance_ID","GDP_2015-2026","Country_Codes","GDP_growth_rate_2015-2025","NACERev 2_EN","DataPath Markku","Datapath_Joonas","DataPath Pyry","DataPath Aaro","Stock_closing_Q","Stock_market_cap","european_population_2015_2025","CompanyFinancials","Electricity_staging","Gas_staging","Energy_prices","Energy_use_staging","GVA_staging","Manufacturing_intensity","Industry_groups","CompanyStock"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table Main_ID
-ref table Operating_revenue
-ref table Total_assets
-ref table P/L_before_tax
 ref table Finance_ID
 ref table GDP_2015-2026
 ref table Country_Codes
 ref table GDP_growth_rate_2015-2025
 ref table 'NACERev 2_EN'
-ref table Stock_closing_Q
-ref table Stock_market_cap
 ref table DateTableTemplate_b3efdf36-7f87-4511-8acb-c1afe4160fd0
 ref table Years
 ref table DATES

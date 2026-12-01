@@ -20,11 +20,5 @@
       }
     ]
   },
-  "visualInteractions": [
-    {
-      "source": "933b0749dab3a8d35851",
-      "target": "9131c1eb2838cdd4afe9",
-      "type": "NoFilter"
-    }
-  ]
+  "visualInteractions": []
 }

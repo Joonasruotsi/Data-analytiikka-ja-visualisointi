@@ -5,7 +5,7 @@
       "ordinal": 0,
       "scrollPosition": {
         "x": 0,
-        "y": 24440.776924095553
+        "y": 24761.840566299266
       },
       "nodes": [
         {
@@ -19,46 +19,7 @@
             "height": 248,
             "width": 234
           },
-          "zIndex": 5
-        },
-        {
-          "location": {
-            "x": 362.46835150928655,
-            "y": 27242.254088253416
-          },
-          "nodeIndex": "Operating_revenue",
-          "nodeLineageTag": "3d7c9746-a70c-442b-9930-5e6224a81ad7",
-          "size": {
-            "height": 300,
-            "width": 294.33699566819712
-          },
-          "zIndex": 14
-        },
-        {
-          "location": {
-            "x": 120.80898089107021,
-            "y": 27240.891781782477
-          },
-          "nodeIndex": "Total_assets",
-          "nodeLineageTag": "3f00170a-5881-46d5-a096-40748d83e24f",
-          "size": {
-            "height": 300,
-            "width": 242.79914520161208
-          },
-          "zIndex": 6
-        },
-        {
-          "location": {
-            "x": 662.47738386677622,
-            "y": 27245.610641962267
-          },
-          "nodeIndex": "P/L_before_tax",
-          "nodeLineageTag": "1323385d-f8d0-4dc4-ae6b-a03aa10106d9",
-          "size": {
-            "height": 300,
-            "width": 234
-          },
-          "zIndex": 13
+          "zIndex": 7
         },
         {
           "location": {
@@ -71,7 +32,7 @@
             "height": 145,
             "width": 234
           },
-          "zIndex": 11
+          "zIndex": 10
         },
         {
           "location": {
@@ -84,7 +45,7 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 7
+          "zIndex": 8
         },
         {
           "location": {
@@ -97,7 +58,7 @@
             "height": 145,
             "width": 234
           },
-          "zIndex": 4
+          "zIndex": 6
         },
         {
           "location": {
@@ -110,7 +71,7 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 3
+          "zIndex": 5
         },
         {
           "location": {
@@ -121,32 +82,6 @@
           "nodeLineageTag": "7aa241b9-c805-4be9-ae19-9e7cda177725",
           "size": {
             "height": 224,
-            "width": 234
-          },
-          "zIndex": 8
-        },
-        {
-          "location": {
-            "x": 1420.2032149036679,
-            "y": 26334.066859417602
-          },
-          "nodeIndex": "Stock_closing_Q",
-          "nodeLineageTag": "63525793-0ac2-437b-aea7-c24936132790",
-          "size": {
-            "height": 300,
-            "width": 234
-          },
-          "zIndex": 2
-        },
-        {
-          "location": {
-            "x": 1859.8228293366558,
-            "y": 26332.37286970175
-          },
-          "nodeIndex": "Stock_market_cap",
-          "nodeLineageTag": "c9acf7a9-1fea-40c1-9c56-20934f7d7bef",
-          "size": {
-            "height": 300,
             "width": 234
           },
           "zIndex": 9
@@ -162,12 +97,12 @@
             "height": 145,
             "width": 234
           },
-          "zIndex": 12
+          "zIndex": 11
         },
         {
           "location": {
-            "x": 1661.6318031923192,
-            "y": 26746.407659320845
+            "x": 1165.2215430428928,
+            "y": 26604.319215292566
           },
           "nodeIndex": "DATES",
           "nodeLineageTag": "ac31eb2b-784c-4feb-b6d0-ec7196015b5c",
@@ -175,7 +110,7 @@
             "height": 200,
             "width": 234
           },
-          "zIndex": 10
+          "zIndex": 13
         },
         {
           "location": {
@@ -188,7 +123,7 @@
             "height": 176,
             "width": 234
           },
-          "zIndex": 1
+          "zIndex": 4
         },
         {
           "location": {
@@ -201,7 +136,7 @@
             "height": 248,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 1
         },
         {
           "location": {
@@ -214,7 +149,7 @@
             "height": 200,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 2
         },
         {
           "location": {
@@ -227,12 +162,12 @@
             "height": 224,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 3
         },
         {
           "location": {
-            "x": 2349.3958866634448,
-            "y": 11263.966173562523
+            "x": 956.5140193284484,
+            "y": 26307.428875927188
           },
           "nodeIndex": "CompanyStock",
           "nodeLineageTag": "75762b45-9b38-45e3-b408-47e6a092a4ed",
@@ -240,11 +175,11 @@
             "height": 224,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 12
         }
       ],
       "name": "All tables",
-      "zoomValue": 35.187097475291282,
+      "zoomValue": 55.599173134922729,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,
