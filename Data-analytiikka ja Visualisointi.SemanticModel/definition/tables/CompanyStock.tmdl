@@ -1,0 +1,75 @@
+table CompanyStock
+	lineageTag: 75762b45-9b38-45e3-b408-47e6a092a4ed
+
+	measure 'Stock company count' =
+			
+			DISTINCTCOUNTNOBLANK ( 'CompanyStock'[BvD ID number] )
+		formatString: 0
+		lineageTag: 0049179d-7074-4cef-8b23-d7ec5ca847b2
+
+	column 'BvD ID number'
+		dataType: string
+		lineageTag: 97e69f63-7403-448c-ba38-87cbe329c5c3
+		summarizeBy: none
+		sourceColumn: BvD ID number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ticker symbol'
+		dataType: string
+		lineageTag: 6585cd71-6187-4902-b4e9-9070e7c9b870
+		summarizeBy: none
+		sourceColumn: Ticker symbol
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 474c8f72-28c5-409f-81f0-ddeb09382f6e
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Closing price(eur)'
+		dataType: double
+		lineageTag: 1ef8014f-6b7d-46af-9e95-e569d2fec51a
+		summarizeBy: none
+		sourceColumn: Closing price(eur)
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Value(eur)
+		dataType: int64
+		formatString: 0
+		lineageTag: b61ebe3e-2ba7-45da-a2d6-8e2bb8462b7c
+		summarizeBy: none
+		sourceColumn: Value(eur)
+
+		annotation SummarizationSetBy = User
+
+	partition CompanyStock = m
+		mode: import
+		source =
+				let
+				  Source = Table.NestedJoin(Stock_closing_Q, {"BvD ID number", "Date"}, Stock_market_cap, {"BvD ID number", "Date"}, "Stock_market_cap", JoinKind.Inner),
+				  #"Renamed columns" = Table.RenameColumns(Source, {{"Value", "Closing price"}}),
+				  #"Expanded Stock_market_cap" = Table.ExpandTableColumn(#"Renamed columns", "Stock_market_cap", {"Value(eur)"}, {"Value(eur)"}),
+				  #"Renamed columns 1" = Table.RenameColumns(#"Expanded Stock_market_cap", {{"Closing price", "Closing price(eur)"}}),
+				  #"Reordered columns" = Table.ReorderColumns(#"Renamed columns 1", {"BvD ID number", "Ticker symbol", "Attribute", "Date", "Closing price(eur)", "Value(eur)"}),
+				  #"Removed columns" = Table.RemoveColumns(#"Reordered columns", {"Attribute"}),
+				  Custom = Table.SelectRows(
+				    #"Reordered columns",
+				    each [#"Closing price(eur)"] <> null and [#"Value(eur)"] <> null
+				),
+				  #"Removed columns 1" = Table.RemoveColumns(Custom, {"Attribute"})
+				in
+				  #"Removed columns 1"
+
+	annotation PBI_ResultType = Table
+
