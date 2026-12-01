@@ -1,0 +1,71 @@
+table Industry_groups
+	lineageTag: 404b182e-d3b6-402c-9911-c526159ef76f
+
+	column NACE_division
+		dataType: string
+		lineageTag: 01f6f78c-681f-4977-8089-5c619904cdf7
+		summarizeBy: none
+		sourceColumn: NACE_division
+
+		annotation SummarizationSetBy = Automatic
+
+	column Eurostat_code
+		dataType: string
+		lineageTag: 4c7d169d-b709-410e-a351-a41597ea7326
+		summarizeBy: none
+		sourceColumn: Eurostat_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Energy_use_TJ
+		dataType: double
+		lineageTag: a5ac6b83-2bcf-4914-b4f4-15847b900739
+		summarizeBy: sum
+		sourceColumn: Energy_use_TJ
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GVA_MEUR
+		dataType: double
+		lineageTag: 6f61273c-c7ef-4746-b961-f19a3e501b97
+		summarizeBy: sum
+		sourceColumn: GVA_MEUR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Energy_intensity_TJ_per_MEUR
+		dataType: double
+		lineageTag: c704a7d1-bdc5-4ce6-9e48-318194b258b3
+		summarizeBy: sum
+		sourceColumn: Energy_intensity_TJ_per_MEUR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Group
+		dataType: string
+		lineageTag: dcfbbb52-833f-44ff-985e-ec239eca5a4c
+		summarizeBy: none
+		sourceColumn: Group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Industry_groups = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("Xc67DQMxDATRXhSfAWnp+yhWGQfB/XdhYjZjQmAn4XvfNno72hr9s4baPjKMGlRDECLD6fCt4azhIlweN+P2eBiPx2RMhpDlZaDKy0Aka4QmLwNJXgYKWSAEskAIZIEQyAIh0Pyt8OPoNSCJkcGAUA2I8u79Bw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [NACE_division = _t, Eurostat_code = _t]),
+				  #"Changed column type" = Table.TransformColumnTypes(Source, {{"NACE_division", type text}, {"Eurostat_code", type text}}, "en-US"),
+				  #"Merged queries" = Table.NestedJoin(#"Changed column type", {"Eurostat_code"}, Manufacturing_intensity, {"nace_r2"}, "Manufacturing_intensity", JoinKind.LeftOuter),
+				  #"Expanded Manufacturing_intensity" = Table.ExpandTableColumn(#"Merged queries", "Manufacturing_intensity", {"Energy_use_TJ", "GVA_MEUR", "Energy_intensity_TJ_per_MEUR", "Group"}, {"Energy_use_TJ", "GVA_MEUR", "Energy_intensity_TJ_per_MEUR", "Group"}),
+				  #"Changed column type 1" = Table.TransformColumnTypes(#"Expanded Manufacturing_intensity", {{"Group", type text}})
+				in
+				  #"Changed column type 1"
+
+	annotation PBI_ResultType = Table
+

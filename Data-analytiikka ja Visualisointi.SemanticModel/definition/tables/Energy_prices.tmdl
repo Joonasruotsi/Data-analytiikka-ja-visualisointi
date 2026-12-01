@@ -1,0 +1,59 @@
+table Energy_prices
+	lineageTag: f297daed-3bdf-457a-b9d6-8e325330e289
+
+	column Country_ISO_Code
+		dataType: string
+		lineageTag: 6d9922a6-128a-4975-9ee7-964b81e91dc3
+		summarizeBy: none
+		sourceColumn: Country_ISO_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 5765a996-2e02-4495-bd0a-a17146ce981d
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Energy_type
+		dataType: string
+		lineageTag: af3e86d0-0ec2-4245-9a52-0e55c7278351
+		summarizeBy: none
+		sourceColumn: Energy_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Price_EUR_kWh
+		dataType: double
+		lineageTag: fdaf93da-6f88-4170-aee6-b9d91f9fba5b
+		summarizeBy: sum
+		sourceColumn: Price_EUR_kWh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Half_years_with_data
+		dataType: int64
+		formatString: 0
+		lineageTag: 66d99386-5755-4b78-8619-f13b6ae307f6
+		summarizeBy: sum
+		sourceColumn: Half_years_with_data
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Energy_prices = m
+		mode: import
+		source =
+				let
+				  Source = Table.Combine({Electricity_staging, Gas_staging}),
+				  #"Grouped rows" = Table.Group(Source, {"geo", "Year", "Energy_type"}, {{"Price_EUR_kWh", each List.Average([OBS_VALUE]), type nullable number}, {"Half_years_with_data", each Table.RowCount(_), Int64.Type}}),
+				  #"Renamed columns" = Table.RenameColumns(#"Grouped rows", {{"geo", "Country_ISO_Code"}})
+				in
+				  #"Renamed columns"
+
+	annotation PBI_ResultType = Table
+

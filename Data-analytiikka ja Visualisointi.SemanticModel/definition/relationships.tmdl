@@ -55,3 +55,7 @@ relationship 85a92e42-15b3-54ad-30e8-274548c3f0d4
 	fromColumn: CompanyFinancials.Year
 	toColumn: Years.Year
 
+relationship AutoDetected_a06151ba-9a7d-44e3-9474-4cf86b8f4f31
+	fromColumn: Energy_prices.Country_ISO_Code
+	toColumn: Country_Codes.Country_ISO_Code
+

@@ -34,3 +34,99 @@ expression 'DataPath Aaro' = "C:\Users\Aaro Ajalin\Documents\GitHub\Data-analyti
 
 	annotation PBI_ResultType = Text
 
+expression Electricity_staging =
+		let
+		  Source = Csv.Document(try Binary.Buffer(File.Contents(DataPath & "Electricity_prices_nonhousehold.csv")) otherwise try Binary.Buffer(File.Contents(#"DataPath Markku" & "Electricity_prices_nonhousehold.csv")) otherwise try Binary.Buffer(File.Contents(#"DataPath Pyry" & "Electricity_prices_nonhousehold.csv")) otherwise Binary.Buffer(File.Contents(#"DataPath Aaro" & "Electricity_prices_nonhousehold.csv")), [Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		  #"Removed columns" = Table.RemoveColumns(#"Promoted headers", {"DATAFLOW"}),
+		  #"Changed column type" = Table.TransformColumnTypes(#"Removed columns", {{"LAST UPDATE", type text}, {"freq", type text}, {"siec", type text}, {"nrg_cons", type text}, {"unit", type text}, {"tax", type text}, {"currency", type text}, {"geo", type text}, {"TIME_PERIOD", type text}, {"OBS_VALUE", type number}, {"OBS_FLAG", type text}, {"CONF_STATUS", type text}}, "en-US"),
+		  #"Removed columns 1" = Table.RemoveColumns(#"Changed column type", {"LAST UPDATE", "freq", "siec", "nrg_cons", "CONF_STATUS", "tax"}),
+		  #"Changed column type with locale" = Table.TransformColumnTypes(#"Removed columns 1", {{"OBS_VALUE", type number}}, "en-US"),
+		  #"Sorted rows" = Table.Sort(#"Changed column type with locale", {{"OBS_VALUE", Order.Ascending}}),
+		  #"Replaced errors" = Table.ReplaceErrorValues(#"Sorted rows", {{"OBS_VALUE", null}}),
+		  #"Filtered rows" = Table.SelectRows(#"Replaced errors", each [OBS_VALUE] > 0),
+		  #"Sorted rows 1" = Table.Sort(#"Filtered rows", {{"OBS_VALUE", Order.Ascending}}),
+		  #"Filtered rows 1" = Table.SelectRows(#"Sorted rows 1", each ([geo] <> "EA" and [geo] <> "EU27_2020")),
+		  #"Replaced value" = Table.ReplaceValue(#"Filtered rows 1", "EL", "GR", Replacer.ReplaceValue, {"geo"}),
+		  #"Replaced value 1" = Table.ReplaceValue(#"Replaced value", "UK", "GB", Replacer.ReplaceValue, {"geo"}),
+		  #"Duplicated column" = Table.DuplicateColumn(#"Replaced value 1", "TIME_PERIOD", "TIME_PERIOD - Copy"),
+		  #"Extracted first characters" = Table.TransformColumns(#"Duplicated column", {{"TIME_PERIOD - Copy", each Text.Start(_, 4), type text}}),
+		  #"Renamed columns" = Table.RenameColumns(#"Extracted first characters", {{"TIME_PERIOD - Copy", "Year"}}),
+		  #"Changed column type 1" = Table.TransformColumnTypes(#"Renamed columns", {{"Year", Int64.Type}}),
+		  #"Added custom" = Table.TransformColumnTypes(Table.AddColumn(#"Changed column type 1", "Energy_type", each "Electricity"), {{"Energy_type", type text}})
+		in
+		  #"Added custom"
+	lineageTag: 1a59bd91-c6ef-4b67-814c-4adf2b3dbd07
+
+	annotation PBI_ResultType = Table
+
+expression Gas_staging =
+		let
+		  Source = Csv.Document(try Binary.Buffer(File.Contents(DataPath & "Gas_prices_nonhousehold.csv")) otherwise try Binary.Buffer(File.Contents(#"DataPath Markku" & "Gas_prices_nonhousehold.csv")) otherwise try Binary.Buffer(File.Contents(#"DataPath Pyry" & "Gas_prices_nonhousehold.csv")) otherwise Binary.Buffer(File.Contents(#"DataPath Aaro" & "Gas_prices_nonhousehold.csv")), [Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		  #"Removed columns" = Table.RemoveColumns(#"Promoted headers", {"DATAFLOW"}),
+		  #"Changed column type" = Table.TransformColumnTypes(#"Removed columns", {{"LAST UPDATE", type text}, {"freq", type text}, {"siec", type text}, {"nrg_cons", type text}, {"unit", type text}, {"tax", type text}, {"currency", type text}, {"geo", type text}, {"TIME_PERIOD", type text}, {"OBS_VALUE", type number}, {"OBS_FLAG", type text}, {"CONF_STATUS", type text}}, "en-US"),
+		  #"Removed columns 1" = Table.RemoveColumns(#"Changed column type", {"LAST UPDATE", "freq", "siec", "nrg_cons", "CONF_STATUS", "tax"}),
+		  #"Changed column type with locale" = Table.TransformColumnTypes(#"Removed columns 1", {{"OBS_VALUE", type number}}, "en-US"),
+		  #"Sorted rows" = Table.Sort(#"Changed column type with locale", {{"OBS_VALUE", Order.Ascending}}),
+		  #"Replaced errors" = Table.ReplaceErrorValues(#"Sorted rows", {{"OBS_VALUE", null}}),
+		  #"Filtered rows" = Table.SelectRows(#"Replaced errors", each [OBS_VALUE] > 0),
+		  #"Sorted rows 1" = Table.Sort(#"Filtered rows", {{"OBS_VALUE", Order.Ascending}}),
+		  #"Filtered rows 1" = Table.SelectRows(#"Sorted rows 1", each ([geo] <> "EA" and [geo] <> "EU27_2020")),
+		  #"Replaced value" = Table.ReplaceValue(#"Filtered rows 1", "EL", "GR", Replacer.ReplaceValue, {"geo"}),
+		  #"Replaced value 1" = Table.ReplaceValue(#"Replaced value", "UK", "GB", Replacer.ReplaceValue, {"geo"}),
+		  #"Duplicated column" = Table.DuplicateColumn(#"Replaced value 1", "TIME_PERIOD", "TIME_PERIOD - Copy"),
+		  #"Extracted first characters" = Table.TransformColumns(#"Duplicated column", {{"TIME_PERIOD - Copy", each Text.Start(_, 4), type text}}),
+		  #"Renamed columns" = Table.RenameColumns(#"Extracted first characters", {{"TIME_PERIOD - Copy", "Year"}}),
+		  #"Changed column type 1" = Table.TransformColumnTypes(#"Renamed columns", {{"Year", Int64.Type}}),
+		  #"Added custom" = Table.TransformColumnTypes(Table.AddColumn(#"Changed column type 1", "Energy_type", each "Gas"), {{"Energy_type", type text}})
+		in
+		  #"Added custom"
+	lineageTag: ba9fe0cf-97b2-4a1f-b886-5ee1dd71e89e
+
+	annotation PBI_ResultType = Table
+
+expression Energy_use_staging =
+		let
+		  Source = Csv.Document(try Binary.Buffer(File.Contents(DataPath & "Energy_use_by_NACE_2019.csv")) otherwise try Binary.Buffer(File.Contents(#"DataPath Markku" & "Energy_use_by_NACE_2019.csv")) otherwise try Binary.Buffer(File.Contents(#"DataPath Pyry" & "Energy_use_by_NACE_2019.csv")) otherwise Binary.Buffer(File.Contents(#"DataPath Aaro" & "Energy_use_by_NACE_2019.csv")), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		  #"Removed columns" = Table.RemoveColumns(#"Promoted headers", {"DATAFLOW"}),
+		  #"Changed column type" = Table.TransformColumnTypes(#"Removed columns", {{"LAST UPDATE", type text}, {"freq", type text}, {"nace_r2", type text}, {"indic_pefa", type text}, {"unit", type text}, {"geo", type text}, {"TIME_PERIOD", Int64.Type}, {"OBS_VALUE", type number}, {"OBS_FLAG", type text}, {"CONF_STATUS", type text}}, "en-US"),
+		  #"Removed columns 1" = Table.RemoveColumns(#"Changed column type", {"LAST UPDATE", "freq", "indic_pefa", "geo", "TIME_PERIOD", "CONF_STATUS", "OBS_FLAG"}),
+		  #"Replaced errors" = Table.ReplaceErrorValues(#"Removed columns 1", {{"OBS_VALUE", null}}),
+		  #"Filtered rows" = Table.SelectRows(#"Replaced errors", each Text.StartsWith([nace_r2], "C") and [nace_r2] <> "C" and not Text.StartsWith([nace_r2], "CH")),
+		  #"Replaced value" = Table.ReplaceValue(#"Filtered rows", "C29", "C29_C30", Replacer.ReplaceValue, {"nace_r2"}),
+		  #"Replaced value 1" = Table.ReplaceValue(#"Replaced value", "C30", "C29_C30", Replacer.ReplaceValue, {"nace_r2"}),
+		  #"Grouped rows" = Table.Group(#"Replaced value 1", {"nace_r2"}, {{"Energy_use_TJ", each List.Sum([OBS_VALUE]), type nullable number}})
+		in
+		  #"Grouped rows"
+	lineageTag: 51084f9b-3e65-4f0c-bac2-928b4a247dac
+
+	annotation PBI_ResultType = Table
+
+expression GVA_staging =
+		let
+		  Source = Csv.Document(try Binary.Buffer(File.Contents(DataPath & "GVA_by_NACE_2019.csv")) otherwise try Binary.Buffer(File.Contents(#"DataPath Markku" & "GVA_by_NACE_2019.csv")) otherwise try Binary.Buffer(File.Contents(#"DataPath Pyry" & "GVA_by_NACE_2019.csv")) otherwise Binary.Buffer(File.Contents(#"DataPath Aaro" & "GVA_by_NACE_2019.csv")), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"DATAFLOW", type text}, {"LAST UPDATE", type text}, {"freq", type text}, {"unit", type text}, {"nace_r2", type text}, {"na_item", type text}, {"geo", type text}, {"TIME_PERIOD", Int64.Type}, {"OBS_VALUE", type number}, {"OBS_FLAG", type text}, {"CONF_STATUS", type text}}, "en-US"),
+		  #"Removed columns" = Table.RemoveColumns(#"Changed column type", {"DATAFLOW", "LAST UPDATE", "freq", "na_item", "geo", "TIME_PERIOD", "OBS_FLAG", "CONF_STATUS", "unit"}),
+		  #"Renamed columns" = Table.RenameColumns(#"Removed columns", {{"OBS_VALUE", "GVA_MEUR"}})
+		in
+		  #"Renamed columns"
+	lineageTag: 99bc8240-d575-4e46-acc6-e5f70bbcb2ed
+
+	annotation PBI_ResultType = Table
+
+expression Manufacturing_intensity =
+		let
+		  Source = Table.NestedJoin(Energy_use_staging, {"nace_r2"}, GVA_staging, {"nace_r2"}, "GVA_staging", JoinKind.LeftOuter),
+		  #"Expanded GVA_staging" = Table.ExpandTableColumn(Source, "GVA_staging", {"GVA_MEUR"}, {"GVA_MEUR"}),
+		  #"Added custom" = Table.AddColumn(#"Expanded GVA_staging", "Energy_intensity_TJ_per_MEUR", each [Energy_use_TJ] / [GVA_MEUR]),
+		  #"Changed column type" = Table.TransformColumnTypes(#"Added custom", {{"Energy_intensity_TJ_per_MEUR", type number}}),
+		  #"Inserted conditional column" = Table.AddColumn(#"Changed column type", "Group", each if [nace_r2] = "C17" then "Energy-intensive" else if [nace_r2] = "C20" then "Energy-intensive" else if [nace_r2] = "C23" then "Energy-intensive" else if [nace_r2] = "C24" then "Energy-intensive" else if [nace_r2] = "C19" then "Not in scope" else "Low-intensity")
+		in
+		  #"Inserted conditional column"
+	lineageTag: 5f7b1d4a-8386-45ab-989e-e4b0ffff616a
+
+	annotation PBI_ResultType = Table
+
