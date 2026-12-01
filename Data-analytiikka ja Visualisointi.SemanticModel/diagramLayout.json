@@ -5,13 +5,13 @@
       "ordinal": 0,
       "scrollPosition": {
         "x": 0,
-        "y": 11501.374908350546
+        "y": 24440.776924095553
       },
       "nodes": [
         {
           "location": {
             "x": 789.60058677990628,
-            "y": 20929.864523234668
+            "y": 25723.542818071888
           },
           "nodeIndex": "Main_ID",
           "nodeLineageTag": "c3c9e7ad-5099-4a2c-91a4-187e9660dc63",
@@ -24,7 +24,7 @@
         {
           "location": {
             "x": 362.46835150928655,
-            "y": 22448.575793416196
+            "y": 27242.254088253416
           },
           "nodeIndex": "Operating_revenue",
           "nodeLineageTag": "3d7c9746-a70c-442b-9930-5e6224a81ad7",
@@ -37,7 +37,7 @@
         {
           "location": {
             "x": 120.80898089107021,
-            "y": 22447.213486945257
+            "y": 27240.891781782477
           },
           "nodeIndex": "Total_assets",
           "nodeLineageTag": "3f00170a-5881-46d5-a096-40748d83e24f",
@@ -50,7 +50,7 @@
         {
           "location": {
             "x": 662.47738386677622,
-            "y": 22451.932347125046
+            "y": 27245.610641962267
           },
           "nodeIndex": "P/L_before_tax",
           "nodeLineageTag": "1323385d-f8d0-4dc4-ae6b-a03aa10106d9",
@@ -63,7 +63,7 @@
         {
           "location": {
             "x": 790.72576776394794,
-            "y": 21283.6891745361
+            "y": 26077.367469373319
           },
           "nodeIndex": "Finance_ID",
           "nodeLineageTag": "c12759d0-6992-40ee-8cbb-5057b12e3846",
@@ -76,7 +76,7 @@
         {
           "location": {
             "x": 1468.7168455693234,
-            "y": 21161.70753197428
+            "y": 25955.3858268115
           },
           "nodeIndex": "GDP_2015-2026",
           "nodeLineageTag": "f34e2a59-d0c7-4c81-b0b0-88ea0f30e9fa",
@@ -89,7 +89,7 @@
         {
           "location": {
             "x": 1163.2095759171307,
-            "y": 21004.180288516494
+            "y": 25797.858583353714
           },
           "nodeIndex": "Country_Codes",
           "nodeLineageTag": "2814f3e1-6520-42be-bb9b-9578874578c6",
@@ -102,7 +102,7 @@
         {
           "location": {
             "x": 1478.2673038748233,
-            "y": 20710.728692508936
+            "y": 25504.406987346156
           },
           "nodeIndex": "GDP_growth_rate_2015-2025",
           "nodeLineageTag": "200b447e-74c1-4a15-a33b-7af4db2ae754",
@@ -115,7 +115,7 @@
         {
           "location": {
             "x": 442.01853345115171,
-            "y": 20930.715706290743
+            "y": 25724.394001127963
           },
           "nodeIndex": "NACERev 2_EN",
           "nodeLineageTag": "7aa241b9-c805-4be9-ae19-9e7cda177725",
@@ -128,7 +128,7 @@
         {
           "location": {
             "x": 1420.2032149036679,
-            "y": 21540.388564580382
+            "y": 26334.066859417602
           },
           "nodeIndex": "Stock_closing_Q",
           "nodeLineageTag": "63525793-0ac2-437b-aea7-c24936132790",
@@ -141,7 +141,7 @@
         {
           "location": {
             "x": 1859.8228293366558,
-            "y": 21538.69457486453
+            "y": 26332.37286970175
           },
           "nodeIndex": "Stock_market_cap",
           "nodeLineageTag": "c9acf7a9-1fea-40c1-9c56-20934f7d7bef",
@@ -154,7 +154,7 @@
         {
           "location": {
             "x": 457.26586381470327,
-            "y": 21742.965115259372
+            "y": 26536.643410096593
           },
           "nodeIndex": "Years",
           "nodeLineageTag": "565169cf-6963-4bca-b16c-fd1726c72da9",
@@ -167,7 +167,7 @@
         {
           "location": {
             "x": 1661.6318031923192,
-            "y": 21952.729364483625
+            "y": 26746.407659320845
           },
           "nodeIndex": "DATES",
           "nodeLineageTag": "ac31eb2b-784c-4feb-b6d0-ec7196015b5c",
@@ -180,7 +180,7 @@
         {
           "location": {
             "x": 1763.431099823229,
-            "y": 21017.302748506379
+            "y": 25810.9810433436
           },
           "nodeIndex": "european_population_2015_2025",
           "nodeLineageTag": "2cc3d870-85bd-42dd-806a-b9d66cc251d3",
@@ -193,7 +193,7 @@
         {
           "location": {
             "x": 454.81988804739194,
-            "y": 21235.638604385895
+            "y": 26029.316899223115
           },
           "nodeIndex": "CompanyFinancials",
           "nodeLineageTag": "de16bb34-9590-4a30-b979-4982b2daeec9",
@@ -206,7 +206,7 @@
         {
           "location": {
             "x": 2023.0138484455854,
-            "y": 10059.65750332847
+            "y": 14853.335798165692
           },
           "nodeIndex": "Energy_prices",
           "nodeLineageTag": "f297daed-3bdf-457a-b9d6-8e325330e289",
@@ -219,10 +219,23 @@
         {
           "location": {
             "x": 2186.2048675545152,
-            "y": 9587.356589674444
+            "y": 14381.034884511666
           },
           "nodeIndex": "Industry_groups",
           "nodeLineageTag": "404b182e-d3b6-402c-9911-c526159ef76f",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2349.3958866634448,
+            "y": 11263.966173562523
+          },
+          "nodeIndex": "CompanyStock",
+          "nodeLineageTag": "75762b45-9b38-45e3-b408-47e6a092a4ed",
           "size": {
             "height": 224,
             "width": 234

@@ -1,6 +1,53 @@
 table Finance_ID
 	lineageTag: c12759d0-6992-40ee-8cbb-5057b12e3846
 
+	measure 'Stock market cap' = sum(Stock_market_cap[Value(eur)])
+		formatString: 0
+		lineageTag: 5a5e9be4-7e89-4a9b-855a-012fb5d09756
+
+	measure 'Indexed share price' =
+			
+			VAR BaseDate = DATE ( 2015, 3, 31 )
+			VAR CurrentPrice =
+			    SELECTEDVALUE ( 'Stock_closing_Q'[Value] )
+			VAR BasePrice =
+			    CALCULATE (
+			        SELECTEDVALUE ( 'Stock_closing_Q'[Value] ),
+			        FILTER ( ALL ( 'DATES' ), 'DATES'[Date] = BaseDate )
+			    )
+			RETURN
+			    100 * DIVIDE ( CurrentPrice, BasePrice )
+		lineageTag: b7657d80-20ac-43ce-a7cf-f1bad442e4a3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Market cap at Q1 2015' =
+			
+			CALCULATE (
+			    SUM ( 'Stock_market_cap'[Value_k_eur] ),
+			    FILTER ( ALL ( 'DATES' ), 'DATES'[Date] = DATE ( 2015, 3, 31 ) )
+			)
+		lineageTag: 5b556b8f-f03a-4311-bfe1-7d77e897cd04
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Revenue(€) = sum(CompanyFinancials[Operating_revenue(eur)])
+		formatString: 0
+		lineageTag: 0cc909c2-fd6c-4a52-a802-2d742477a31e
+
+	measure 'Profit before tax(€)' = sum(CompanyFinancials[P/L_before_tax(eur)])
+		formatString: 0
+		lineageTag: 50eb98bb-95cf-4bd9-8588-a8535abbd44b
+
+	measure 'Profit before tax(%)' = (sum(CompanyFinancials[P/L_before_tax(eur)])/sum(CompanyFinancials[Operating_revenue(eur)]))*100
+		lineageTag: ce332f2f-002f-4f99-a914-0b2c0a0f44cd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ROA(%) = (sum(CompanyFinancials[P/L_before_tax(eur)])/sum(CompanyFinancials[Assets(eur)]))*100
+		formatString: 0
+		lineageTag: 5d078019-50af-4b7f-98a9-19563dd1ed81
+
 	measure 'Revenue Growth %' =
 			
 			VAR StartYear =
@@ -135,53 +182,6 @@ table Finance_ID
 		lineageTag: fa50641e-4052-4c16-8005-74628083c48f
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Stock market cap' = sum(Stock_market_cap[Value(eur)])
-		formatString: 0
-		lineageTag: 5a5e9be4-7e89-4a9b-855a-012fb5d09756
-
-	measure 'Indexed share price' =
-			
-			VAR BaseDate = DATE ( 2015, 3, 31 )
-			VAR CurrentPrice =
-			    SELECTEDVALUE ( 'Stock_closing_Q'[Value] )
-			VAR BasePrice =
-			    CALCULATE (
-			        SELECTEDVALUE ( 'Stock_closing_Q'[Value] ),
-			        FILTER ( ALL ( 'DATES' ), 'DATES'[Date] = BaseDate )
-			    )
-			RETURN
-			    100 * DIVIDE ( CurrentPrice, BasePrice )
-		lineageTag: b7657d80-20ac-43ce-a7cf-f1bad442e4a3
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Market cap at Q1 2015' =
-			
-			CALCULATE (
-			    SUM ( 'Stock_market_cap'[Value_k_eur] ),
-			    FILTER ( ALL ( 'DATES' ), 'DATES'[Date] = DATE ( 2015, 3, 31 ) )
-			)
-		lineageTag: 5b556b8f-f03a-4311-bfe1-7d77e897cd04
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure Revenue(€) = sum(CompanyFinancials[Operating_revenue(eur)])
-		formatString: 0
-		lineageTag: 0cc909c2-fd6c-4a52-a802-2d742477a31e
-
-	measure 'Profit before tax(€)' = sum(CompanyFinancials[P/L_before_tax(eur)])
-		formatString: 0
-		lineageTag: 50eb98bb-95cf-4bd9-8588-a8535abbd44b
-
-	measure 'Profit before tax(%)' = (sum(CompanyFinancials[P/L_before_tax(eur)])/sum(CompanyFinancials[Operating_revenue(eur)]))*100
-		lineageTag: ce332f2f-002f-4f99-a914-0b2c0a0f44cd
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure ROA(%) = (sum(CompanyFinancials[P/L_before_tax(eur)])/sum(CompanyFinancials[Assets(eur)]))*100
-		formatString: 0
-		lineageTag: 5d078019-50af-4b7f-98a9-19563dd1ed81
 
 	measure 'Profit Margin %' =
 			

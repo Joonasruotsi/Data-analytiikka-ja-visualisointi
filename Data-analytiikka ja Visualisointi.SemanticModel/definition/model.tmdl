@@ -14,24 +14,25 @@ annotation PBI_QueryOrder = ["Main_ID","Operating_revenue","Total_assets","P/L_b
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table Main_ID
+ref table Operating_revenue
+ref table Total_assets
+ref table P/L_before_tax
 ref table Finance_ID
 ref table GDP_2015-2026
 ref table Country_Codes
 ref table GDP_growth_rate_2015-2025
 ref table 'NACERev 2_EN'
+ref table Stock_closing_Q
+ref table Stock_market_cap
 ref table DateTableTemplate_b3efdf36-7f87-4511-8acb-c1afe4160fd0
 ref table Years
 ref table DATES
 ref table LocalDateTable_41b5f7f5-9d61-4dd3-9f17-7fc6bd0d6f26
 ref table european_population_2015_2025
 ref table CompanyFinancials
-ref table Operating_revenue
-ref table Total_assets
-ref table P/L_before_tax
-ref table Stock_closing_Q
-ref table Stock_market_cap
 ref table Energy_prices
 ref table Industry_groups
+ref table CompanyStock
 
 ref cultureInfo en-US
 

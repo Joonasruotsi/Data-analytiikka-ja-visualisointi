@@ -22,10 +22,26 @@ relationship 61e1ae12-5b86-1867-879d-3f21d943becf
 	fromColumn: GDP_2015-2026.Country_name
 	toColumn: Country_Codes.Country_name
 
+relationship d279f624-a93f-630c-b79b-81161f347122
+	fromColumn: Stock_closing_Q.'BvD ID number'
+	toColumn: Finance_ID.'BvD ID number'
+
+relationship 1919cf4e-9cf5-13a6-9e76-14cc9732a230
+	fromColumn: Stock_market_cap.'BvD ID number'
+	toColumn: Finance_ID.'BvD ID number'
+
 relationship 25dbdb1a-556f-4f4f-9d6e-ed2388857334
 	joinOnDateBehavior: datePartOnly
 	fromColumn: DATES.Date
 	toColumn: LocalDateTable_41b5f7f5-9d61-4dd3-9f17-7fc6bd0d6f26.Date
+
+relationship 48350f50-1756-5226-13c5-dd83e96637b1
+	fromColumn: Stock_closing_Q.Date
+	toColumn: DATES.Date
+
+relationship cb2dca06-2a1a-b942-a34f-178d08029b2c
+	fromColumn: Stock_market_cap.Date
+	toColumn: DATES.Date
 
 relationship AutoDetected_b7e3788e-ced3-4912-8567-c3274cd86e77
 	fromColumn: european_population_2015_2025.country
@@ -38,22 +54,6 @@ relationship 45a350ac-6c9e-5b65-f354-e25a994e5ede
 relationship 85a92e42-15b3-54ad-30e8-274548c3f0d4
 	fromColumn: CompanyFinancials.Year
 	toColumn: Years.Year
-
-relationship d279f624-a93f-630c-b79b-81161f347122
-	fromColumn: Stock_closing_Q.'BvD ID number'
-	toColumn: Finance_ID.'BvD ID number'
-
-relationship 1919cf4e-9cf5-13a6-9e76-14cc9732a230
-	fromColumn: Stock_market_cap.'BvD ID number'
-	toColumn: Finance_ID.'BvD ID number'
-
-relationship 48350f50-1756-5226-13c5-dd83e96637b1
-	fromColumn: Stock_closing_Q.Date
-	toColumn: DATES.Date
-
-relationship cb2dca06-2a1a-b942-a34f-178d08029b2c
-	fromColumn: Stock_market_cap.Date
-	toColumn: DATES.Date
 
 relationship AutoDetected_a06151ba-9a7d-44e3-9474-4cf86b8f4f31
 	fromColumn: Energy_prices.Country_ISO_Code
