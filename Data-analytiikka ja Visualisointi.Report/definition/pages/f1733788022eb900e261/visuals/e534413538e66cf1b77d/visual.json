@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e534413538e66cf1b77d",
   "position": {
-    "x": 9.1446261925670154,
-    "y": 415.16602914254247,
+    "x": 9.0483047519308819,
+    "y": 302.21337871449145,
     "z": 4000,
-    "height": 552.33542203104764,
-    "width": 843.13453495467877,
+    "height": 410.793035737662,
+    "width": 950.07199895274255,
     "tabOrder": 4000
   },
   "visual": {
@@ -60,11 +60,11 @@
                       "Entity": "Finance_ID"
                     }
                   },
-                  "Property": "Revenue(€)"
+                  "Property": "Profit Margin %"
                 }
               },
-              "queryRef": "Finance_ID.Revenue(€)",
-              "nativeQueryRef": "Revenue(€)"
+              "queryRef": "Finance_ID.Profit Margin %",
+              "nativeQueryRef": "Profit Margin %"
             }
           ]
         }
@@ -79,7 +79,7 @@
                     "Entity": "Finance_ID"
                   }
                 },
-                "Property": "Revenue(€)"
+                "Property": "Profit Margin %"
               }
             },
             "direction": "Descending"

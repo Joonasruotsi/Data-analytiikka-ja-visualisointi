@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "596bfcbda490fd7079c6",
   "position": {
-    "x": 588.59010891037178,
-    "y": 75.184867926507351,
+    "x": 589.9494698258934,
+    "y": 76.0057599162194,
     "z": 1000,
     "height": 150,
     "width": 580,
@@ -132,7 +132,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Benelux'"
+                                "Value": "'Nordic Europe'"
                               }
                             }
                           ]
@@ -160,7 +160,7 @@
                                 "0": [
                                   {
                                     "Literal": {
-                                      "Value": "'Benelux'"
+                                      "Value": "'Nordic Europe'"
                                     }
                                   }
                                 ]
@@ -184,7 +184,7 @@
                         },
                         "valueMap": [
                           {
-                            "0": "Benelux"
+                            "0": "Nordic Europe"
                           }
                         ]
                       }

@@ -202,6 +202,131 @@ table Finance_ID
 		formatString: 0
 		lineageTag: 0d1f7e33-df3e-4753-8b81-243fe597c78b
 
+	measure 'Revenue Growth (€)' =
+			
+			VAR StartYear =
+			    MIN('Years'[Year])
+			
+			VAR EndYear =
+			    MAX('Years'[Year])
+			
+			VAR StartCompanies =
+			    CALCULATETABLE(
+			        VALUES('CompanyFinancials'[BvD ID number]),
+			        REMOVEFILTERS('Years'),
+			        'Years'[Year] = StartYear,
+			        NOT ISBLANK('CompanyFinancials'[Operating_revenue(eur)]),
+			        NOT ISBLANK('CompanyFinancials'[BvD ID number])
+			    )
+			
+			VAR EndCompanies =
+			    CALCULATETABLE(
+			        VALUES('CompanyFinancials'[BvD ID number]),
+			        REMOVEFILTERS('Years'),
+			        'Years'[Year] = EndYear,
+			        NOT ISBLANK('CompanyFinancials'[Operating_revenue(eur)]),
+			        NOT ISBLANK('CompanyFinancials'[BvD ID number])
+			    )
+			
+			VAR CommonCompanies =
+			    INTERSECT(StartCompanies, EndCompanies)
+			
+			VAR StartRevenue =
+			    CALCULATE(
+			        SUM('CompanyFinancials'[Operating_revenue(eur)]),
+			        REMOVEFILTERS('Years'),
+			        'Years'[Year] = StartYear,
+			        KEEPFILTERS(CommonCompanies)
+			    )
+			
+			VAR EndRevenue =
+			    CALCULATE(
+			        SUM('CompanyFinancials'[Operating_revenue(eur)]),
+			        REMOVEFILTERS('Years'),
+			        'Years'[Year] = EndYear,
+			        KEEPFILTERS(CommonCompanies)
+			    )
+			
+			RETURN
+			    IF(
+			        StartYear < EndYear &&
+			        NOT ISBLANK(StartRevenue) &&
+			        NOT ISBLANK(EndRevenue),
+			        EndRevenue - StartRevenue,
+			        BLANK()
+			    )
+		formatString: 0
+		lineageTag: 2aee1495-36f9-47c9-a2ba-fa435a1fd129
+
+	measure 'Indexed Revenue' =
+			
+			VAR SelectedYears =
+			    ALLSELECTED('Years'[Year])
+			
+			VAR BaseYear =
+			    MINX(
+			        SelectedYears,
+			        'Years'[Year]
+			    )
+			
+			VAR CurrentYear =
+			    SELECTEDVALUE('Years'[Year])
+			
+			VAR NumberOfYears =
+			    COUNTROWS(SelectedYears)
+			
+			VAR CompanyCoverage =
+			    CALCULATETABLE(
+			        SUMMARIZE(
+			            'CompanyFinancials',
+			            'CompanyFinancials'[BvD ID number],
+			            "ReportedYears",
+			            DISTINCTCOUNT('CompanyFinancials'[Year])
+			        ),
+			        REMOVEFILTERS('Years'),
+			        TREATAS(SelectedYears, 'Years'[Year]),
+			        NOT ISBLANK('CompanyFinancials'[Operating_revenue(eur)]),
+			        NOT ISBLANK('CompanyFinancials'[BvD ID number])
+			    )
+			
+			VAR CommonCompanies =
+			    SELECTCOLUMNS(
+			        FILTER(
+			            CompanyCoverage,
+			            [ReportedYears] = NumberOfYears
+			        ),
+			        "CompanyID",
+			        'CompanyFinancials'[BvD ID number]
+			    )
+			
+			VAR BaseRevenue =
+			    CALCULATE(
+			        SUM('CompanyFinancials'[Operating_revenue(eur)]),
+			        REMOVEFILTERS('Years'),
+			        'Years'[Year] = BaseYear,
+			        KEEPFILTERS(CommonCompanies)
+			    )
+			
+			VAR CurrentRevenue =
+			    CALCULATE(
+			        SUM('CompanyFinancials'[Operating_revenue(eur)]),
+			        REMOVEFILTERS('Years'),
+			        'Years'[Year] = CurrentYear,
+			        KEEPFILTERS(CommonCompanies)
+			    )
+			
+			RETURN
+			    IF(
+			        NOT ISBLANK(CurrentYear) &&
+			        BaseRevenue > 0 &&
+			        NOT ISBLANK(CurrentRevenue),
+			        DIVIDE(CurrentRevenue, BaseRevenue) * 100,
+			        BLANK()
+			    )
+		lineageTag: de9467f0-f799-472e-a52c-a4ccd21e3393
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column 'BvD ID number'
 		dataType: string
 		lineageTag: ca0c2a0f-6c96-45ae-a45b-d71941d12a6b

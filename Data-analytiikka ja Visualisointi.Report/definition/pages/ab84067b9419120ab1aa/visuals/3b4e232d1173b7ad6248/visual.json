@@ -382,48 +382,6 @@
           ]
         },
         "howCreated": "Exclude"
-      },
-      {
-        "name": "ba540862d90b3be681ff",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Country_Codes"
-              }
-            },
-            "Property": "European Country"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "f8e4d5784477d7658429",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Finance_ID"
-              }
-            },
-            "Property": "Revenue Growth %"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "5478f0b0692cfc44a4ea",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "NACERev 2_EN"
-              }
-            },
-            "Property": "Industry name"
-          }
-        },
-        "type": "Categorical"
       }
     ]
   }
