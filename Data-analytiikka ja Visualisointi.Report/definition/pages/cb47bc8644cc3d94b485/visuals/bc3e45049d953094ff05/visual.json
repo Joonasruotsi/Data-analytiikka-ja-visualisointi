@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "bc3e45049d953094ff05",
+  "position": {
+    "x": 0,
+    "y": 683.77997179125532,
+    "z": 9003,
+    "height": 396.72778561354022,
+    "width": 844.90832157968975,
+    "tabOrder": 9003
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DATES"
+                    }
+                  },
+                  "Property": "Date"
+                }
+              },
+              "queryRef": "DATES.Date",
+              "nativeQueryRef": "Date",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CompanyStock"
+                    }
+                  },
+                  "Property": "Median share price change YoY %"
+                }
+              },
+              "queryRef": "CompanyStock.Median share price change YoY %",
+              "nativeQueryRef": "Median share price change YoY %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DATES"
+                  }
+                },
+                "Property": "Date"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1a288409446b32857448",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DATES"
+              }
+            },
+            "Property": "Date"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "fb32c8c36f9afd1ee584",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CompanyStock"
+              }
+            },
+            "Property": "Median share price change YoY %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

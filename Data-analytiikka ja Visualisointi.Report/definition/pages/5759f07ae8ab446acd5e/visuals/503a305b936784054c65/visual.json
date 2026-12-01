@@ -230,20 +230,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "ecbc4284c03f801e99eb",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Country_Codes"
-              }
-            },
-            "Property": "Country_name"
-          }
-        },
-        "type": "Categorical"
       }
     ]
   }

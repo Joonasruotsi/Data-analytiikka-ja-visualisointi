@@ -7,6 +7,124 @@ table CompanyStock
 		formatString: 0
 		lineageTag: 0049179d-7074-4cef-8b23-d7ec5ca847b2
 
+	measure 'Stock snapshot date' =
+			
+			CALCULATE (
+			    MAX ( 'DATES'[Date] ),
+			    CROSSFILTER ( 'DATES'[Date], 'CompanyStock'[Date], ONEWAY )
+			)
+		formatString: General Date
+		lineageTag: 283b846c-80cf-4139-a9c2-2c0b7d669c2c
+
+	measure 'Stock market cap' =
+			
+			VAR SnapshotDate = [Stock snapshot date]
+			RETURN
+			    CALCULATE (
+			        SUM ( 'CompanyStock'[Value(eur)] ),
+			        KEEPFILTERS ( 'CompanyStock'[Date] = SnapshotDate )
+			    )
+		formatString: 0
+		lineageTag: 100efd39-126b-407e-891c-093f03dfa336
+
+	measure 'Stock market cap at snapshot' =
+			
+			[Stock market cap]
+		formatString: 0
+		lineageTag: 27366936-8e06-4c99-bb3b-6dfbf6c87baa
+
+	measure 'Market cap at Q1 2015' =
+			
+			CALCULATE (
+			    DIVIDE ( SUM ( 'CompanyStock'[Value(eur)] ), 1000 ),
+			    REMOVEFILTERS ( 'DATES' ),
+			    'DATES'[Date] = DATE ( 2015, 3, 31 )
+			)
+		lineageTag: 90a21e95-3f19-48ae-8438-cc07d4ca749e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Indexed share price' =
+			
+			VAR CurrentPrice =
+			    SELECTEDVALUE ( 'CompanyStock'[Closing price(eur)] )
+			VAR BasePrice =
+			    CALCULATE (
+			        SELECTEDVALUE ( 'CompanyStock'[Closing price(eur)] ),
+			        REMOVEFILTERS ( 'DATES' ),
+			        'DATES'[Date] = DATE ( 2015, 3, 31 )
+			    )
+			RETURN
+			    IF (
+			        BasePrice > 0 && NOT ISBLANK ( CurrentPrice ),
+			        100 * DIVIDE ( CurrentPrice, BasePrice )
+			    )
+		lineageTag: a63e224e-0a31-46c6-a0bd-e634f97e0bad
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Market cap change QoQ %' =
+			
+			VAR CurrentDate = [Stock snapshot date]
+			VAR PreviousDate = EOMONTH ( CurrentDate, -3 )
+			VAR CurrentCap = [Stock market cap at snapshot]
+			VAR PreviousCap =
+			    CALCULATE (
+			        SUM ( 'CompanyStock'[Value(eur)] ),
+			        REMOVEFILTERS ( 'DATES' ),
+			        TREATAS ( { PreviousDate }, 'DATES'[Date] )
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( CurrentCap ) && PreviousCap > 0,
+			        DIVIDE ( CurrentCap - PreviousCap, PreviousCap ) * 100
+			    )
+		lineageTag: 10f7a0de-3e8e-4b73-a118-d53c3630b48b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Median share price change YoY %' =
+			
+			VAR CurrentDate =
+			    SELECTEDVALUE ( 'DATES'[Date] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( CurrentDate ),
+			        VAR PriorDate = EDATE ( CurrentDate, -12 )
+			        VAR CompanyChanges =
+			            ADDCOLUMNS (
+			                VALUES ( 'CompanyStock'[BvD ID number] ),
+			                "@Change",
+			                    VAR CurrentPrice =
+			                        CALCULATE (
+			                            SELECTEDVALUE ( 'CompanyStock'[Closing price(eur)] )
+			                        )
+			                    VAR PriorPrice =
+			                        CALCULATE (
+			                            SELECTEDVALUE ( 'CompanyStock'[Closing price(eur)] ),
+			                            REMOVEFILTERS ( 'DATES' ),
+			                            'DATES'[Date] = PriorDate
+			                        )
+			                    RETURN
+			                        IF (
+			                            CurrentPrice > 0 && PriorPrice > 0,
+			                            DIVIDE ( CurrentPrice - PriorPrice, PriorPrice )
+			                        )
+			            )
+			        RETURN
+			            MEDIANX (
+			                FILTER ( CompanyChanges, NOT ISBLANK ( [@Change] ) ),
+			                [@Change]
+			            )
+			    )
+		lineageTag: 0134af32-1363-4215-af25-6879b8a3326e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CompanyStockCount = COUNTROWS(CompanyStock)
+		formatString: 0
+		lineageTag: 46e55b02-ecb8-45f8-ab6f-f6742768f51d
+
 	column 'BvD ID number'
 		dataType: string
 		lineageTag: 97e69f63-7403-448c-ba38-87cbe329c5c3
