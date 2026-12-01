@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "5f6307d84822330baa42",
   "position": {
-    "x": 1186.9724797951985,
-    "y": 0,
+    "x": 1170.850634899856,
+    "y": 76.0057599162194,
     "z": 2000,
-    "height": 150,
-    "width": 580,
+    "height": 150.20185888205262,
+    "width": 568.23353842125937,
     "tabOrder": 2000
   },
   "visual": {
@@ -38,10 +38,10 @@
       "data": [
         {
           "properties": {
-            "numericEnd": {
+            "numericStart": {
               "expr": {
                 "Literal": {
-                  "Value": "2023D"
+                  "Value": "2017D"
                 }
               }
             },
@@ -72,7 +72,7 @@
                   {
                     "Condition": {
                       "Comparison": {
-                        "ComparisonKind": 4,
+                        "ComparisonKind": 2,
                         "Left": {
                           "Column": {
                             "Expression": {
@@ -85,7 +85,7 @@
                         },
                         "Right": {
                           "Literal": {
-                            "Value": "2023D"
+                            "Value": "2017D"
                           }
                         }
                       }

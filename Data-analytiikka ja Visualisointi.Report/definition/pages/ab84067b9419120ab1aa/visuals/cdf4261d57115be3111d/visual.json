@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "cdf4261d57115be3111d",
   "position": {
-    "x": 10.857965702317058,
-    "y": 0,
+    "x": 0,
+    "y": 101.34101322162587,
     "z": 0,
-    "height": 130.29558842780469,
-    "width": 461.46354234847496,
+    "height": 83.2444037177641,
+    "width": 573.66252127241785,
     "tabOrder": 0
   },
   "visual": {
@@ -43,7 +43,7 @@
               },
               "queryRef": "Country_Codes.European Countries",
               "nativeQueryRef": "European Country",
-              "active": false
+              "active": true
             }
           ]
         }
@@ -82,7 +82,70 @@
             "isPinned": true
           }
         ],
-        "root": {}
+        "root": {
+          "children": [
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Visregrad'"
+                  }
+                }
+              ],
+              "isToggled": true
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Central Europe'"
+                  }
+                }
+              ],
+              "isToggled": true
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Western Europe'"
+                  }
+                }
+              ],
+              "isToggled": true
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Balkan and Eastern Europe'"
+                  }
+                }
+              ],
+              "isToggled": true
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Benelux'"
+                  }
+                }
+              ],
+              "isToggled": true
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Southern Europe'"
+                  }
+                }
+              ],
+              "isToggled": true
+            }
+          ]
+        }
       }
     ],
     "objects": {
@@ -93,6 +156,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Dropdown'"
+                }
+              }
+            },
+            "isInvertedSelectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -115,28 +185,179 @@
                 "Where": [
                   {
                     "Condition": {
-                      "In": {
-                        "Expressions": [
-                          {
-                            "Column": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Source": "c"
+                      "Not": {
+                        "Expression": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "c"
+                                    }
+                                  },
+                                  "Property": "Region"
                                 }
                               },
-                              "Property": "Region"
-                            }
-                          }
-                        ],
-                        "Values": [
-                          [
-                            {
-                              "Literal": {
-                                "Value": "'Nordic Europe'"
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "c"
+                                    }
+                                  },
+                                  "Property": "European Country"
+                                }
                               }
-                            }
-                          ]
-                        ]
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'Balkan and Eastern Europe'"
+                                  }
+                                },
+                                {
+                                  "Literal": {
+                                    "Value": "'Albania'"
+                                  }
+                                }
+                              ],
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'Balkan and Eastern Europe'"
+                                  }
+                                },
+                                {
+                                  "Literal": {
+                                    "Value": "'Bulgaria'"
+                                  }
+                                }
+                              ],
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'Balkan and Eastern Europe'"
+                                  }
+                                },
+                                {
+                                  "Literal": {
+                                    "Value": "'Montenegro'"
+                                  }
+                                }
+                              ],
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'Balkan and Eastern Europe'"
+                                  }
+                                },
+                                {
+                                  "Literal": {
+                                    "Value": "'North Macedonia'"
+                                  }
+                                }
+                              ],
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'Balkan and Eastern Europe'"
+                                  }
+                                },
+                                {
+                                  "Literal": {
+                                    "Value": "'Romania'"
+                                  }
+                                }
+                              ],
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'Balkan and Eastern Europe'"
+                                  }
+                                },
+                                {
+                                  "Literal": {
+                                    "Value": "'Serbia'"
+                                  }
+                                }
+                              ],
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'Balkan and Eastern Europe'"
+                                  }
+                                },
+                                {
+                                  "Literal": {
+                                    "Value": "'Ukraine'"
+                                  }
+                                }
+                              ],
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'Benelux'"
+                                  }
+                                },
+                                {
+                                  "Literal": {
+                                    "Value": "'Luxembourg'"
+                                  }
+                                }
+                              ],
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'Nordic Europe'"
+                                  }
+                                },
+                                {
+                                  "Literal": {
+                                    "Value": "'Iceland'"
+                                  }
+                                }
+                              ],
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'Southern Europe'"
+                                  }
+                                },
+                                {
+                                  "Literal": {
+                                    "Value": "'Cyprus'"
+                                  }
+                                }
+                              ],
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'Southern Europe'"
+                                  }
+                                },
+                                {
+                                  "Literal": {
+                                    "Value": "'Malta'"
+                                  }
+                                }
+                              ],
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'Southern Europe'"
+                                  }
+                                },
+                                {
+                                  "Literal": {
+                                    "Value": "'Slovenia'"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
                       }
                     },
                     "Annotations": {
@@ -151,6 +372,16 @@
                               },
                               "Property": "Region"
                             }
+                          },
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Country_Codes"
+                                }
+                              },
+                              "Property": "European Country"
+                            }
                           }
                         ],
                         "decomposedIdentities": {
@@ -160,7 +391,236 @@
                                 "0": [
                                   {
                                     "Literal": {
+                                      "Value": "'Balkan and Eastern Europe'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "1": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'Albania'"
+                                    }
+                                  }
+                                ]
+                              }
+                            ],
+                            [
+                              {
+                                "0": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'Balkan and Eastern Europe'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "1": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'Bulgaria'"
+                                    }
+                                  }
+                                ]
+                              }
+                            ],
+                            [
+                              {
+                                "0": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'Balkan and Eastern Europe'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "1": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'Montenegro'"
+                                    }
+                                  }
+                                ]
+                              }
+                            ],
+                            [
+                              {
+                                "0": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'Balkan and Eastern Europe'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "1": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'North Macedonia'"
+                                    }
+                                  }
+                                ]
+                              }
+                            ],
+                            [
+                              {
+                                "0": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'Balkan and Eastern Europe'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "1": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'Romania'"
+                                    }
+                                  }
+                                ]
+                              }
+                            ],
+                            [
+                              {
+                                "0": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'Balkan and Eastern Europe'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "1": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'Serbia'"
+                                    }
+                                  }
+                                ]
+                              }
+                            ],
+                            [
+                              {
+                                "0": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'Balkan and Eastern Europe'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "1": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'Ukraine'"
+                                    }
+                                  }
+                                ]
+                              }
+                            ],
+                            [
+                              {
+                                "0": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'Benelux'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "1": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'Luxembourg'"
+                                    }
+                                  }
+                                ]
+                              }
+                            ],
+                            [
+                              {
+                                "0": [
+                                  {
+                                    "Literal": {
                                       "Value": "'Nordic Europe'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "1": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'Iceland'"
+                                    }
+                                  }
+                                ]
+                              }
+                            ],
+                            [
+                              {
+                                "0": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'Southern Europe'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "1": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'Cyprus'"
+                                    }
+                                  }
+                                ]
+                              }
+                            ],
+                            [
+                              {
+                                "0": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'Southern Europe'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "1": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'Malta'"
+                                    }
+                                  }
+                                ]
+                              }
+                            ],
+                            [
+                              {
+                                "0": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'Southern Europe'"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "1": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'Slovenia'"
                                     }
                                   }
                                 ]
@@ -179,12 +639,69 @@
                                   "Property": "Region"
                                 }
                               }
+                            },
+                            {
+                              "value": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "Country_Codes"
+                                    }
+                                  },
+                                  "Property": "European Country"
+                                }
+                              }
                             }
                           ]
                         },
                         "valueMap": [
                           {
-                            "0": "Nordic Europe"
+                            "0": "Balkan and Eastern Europe",
+                            "1": "Albania"
+                          },
+                          {
+                            "0": "Balkan and Eastern Europe",
+                            "1": "Bulgaria"
+                          },
+                          {
+                            "0": "Balkan and Eastern Europe",
+                            "1": "Montenegro"
+                          },
+                          {
+                            "0": "Balkan and Eastern Europe",
+                            "1": "North Macedonia"
+                          },
+                          {
+                            "0": "Balkan and Eastern Europe",
+                            "1": "Romania"
+                          },
+                          {
+                            "0": "Balkan and Eastern Europe",
+                            "1": "Serbia"
+                          },
+                          {
+                            "0": "Balkan and Eastern Europe",
+                            "1": "Ukraine"
+                          },
+                          {
+                            "0": "Benelux",
+                            "1": "Luxembourg"
+                          },
+                          {
+                            "0": "Nordic Europe",
+                            "1": "Iceland"
+                          },
+                          {
+                            "0": "Southern Europe",
+                            "1": "Cyprus"
+                          },
+                          {
+                            "0": "Southern Europe",
+                            "1": "Malta"
+                          },
+                          {
+                            "0": "Southern Europe",
+                            "1": "Slovenia"
                           }
                         ]
                       }
