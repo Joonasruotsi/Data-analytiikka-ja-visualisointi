@@ -194,6 +194,14 @@ table Finance_ID
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure Companies =
+			
+			DISTINCTCOUNTNOBLANK(
+			    'CompanyFinancials'[BvD ID number]
+			)
+		formatString: 0
+		lineageTag: 0d1f7e33-df3e-4753-8b81-243fe597c78b
+
 	column 'BvD ID number'
 		dataType: string
 		lineageTag: ca0c2a0f-6c96-45ae-a45b-d71941d12a6b

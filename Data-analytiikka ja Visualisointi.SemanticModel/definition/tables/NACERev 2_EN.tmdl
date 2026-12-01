@@ -34,11 +34,11 @@ table 'NACERev 2_EN'
 
 		annotation SummarizationSetBy = Automatic
 
-	column Titel
+	column Sub-sector
 		dataType: string
 		lineageTag: 1c81eebb-530e-4b14-861f-bc5a6b943b8a
 		summarizeBy: none
-		sourceColumn: Titel
+		sourceColumn: Sub-sector
 
 		annotation SummarizationSetBy = Automatic
 
@@ -55,6 +55,14 @@ table 'NACERev 2_EN'
 		lineageTag: d70fcb0c-89e1-45db-8af0-4992530f0904
 		summarizeBy: none
 		sourceColumn: Industry
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Industry name'
+		dataType: string
+		lineageTag: 674851c0-d29e-4cdc-873c-6602d4cb6aa9
+		summarizeBy: none
+		sourceColumn: Industry name
 
 		annotation SummarizationSetBy = Automatic
 
@@ -101,9 +109,11 @@ table 'NACERev 2_EN'
 				    Section = if [#"EDV-Code.1"] = null then ""
 				              else Text.Upper(Text.Trim(Text.From([#"EDV-Code.1"])))
 				in
-				    Record.FieldOrDefault(IndustryNames, Section, null))
+				    Record.FieldOrDefault(IndustryNames, Section, null)),
+				  #"Inserted conditional column" = Table.AddColumn(#"Added custom", "Industry name", each if [#"EDV-Code.1"] = "A" then "Agriculture" else if [#"EDV-Code.1"] = "B" then "Mining" else if [#"EDV-Code.1"] = "C" then "Manufacturing" else if [#"EDV-Code.1"] = "D" then "Energy" else if [#"EDV-Code.1"] = "E" then "Water&Waste " else if [#"EDV-Code.1"] = "F" then "Construction" else if [#"EDV-Code.1"] = "G" then "Trade" else if [#"EDV-Code.1"] = "H" then "Transport" else if [#"EDV-Code.1"] = "I" then "Hospitality" else if [#"EDV-Code.1"] = "J" then "ICT" else if [#"EDV-Code.1"] = "K" then "Finance" else if [#"EDV-Code.1"] = "L" then "Real Estate " else if [#"EDV-Code.1"] = "M" then "Prof. Services" else if [#"EDV-Code.1"] = "N" then "Admin. Services" else if [#"EDV-Code.1"] = "O" then "Public Admin. " else if [#"EDV-Code.1"] = "P" then "Education" else if [#"EDV-Code.1"] = "Q" then "Health&Social " else if [#"EDV-Code.1"] = "R" then "Arts&Leisure " else if [#"EDV-Code.1"] = "S" then "Other" else if [#"EDV-Code.1"] = "T" then "Households" else if [#"EDV-Code.1"] = "U" then "Extraterritorial" else ""),
+				  #"Renamed columns 1" = Table.RenameColumns(#"Inserted conditional column", {{"Titel", "Sub-sector"}})
 				in
-				    #"Added custom"
+				    #"Renamed columns 1"
 
 	annotation PBI_NavigationStepName = Navigation
 

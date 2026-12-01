@@ -4,10 +4,10 @@
   "position": {
     "x": 898.00229211008082,
     "y": 415.16602914254247,
-    "z": 6000,
+    "z": 5000,
     "height": 572.45359965469515,
     "width": 1022.3692083289923,
-    "tabOrder": 6000
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -52,7 +52,22 @@
           ]
         },
         "Values": {
-          "projections": []
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Finance_ID"
+                    }
+                  },
+                  "Property": "Profit before tax(%)"
+                }
+              },
+              "queryRef": "Finance_ID.Profit before tax(%)",
+              "nativeQueryRef": "Profit before tax(%)"
+            }
+          ]
         }
       }
     },

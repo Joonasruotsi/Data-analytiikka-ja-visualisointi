@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "5f6307d84822330baa42",
   "position": {
-    "x": 1186.9724797951985,
+    "x": 1187.1375834533317,
     "y": 0,
     "z": 2000,
-    "height": 150,
-    "width": 580,
+    "height": 150.20185888205262,
+    "width": 568.23353842125937,
     "tabOrder": 2000
   },
   "visual": {
@@ -38,13 +38,6 @@
       "data": [
         {
           "properties": {
-            "numericEnd": {
-              "expr": {
-                "Literal": {
-                  "Value": "2023D"
-                }
-              }
-            },
             "mode": {
               "expr": {
                 "Literal": {
@@ -57,44 +50,7 @@
       ],
       "general": [
         {
-          "properties": {
-            "filter": {
-              "filter": {
-                "Version": 2,
-                "From": [
-                  {
-                    "Name": "y",
-                    "Entity": "Years",
-                    "Type": 0
-                  }
-                ],
-                "Where": [
-                  {
-                    "Condition": {
-                      "Comparison": {
-                        "ComparisonKind": 4,
-                        "Left": {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Source": "y"
-                              }
-                            },
-                            "Property": "Year"
-                          }
-                        },
-                        "Right": {
-                          "Literal": {
-                            "Value": "2023D"
-                          }
-                        }
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          }
+          "properties": {}
         }
       ]
     },

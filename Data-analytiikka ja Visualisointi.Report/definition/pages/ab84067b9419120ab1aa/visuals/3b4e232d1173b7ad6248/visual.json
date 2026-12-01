@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "3b4e232d1173b7ad6248",
   "position": {
-    "x": 607.2031791864498,
-    "y": 347.49579531754654,
-    "z": 7000,
-    "height": 720.59654397428073,
-    "width": 641.95275871820445,
-    "tabOrder": 7000
+    "x": 0,
+    "y": 347.45490247414585,
+    "z": 6000,
+    "height": 732.91268490640141,
+    "width": 959.12030370467335,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -23,11 +23,11 @@
                       "Entity": "NACERev 2_EN"
                     }
                   },
-                  "Property": "Industry"
+                  "Property": "Industry name"
                 }
               },
-              "queryRef": "NACERev 2_EN.Industry",
-              "nativeQueryRef": "Industry",
+              "queryRef": "NACERev 2_EN.Industry name",
+              "nativeQueryRef": "Industry name",
               "active": true
             }
           ]
@@ -74,19 +74,104 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Finance_ID"
+                    "Entity": "Country_Codes"
                   }
                 },
-                "Property": "Revenue Growth %"
+                "Property": "European Country"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "FillRule": {
+                      "Input": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Finance_ID"
+                            }
+                          },
+                          "Property": "Revenue Growth %"
+                        }
+                      },
+                      "FillRule": {
+                        "linearGradient3": {
+                          "min": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#F00E0E'"
+                              }
+                            },
+                            "value": {
+                              "Literal": {
+                                "Value": "-4D"
+                              }
+                            }
+                          },
+                          "mid": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'midColor'"
+                              }
+                            },
+                            "value": {
+                              "Literal": {
+                                "Value": "0D"
+                              }
+                            }
+                          },
+                          "max": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#0FB435'"
+                              }
+                            },
+                            "value": {
+                              "Literal": {
+                                "Value": "4D"
+                              }
+                            }
+                          },
+                          "nullColoringStrategy": {
+                            "strategy": {
+                              "Literal": {
+                                "Value": "'asZero'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Finance_ID.Revenue Growth %"
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -102,7 +187,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Revenue growth by country and industry'"
+                  "Value": "'Revenue Growth by Country and Industry'"
                 }
               }
             }
@@ -115,7 +200,191 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "57e0299b16c964f93bb8",
+        "name": "9a361835b876072678b9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "NACERev 2_EN"
+              }
+            },
+            "Property": "Industry"
+          }
+        },
+        "type": "TopN",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "subquery",
+              "Expression": {
+                "Subquery": {
+                  "Query": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "n",
+                        "Entity": "NACERev 2_EN",
+                        "Type": 0
+                      },
+                      {
+                        "Name": "f",
+                        "Entity": "Finance_ID",
+                        "Type": 0
+                      }
+                    ],
+                    "Select": [
+                      {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "n"
+                            }
+                          },
+                          "Property": "Industry"
+                        },
+                        "Name": "field"
+                      }
+                    ],
+                    "OrderBy": [
+                      {
+                        "Direction": 2,
+                        "Expression": {
+                          "Measure": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "f"
+                              }
+                            },
+                            "Property": "Revenue(€)"
+                          }
+                        }
+                      }
+                    ],
+                    "Top": 10
+                  }
+                }
+              },
+              "Type": 2
+            },
+            {
+              "Name": "n",
+              "Entity": "NACERev 2_EN",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "n"
+                          }
+                        },
+                        "Property": "Industry"
+                      }
+                    }
+                  ],
+                  "Table": {
+                    "SourceRef": {
+                      "Source": "subquery"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "e02256186c99feddcbd3",
+        "type": "Exclude",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "c",
+              "Entity": "Country_Codes",
+              "Type": 0
+            },
+            {
+              "Name": "n",
+              "Entity": "NACERev 2_EN",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "Or": {
+                      "Left": {
+                        "In": {
+                          "Expressions": [
+                            {
+                              "Column": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Source": "c"
+                                  }
+                                },
+                                "Property": "European Country"
+                              }
+                            }
+                          ],
+                          "Values": [
+                            [
+                              {
+                                "Literal": {
+                                  "Value": "null"
+                                }
+                              }
+                            ]
+                          ]
+                        }
+                      },
+                      "Right": {
+                        "In": {
+                          "Expressions": [
+                            {
+                              "Column": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Source": "n"
+                                  }
+                                },
+                                "Property": "Industry name"
+                              }
+                            }
+                          ],
+                          "Values": [
+                            [
+                              {
+                                "Literal": {
+                                  "Value": "null"
+                                }
+                              }
+                            ]
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "Exclude"
+      },
+      {
+        "name": "ba540862d90b3be681ff",
         "field": {
           "Column": {
             "Expression": {
@@ -126,10 +395,10 @@
             "Property": "European Country"
           }
         },
-        "type": "Categorical"
+        "type": "Advanced"
       },
       {
-        "name": "38b6c703e950239f5c2a",
+        "name": "f8e4d5784477d7658429",
         "field": {
           "Measure": {
             "Expression": {
@@ -143,7 +412,7 @@
         "type": "Advanced"
       },
       {
-        "name": "9a361835b876072678b9",
+        "name": "5478f0b0692cfc44a4ea",
         "field": {
           "Column": {
             "Expression": {
@@ -151,7 +420,7 @@
                 "Entity": "NACERev 2_EN"
               }
             },
-            "Property": "Industry"
+            "Property": "Industry name"
           }
         },
         "type": "Categorical"

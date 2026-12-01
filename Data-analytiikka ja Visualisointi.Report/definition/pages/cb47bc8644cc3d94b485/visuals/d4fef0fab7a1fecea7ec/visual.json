@@ -38,7 +38,7 @@
                       "Entity": "NACERev 2_EN"
                     }
                   },
-                  "Property": "Titel"
+                  "Property": "Sub-sector"
                 }
               },
               "queryRef": "NACERev 2_EN.Titel",
