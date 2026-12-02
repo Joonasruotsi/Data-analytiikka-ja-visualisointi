@@ -193,20 +193,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "2b4fbfd542258e1354cd",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Country_Codes"
-              }
-            },
-            "Property": "Country_name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
         "name": "ea2d0eb08e410924517a",
         "field": {
           "Measure": {

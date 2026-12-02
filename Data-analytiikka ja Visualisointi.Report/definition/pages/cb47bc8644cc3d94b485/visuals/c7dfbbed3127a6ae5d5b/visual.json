@@ -170,20 +170,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "4c9490e91a16da9a6e7b",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "NACERev 2_EN"
-              }
-            },
-            "Property": "Industry"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
         "name": "68e018f82fd6041ab4ac",
         "field": {
           "Measure": {

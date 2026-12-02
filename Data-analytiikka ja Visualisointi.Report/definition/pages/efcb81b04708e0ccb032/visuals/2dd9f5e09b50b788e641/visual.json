@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "2dd9f5e09b50b788e641",
   "position": {
     "x": 732.5,
@@ -605,5 +605,56 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "88d7f2fc14ac6ff37e14",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country_Codes"
+              }
+            },
+            "Property": "Country_ISO_Code"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "71c4dae7e27288007691",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "GDP_2015-2026"
+              }
+            },
+            "Property": "GDP group"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8da410e94480b32a3636",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "GDP_2015-2026"
+                  }
+                },
+                "Property": "Year"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

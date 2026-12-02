@@ -11,7 +11,10 @@ table 'Energy measures'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	measure 'Energy Price Change 2019-2022 %' = VAR P2019 = CALCULATE ( [Avg Energy Price (€/kWh)], Years[Year] = 2019 ) VAR P2022 = CALCULATE ( [Avg Energy Price (€/kWh)], Years[Year] = 2022 ) RETURN IF ( NOT ISBLANK ( P2019 ) && NOT ISBLANK ( P2022 ), DIVIDE ( P2022, P2019 ) - 1 )
+	measure 'Energy Price Change 2019 to 2022-23 %' =
+			VAR P2019 = CALCULATE ( [Avg Energy Price (€/kWh)], Years[Year] = 2019 ) VAR PCrisis = CALCULATE ( [Avg Energy Price (€/kWh)], Years[Year] IN { 2022, 2023 } )
+			RETURN
+			    IF ( NOT ISBLANK ( P2019 ) && NOT ISBLANK ( PCrisis ), DIVIDE ( PCrisis, P2019 ) - 1 )
 		formatString: 0\ %;-0\ %;0\ %
 		lineageTag: 5b94a87e-9d70-4a7c-b5b1-9e193c7e00f3
 
@@ -31,27 +34,26 @@ table 'Energy measures'
 		formatString: 0.0\ %;-0.0\ %;0.0\ %
 		lineageTag: 6d495abb-6f6e-4a3f-a460-6bb3c1296ec6
 
-	measure 'Margin Change 2019-2022 (pp)' =
+	measure 'Margin Change 2019 to 2022-23 (pp)' =
 			
 			VAR Firms =
 			    FILTER (
 			        VALUES ( Main_ID[BvD ID number] ),
 			        CALCULATE ( SUM ( CompanyFinancials[Operating_revenue(eur)] ), Years[Year] = 2019 ) > 0
 			            && CALCULATE ( SUM ( CompanyFinancials[Operating_revenue(eur)] ), Years[Year] = 2022 ) > 0
-			            && NOT ISBLANK ( CALCULATE ( SUM ( CompanyFinancials[P/L_before_tax(eur)] ), Years[Year] = 2019 ) )
-			            && NOT ISBLANK ( CALCULATE ( SUM ( CompanyFinancials[P/L_before_tax(eur)] ), Years[Year] = 2022 ) )
+			            && CALCULATE ( SUM ( CompanyFinancials[Operating_revenue(eur)] ), Years[Year] = 2023 ) > 0
 			    )
 			VAR M2019 = CALCULATE ( [Median Profit Margin], Years[Year] = 2019, Firms )
-			VAR M2022 = CALCULATE ( [Median Profit Margin], Years[Year] = 2022, Firms )
+			VAR MCrisis = CALCULATE ( [Median Profit Margin], Years[Year] IN { 2022, 2023 }, Firms )
 			RETURN
-			    IF ( NOT ISEMPTY ( Firms ), ( M2022 - M2019 ) * 100 )
+			    IF ( NOT ISEMPTY ( Firms ), ( MCrisis - M2019 ) * 100 )
 		formatString: 0.0
 		lineageTag: e32bf567-d8ec-43c8-a0dc-0285436f8255
 
 	measure 'Energy-Intensive Margin Gap (pp)' =
 			
-			VAR Intensive = CALCULATE ( [Margin Change 2019-2022 (pp)], Industry_groups[Group] = "Energy-intensive" )
-			VAR LowIntensity = CALCULATE ( [Margin Change 2019-2022 (pp)], Industry_groups[Group] = "Low-intensity" )
+			VAR Intensive = CALCULATE ( [Margin Change 2019 to 2022-23 (pp)], Industry_groups[Group] = "Energy-intensive" )
+			VAR LowIntensity = CALCULATE ( [Margin Change 2019 to 2022-23 (pp)], Industry_groups[Group] = "Low-intensity" )
 			RETURN
 			    IF ( NOT ISBLANK ( Intensive ) && NOT ISBLANK ( LowIntensity ), Intensive - LowIntensity )
 		formatString: 0.0
@@ -67,6 +69,10 @@ table 'Energy measures'
 			)
 		formatString: 0
 		lineageTag: b51f9ba9-7949-4d96-a5c5-ac85554a5b1d
+
+	measure 'Energy-Intensive Companies 2019' = CALCULATE ([Companies With Financials], Industry_groups[Group] = "Energy-intensive", Years[Year] = 2019)
+		formatString: 0
+		lineageTag: affda361-8e6d-49bb-833b-2575ae2bbef4
 
 	partition 'Energy measures' = m
 		mode: import

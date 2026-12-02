@@ -215,37 +215,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "8947a7da20b95c006072",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DATES"
-              }
-            },
-            "Property": "Date"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "0e57bad2e80d0eb9c1ae",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "CompanyStock"
-              }
-            },
-            "Property": "Median share price change YoY %"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

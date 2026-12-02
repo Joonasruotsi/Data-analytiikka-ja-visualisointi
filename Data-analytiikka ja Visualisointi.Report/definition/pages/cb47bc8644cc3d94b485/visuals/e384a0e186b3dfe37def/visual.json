@@ -370,48 +370,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "614638bfca71ab1b6d48",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DATES"
-              }
-            },
-            "Property": "Date"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "acd1ccb8cbea362107b9",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "CompanyStock"
-              }
-            },
-            "Property": "Stock market cap at snapshot"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "3b50b7bc7fa8a88c126c",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "CompanyStock"
-              }
-            },
-            "Property": "Market cap change QoQ %"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }
