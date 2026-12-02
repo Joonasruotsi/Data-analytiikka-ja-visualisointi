@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Country_Codes"
+                      "Entity": "CompanyStock"
                     }
                   },
-                  "Property": "Company count"
+                  "Property": "CompanyStockCount"
                 }
               },
-              "queryRef": "Country_Codes.Company count",
-              "nativeQueryRef": "Company count"
+              "queryRef": "CompanyStock.CompanyStockCount",
+              "nativeQueryRef": "CompanyStockCount"
             }
           ]
         },
@@ -62,13 +62,6 @@
                   "Value": "true"
                 }
               }
-            },
-            "isInvertedSelectionMode": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
             }
           }
         }
@@ -89,6 +82,36 @@
       "general": [
         {
           "properties": {}
+        }
+      ],
+      "selectionIcon": [
+        {
+          "properties": {
+            "overlayToggle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default",
+            "hierarchyMatching": 1
+          }
+        }
+      ],
+      "selectionBox": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -118,6 +141,51 @@
             }
           }
         }
+      ],
+      "spacing": [
+        {
+          "properties": {
+            "spaceAbovePlotArea": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
@@ -125,15 +193,29 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "2e871398d48b38ea9431",
+        "name": "2b4fbfd542258e1354cd",
         "field": {
-          "Measure": {
+          "Column": {
             "Expression": {
               "SourceRef": {
                 "Entity": "Country_Codes"
               }
             },
-            "Property": "Company count"
+            "Property": "Country_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ea2d0eb08e410924517a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CompanyStock"
+              }
+            },
+            "Property": "CompanyStockCount"
           }
         },
         "type": "Advanced",
@@ -141,8 +223,8 @@
           "Version": 2,
           "From": [
             {
-              "Name": "c",
-              "Entity": "Country_Codes",
+              "Name": "c1",
+              "Entity": "CompanyStock",
               "Type": 0
             }
           ],
@@ -155,10 +237,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Source": "c"
+                          "Source": "c1"
                         }
                       },
-                      "Property": "Company count"
+                      "Property": "CompanyStockCount"
                     }
                   },
                   "Right": {

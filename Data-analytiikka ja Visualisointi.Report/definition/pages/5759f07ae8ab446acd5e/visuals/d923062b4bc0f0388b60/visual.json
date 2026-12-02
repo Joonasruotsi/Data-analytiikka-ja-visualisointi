@@ -148,23 +148,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "4b7ab7179328fabe4f8a",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "CompanyFinancials"
-              }
-            },
-            "Property": "Profit or Loss"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

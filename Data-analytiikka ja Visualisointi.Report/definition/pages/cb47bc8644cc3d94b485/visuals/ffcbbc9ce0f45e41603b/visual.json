@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "ffcbbc9ce0f45e41603b",
   "position": {
-    "x": 9.7165991902834019,
+    "x": 10.174880763116057,
     "y": 0,
     "z": 0,
-    "height": 99.1093117408907,
-    "width": 649.0688259109312,
+    "height": 98.696343402225764,
+    "width": 746.83624801271867,
     "tabOrder": 0
   },
   "visual": {
@@ -22,12 +22,66 @@
                     "value": "Stock market performance in Europe",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "28pt"
+                      "fontSize": "32pt"
                     }
                   }
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            }
           }
         }
       ]

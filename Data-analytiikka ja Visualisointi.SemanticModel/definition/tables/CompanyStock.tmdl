@@ -1,12 +1,6 @@
 table CompanyStock
 	lineageTag: 75762b45-9b38-45e3-b408-47e6a092a4ed
 
-	measure 'Stock company count' =
-			
-			DISTINCTCOUNTNOBLANK ( 'CompanyStock'[BvD ID number] )
-		formatString: 0
-		lineageTag: 0049179d-7074-4cef-8b23-d7ec5ca847b2
-
 	measure 'Stock snapshot date' =
 			
 			CALCULATE (
@@ -108,7 +102,7 @@ table CompanyStock
 			                    RETURN
 			                        IF (
 			                            CurrentPrice > 0 && PriorPrice > 0,
-			                            DIVIDE ( CurrentPrice - PriorPrice, PriorPrice )
+			                            DIVIDE ( CurrentPrice - PriorPrice, PriorPrice ) * 100
 			                        )
 			            )
 			        RETURN
