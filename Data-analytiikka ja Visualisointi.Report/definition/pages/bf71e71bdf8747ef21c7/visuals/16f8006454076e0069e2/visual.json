@@ -1,0 +1,151 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "16f8006454076e0069e2",
+  "position": {
+    "x": 760.53336138652912,
+    "y": 205.75335980853694,
+    "z": 8000,
+    "height": 342.56318544039135,
+    "width": 650.65460379244143,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Years"
+                    }
+                  },
+                  "Property": "Year Label"
+                }
+              },
+              "queryRef": "Years.Year Label",
+              "nativeQueryRef": "Year Label",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Industry_groups"
+                    }
+                  },
+                  "Property": "Group"
+                }
+              },
+              "queryRef": "Industry_groups.Group",
+              "nativeQueryRef": "Group"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy measures"
+                    }
+                  },
+                  "Property": "Median Profit Margin"
+                }
+              },
+              "queryRef": "Energy measures.Median Profit Margin",
+              "nativeQueryRef": "Median Profit Margin"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Median profit margin by energy intensity'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "5d7f057956799d5ada89",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Years"
+              }
+            },
+            "Property": "Year Label"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "aa68180f7eb14fdfc8a6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Energy measures"
+              }
+            },
+            "Property": "Median Profit Margin"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5039a3503975e549282a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Industry_groups"
+              }
+            },
+            "Property": "Group"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

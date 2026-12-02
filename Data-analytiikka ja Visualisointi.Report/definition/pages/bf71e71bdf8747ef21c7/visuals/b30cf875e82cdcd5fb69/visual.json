@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "b30cf875e82cdcd5fb69",
+  "position": {
+    "x": 0,
+    "y": 48.475922467979906,
+    "z": 11001,
+    "height": 158.3546800620677,
+    "width": 760.53336138652912,
+    "tabOrder": 11001
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "- medians, the same companies in both periods, and countries with at least 20 energy-intensive firms",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#333333"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " - the sample contains only active firms with at least €10M revenue and 40 employees in their latest year",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#333333"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " - consolidated accounts include operations outside the home country",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#333333"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

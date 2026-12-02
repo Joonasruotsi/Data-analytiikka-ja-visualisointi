@@ -1,0 +1,33 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "72e7dd3bbc1ca1dc6c74",
+  "position": {
+    "x": 760.53336138652912,
+    "y": 548.31654524892826,
+    "z": 9000,
+    "height": 23.699339873234621,
+    "width": 602.17868132446154,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "* 2025 incomplete: many companies have not yet filed their accounts"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

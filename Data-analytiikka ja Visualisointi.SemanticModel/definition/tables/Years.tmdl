@@ -10,6 +10,13 @@ table Years
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Year Label' = IF ( Years[Year] = 2025, "2025*", FORMAT ( Years[Year], "0" ) )
+		lineageTag: b976e5f5-5fce-4e73-a02f-710b66d740d1
+		summarizeBy: none
+		sortByColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Years = calculated
 		mode: import
 		source =
