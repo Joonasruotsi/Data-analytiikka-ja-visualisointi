@@ -3,11 +3,11 @@
   "name": "e384a0e186b3dfe37def",
   "position": {
     "x": 0,
-    "y": 98.843441466854728,
-    "z": 9002,
-    "height": 557.8561354019746,
-    "width": 823.24400564174891,
-    "tabOrder": 9002
+    "y": 99.1093117408907,
+    "z": 7000,
+    "height": 557.73279352226723,
+    "width": 815.22267206477738,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "lineChart",
@@ -93,34 +93,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "af95522b56e580eec4aa",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DATES"
-              }
-            },
-            "Property": "Date"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "b8bfc39e22650a46f0cc",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "CompanyStock"
-              }
-            },
-            "Property": "Market cap change QoQ %"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
         "name": "4ae1a3967eb7e30cd1e8",
         "field": {
           "Column": {
@@ -173,7 +145,21 @@
         "howCreated": "User"
       },
       {
-        "name": "910f75ef6b105d7701ef",
+        "name": "4b52025b364bffa1e8e3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DATES"
+              }
+            },
+            "Property": "Date"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "2c71fbaa24b100ae0be4",
         "field": {
           "Measure": {
             "Expression": {
@@ -182,6 +168,20 @@
               }
             },
             "Property": "Stock market cap at snapshot"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d285b3ec50417c0ebb1f",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CompanyStock"
+              }
+            },
+            "Property": "Market cap change QoQ %"
           }
         },
         "type": "Advanced"

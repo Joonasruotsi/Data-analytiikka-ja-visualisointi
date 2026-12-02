@@ -4,10 +4,10 @@
   "position": {
     "x": 1603,
     "y": 0,
-    "z": 9000,
+    "z": 5000,
     "height": 99,
     "width": 317,
-    "tabOrder": 9000
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -60,28 +60,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "2f15c0c67da84f5e788f",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "CompanyStock"
-                  }
-                },
-                "Property": "BvD ID number"
-              }
-            },
-            "Function": 2
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

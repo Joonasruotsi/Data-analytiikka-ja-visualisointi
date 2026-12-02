@@ -3,10 +3,10 @@
   "name": "3b1a83739187dc6c6536",
   "position": {
     "x": 0,
-    "y": 69.768758848513443,
+    "y": 70.674846625766861,
     "z": 2000,
-    "height": 544.55875412930618,
-    "width": 1047.4374705049552,
+    "height": 547.73006134969319,
+    "width": 1047.361963190184,
     "tabOrder": 2000
   },
   "visual": {
@@ -61,7 +61,23 @@
                 }
               },
               "queryRef": "Finance_ID.Profit before tax(€)",
-              "nativeQueryRef": "Profit before tax(€)"
+              "nativeQueryRef": "Profit before tax(€)",
+              "format": "#,0"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Finance_ID"
+                    }
+                  },
+                  "Property": "Profit before tax(%)"
+                }
+              },
+              "queryRef": "Finance_ID.Profit before tax(%)",
+              "nativeQueryRef": "Profit before tax(%)",
+              "format": "0.00"
             }
           ]
         },
@@ -79,7 +95,8 @@
                 }
               },
               "queryRef": "Finance_ID.Revenue(€)",
-              "nativeQueryRef": "Revenue(€)"
+              "nativeQueryRef": "Revenue(€)",
+              "format": "#,0"
             }
           ]
         }
@@ -111,6 +128,18 @@
               "expr": {
                 "Literal": {
                   "Value": "1000000000D"
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0.4
+                    }
+                  }
                 }
               }
             }
@@ -145,6 +174,34 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "labelContentLayout": {
+              "expr": {
+                "Literal": {
+                  "Value": "'SingleLine'"
+                }
+              }
+            },
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "labelContainerMaxWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "400D"
                 }
               }
             }
@@ -252,7 +309,30 @@
             "borderShow": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#01D532'"
+                    }
+                  }
+                }
+              }
+            },
+            "borderColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
                 }
               }
             }
@@ -394,5 +474,79 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "319e159d5c7d79b3d3ee",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "NACERev 2_EN"
+              }
+            },
+            "Property": "Industry"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "9eb1093cee6e3bc4f994",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "NACERev 2_EN"
+              }
+            },
+            "Property": "Sub-sector"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "1f95004da82d50ac63c6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Finance_ID"
+              }
+            },
+            "Property": "Profit before tax(€)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5de6608d6b9d5ab141e0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Finance_ID"
+              }
+            },
+            "Property": "Revenue(€)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6b1262bc2eb4cdaa5866",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Finance_ID"
+              }
+            },
+            "Property": "Profit before tax(%)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

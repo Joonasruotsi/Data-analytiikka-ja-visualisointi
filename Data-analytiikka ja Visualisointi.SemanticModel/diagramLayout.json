@@ -11,7 +11,7 @@
         {
           "location": {
             "x": 789.60058677990628,
-            "y": 25723.542818071888
+            "y": 32914.060260327722
           },
           "nodeIndex": "Main_ID",
           "nodeLineageTag": "c3c9e7ad-5099-4a2c-91a4-187e9660dc63",
@@ -24,7 +24,7 @@
         {
           "location": {
             "x": 790.72576776394794,
-            "y": 26077.367469373319
+            "y": 33267.884911629153
           },
           "nodeIndex": "Finance_ID",
           "nodeLineageTag": "c12759d0-6992-40ee-8cbb-5057b12e3846",
@@ -37,7 +37,7 @@
         {
           "location": {
             "x": 1468.7168455693234,
-            "y": 25955.3858268115
+            "y": 33145.903269067334
           },
           "nodeIndex": "GDP_2015-2026",
           "nodeLineageTag": "f34e2a59-d0c7-4c81-b0b0-88ea0f30e9fa",
@@ -50,7 +50,7 @@
         {
           "location": {
             "x": 1163.2095759171307,
-            "y": 25797.858583353714
+            "y": 32988.376025609548
           },
           "nodeIndex": "Country_Codes",
           "nodeLineageTag": "2814f3e1-6520-42be-bb9b-9578874578c6",
@@ -63,7 +63,7 @@
         {
           "location": {
             "x": 1478.2673038748233,
-            "y": 25504.406987346156
+            "y": 32694.92442960199
           },
           "nodeIndex": "GDP_growth_rate_2015-2025",
           "nodeLineageTag": "200b447e-74c1-4a15-a33b-7af4db2ae754",
@@ -76,7 +76,7 @@
         {
           "location": {
             "x": 442.01853345115171,
-            "y": 25724.394001127963
+            "y": 32914.9114433838
           },
           "nodeIndex": "NACERev 2_EN",
           "nodeLineageTag": "7aa241b9-c805-4be9-ae19-9e7cda177725",
@@ -89,7 +89,7 @@
         {
           "location": {
             "x": 457.26586381470327,
-            "y": 26536.643410096593
+            "y": 33727.160852352426
           },
           "nodeIndex": "Years",
           "nodeLineageTag": "565169cf-6963-4bca-b16c-fd1726c72da9",
@@ -102,7 +102,7 @@
         {
           "location": {
             "x": 1165.2215430428928,
-            "y": 26604.319215292566
+            "y": 33794.836657548396
           },
           "nodeIndex": "DATES",
           "nodeLineageTag": "ac31eb2b-784c-4feb-b6d0-ec7196015b5c",
@@ -115,7 +115,7 @@
         {
           "location": {
             "x": 1763.431099823229,
-            "y": 25810.9810433436
+            "y": 33001.498485599433
           },
           "nodeIndex": "european_population_2015_2025",
           "nodeLineageTag": "2cc3d870-85bd-42dd-806a-b9d66cc251d3",
@@ -128,7 +128,7 @@
         {
           "location": {
             "x": 454.81988804739194,
-            "y": 26029.316899223115
+            "y": 33219.834341478949
           },
           "nodeIndex": "CompanyFinancials",
           "nodeLineageTag": "de16bb34-9590-4a30-b979-4982b2daeec9",
@@ -141,7 +141,7 @@
         {
           "location": {
             "x": 2023.0138484455854,
-            "y": 14853.335798165692
+            "y": 22043.853240421526
           },
           "nodeIndex": "Energy_prices",
           "nodeLineageTag": "f297daed-3bdf-457a-b9d6-8e325330e289",
@@ -154,7 +154,7 @@
         {
           "location": {
             "x": 2186.2048675545152,
-            "y": 14381.034884511666
+            "y": 21571.552326767498
           },
           "nodeIndex": "Industry_groups",
           "nodeLineageTag": "404b182e-d3b6-402c-9911-c526159ef76f",
@@ -167,7 +167,7 @@
         {
           "location": {
             "x": 956.5140193284484,
-            "y": 26307.428875927188
+            "y": 33497.946318183022
           },
           "nodeIndex": "CompanyStock",
           "nodeLineageTag": "75762b45-9b38-45e3-b408-47e6a092a4ed",
@@ -176,6 +176,19 @@
             "width": 234
           },
           "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 2028.1863341033636,
+            "y": 13278.159607646283
+          },
+          "nodeIndex": "Energy measures",
+          "nodeLineageTag": "5c99eddd-ff86-450f-8300-83b7f4084806",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

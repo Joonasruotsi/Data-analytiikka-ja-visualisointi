@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d923062b4bc0f0388b60",
   "position": {
-    "x": 1233.2914451425809,
+    "x": 1233.8650306748466,
     "y": 0,
     "z": 3000,
-    "height": 69.598840019333011,
-    "width": 301.59497341710971,
+    "height": 69.693251533742327,
+    "width": 200.24539877300612,
     "tabOrder": 3000
   },
   "visual": {
@@ -148,5 +148,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "4b7ab7179328fabe4f8a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CompanyFinancials"
+              }
+            },
+            "Property": "Profit or Loss"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

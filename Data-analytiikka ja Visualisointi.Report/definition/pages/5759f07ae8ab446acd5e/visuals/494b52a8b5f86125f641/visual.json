@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "494b52a8b5f86125f641",
   "position": {
-    "x": 1534.9126946672957,
+    "x": 1653.9877300613496,
     "y": 0,
     "z": 4000,
-    "height": 69.768758848513443,
-    "width": 385.08730533270409,
+    "height": 69.693251533742327,
+    "width": 266.01226993865032,
     "tabOrder": 4000
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Finance_ID"
+                          "Entity": "CompanyFinancials"
                         }
                       },
                       "Property": "BvD ID number"
@@ -31,8 +31,9 @@
                   "Function": 2
                 }
               },
-              "queryRef": "Min(Finance_ID.BvD ID number)",
-              "nativeQueryRef": "Count of BvD ID number"
+              "queryRef": "Min(CompanyFinancials.BvD ID number)",
+              "nativeQueryRef": "Count of BvD ID number",
+              "format": "#,0"
             }
           ]
         }
@@ -91,6 +92,34 @@
           "selector": {
             "id": "default"
           }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "25D"
+                }
+              }
+            },
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(CompanyFinancials.BvD ID number)"
+          }
         }
       ],
       "label": [
@@ -141,6 +170,20 @@
           },
           "selector": {
             "id": "default"
+          }
+        },
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(CompanyFinancials.BvD ID number)"
           }
         }
       ],
@@ -208,7 +251,21 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
                 }
               }
             }
@@ -308,5 +365,28 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "bbc3228d0d987c321aa1",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "CompanyFinancials"
+                  }
+                },
+                "Property": "BvD ID number"
+              }
+            },
+            "Function": 2
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

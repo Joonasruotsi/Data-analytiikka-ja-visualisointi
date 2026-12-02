@@ -3,11 +3,11 @@
   "name": "bc3e45049d953094ff05",
   "position": {
     "x": 0,
-    "y": 683.77997179125532,
-    "z": 9003,
-    "height": 396.72778561354022,
-    "width": 844.90832157968975,
-    "tabOrder": 9003
+    "y": 656.84210526315792,
+    "z": 8000,
+    "height": 423.64372469635634,
+    "width": 815.22267206477738,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "lineChart",
@@ -75,7 +75,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "1a288409446b32857448",
+        "name": "a33ab7e390b0ed767e1f",
         "field": {
           "Column": {
             "Expression": {
@@ -89,7 +89,7 @@
         "type": "Categorical"
       },
       {
-        "name": "fb32c8c36f9afd1ee584",
+        "name": "46ebbadf29ec1251124a",
         "field": {
           "Measure": {
             "Expression": {
