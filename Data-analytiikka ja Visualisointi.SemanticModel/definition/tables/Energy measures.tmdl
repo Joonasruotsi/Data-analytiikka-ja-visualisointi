@@ -74,6 +74,30 @@ table 'Energy measures'
 		formatString: 0
 		lineageTag: affda361-8e6d-49bb-833b-2575ae2bbef4
 
+	measure 'Energy Consumption (TJ)' =
+			
+			SUM('Industry_groups'[Energy_use_TJ])
+		lineageTag: 435b4617-4db2-4032-9d49-0909485013ff
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Value Added (M€)' =
+			
+			SUM('Industry_groups'[GVA_MEUR])
+		lineageTag: b8a2120c-ea4b-4419-8fd1-a92c37b8712c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Energy Intensity (TJ/M€)' =
+			
+			DIVIDE(
+			    [Energy Consumption (TJ)],
+			    [Gross Value Added (M€)]
+			)
+		lineageTag: 03fe6ec9-d9ef-49d4-b8e3-03032324434e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	partition 'Energy measures' = m
 		mode: import
 		source =

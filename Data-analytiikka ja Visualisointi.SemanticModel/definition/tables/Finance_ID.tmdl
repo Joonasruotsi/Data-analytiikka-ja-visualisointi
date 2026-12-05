@@ -297,6 +297,31 @@ table Finance_ID
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 'European Revenue Growth %' =
+			
+			CALCULATE(
+			    [Revenue Growth %],
+			    REMOVEFILTERS('Country_Codes')
+			)
+		lineageTag: 556a5767-3c60-454a-9d93-796d2446b0c1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Growth vs. Europe (pp)' =
+			
+			VAR RegionalGrowth = [Revenue Growth %]
+			VAR EuropeanGrowth = [European Revenue Growth %]
+			RETURN
+			    IF(
+			        ISBLANK(RegionalGrowth) ||
+			        ISBLANK(EuropeanGrowth),
+			        BLANK(),
+			        (RegionalGrowth - EuropeanGrowth) * 100
+			    )
+		lineageTag: c0422bcf-6412-4f3b-a238-0a09b7e6c827
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column 'BvD ID number'
 		dataType: string
 		lineageTag: ca0c2a0f-6c96-45ae-a45b-d71941d12a6b

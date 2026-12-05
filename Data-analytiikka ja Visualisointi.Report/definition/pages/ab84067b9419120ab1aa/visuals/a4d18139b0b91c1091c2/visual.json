@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "a4d18139b0b91c1091c2",
   "position": {
-    "x": 608.04607932975523,
-    "y": 101.34101322162587,
-    "z": 7000,
-    "height": 85.054064668150275,
-    "width": 640.61997643670634,
-    "tabOrder": 7000
+    "x": 0,
+    "y": 142.08728652751424,
+    "z": 5000,
+    "height": 76.508538899430746,
+    "width": 573.81404174573061,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "slicer",
@@ -71,6 +71,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Dropdown'"
+                }
+              }
+            },
+            "isInvertedSelectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -154,6 +161,20 @@
           ]
         },
         "howCreated": "Exclude"
+      },
+      {
+        "name": "59eb8b38922fc779015b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "NACERev 2_EN"
+              }
+            },
+            "Property": "Industry name"
+          }
+        },
+        "type": "Categorical"
       }
     ]
   }

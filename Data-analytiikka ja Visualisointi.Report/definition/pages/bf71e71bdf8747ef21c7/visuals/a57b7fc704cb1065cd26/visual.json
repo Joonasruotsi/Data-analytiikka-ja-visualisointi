@@ -110,23 +110,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "3aab655150a658adc182",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Energy_prices"
-              }
-            },
-            "Property": "Energy_type"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

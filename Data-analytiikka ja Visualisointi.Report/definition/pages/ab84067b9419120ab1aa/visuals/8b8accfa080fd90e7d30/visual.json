@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "6cb7c1081e3c6c73e227",
+  "name": "8b8accfa080fd90e7d30",
   "position": {
-    "x": 588.13980887550724,
-    "y": 152.01151983243881,
-    "z": 5000,
-    "height": 150,
-    "width": 580,
-    "tabOrder": 5000
+    "x": 951.33834586466162,
+    "y": 242.52631578947367,
+    "z": 8000,
+    "height": 119.81954887218045,
+    "width": 303.15789473684208,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -34,5 +34,23 @@
       }
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "42e867189cacbae198c8",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Finance_ID"
+              }
+            },
+            "Property": "Profit Margin %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

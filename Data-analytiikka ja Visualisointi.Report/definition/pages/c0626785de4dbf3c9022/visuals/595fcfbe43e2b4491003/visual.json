@@ -34,23 +34,5 @@
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "32ca3da48b943cd9ebd9",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Energy measures"
-              }
-            },
-            "Property": "Companies With Financials"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

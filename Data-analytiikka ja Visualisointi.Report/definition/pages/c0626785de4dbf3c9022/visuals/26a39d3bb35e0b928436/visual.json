@@ -4,10 +4,10 @@
   "position": {
     "x": 0,
     "y": 77,
-    "z": 1,
+    "z": 1000,
     "height": 73,
     "width": 225,
-    "tabOrder": 1
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -34,23 +34,5 @@
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "e44f5311648091bf88c7",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Energy measures"
-              }
-            },
-            "Property": "Median Profit Margin"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

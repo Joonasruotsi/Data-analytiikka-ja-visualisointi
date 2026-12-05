@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "014b912c1e1c1ccdbe5c",
   "position": {
-    "x": 960.92996465505962,
-    "y": 347.45490247414585,
-    "z": 8000,
-    "height": 720.24505825369818,
-    "width": 959.12030370467335,
-    "tabOrder": 8000
+    "x": 948.45112781954879,
+    "y": 362.3458646616541,
+    "z": 6000,
+    "height": 717.47368421052624,
+    "width": 971.5488721804511,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "scatterChart",

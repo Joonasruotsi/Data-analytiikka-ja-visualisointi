@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "2dbdb3d53464e959ee69",
   "position": {
-    "x": 1250.4757167168477,
-    "y": 95.912030370467335,
+    "x": 573.81404174573061,
+    "y": 85.616698292220121,
     "z": 1000,
-    "height": 83.2444037177641,
-    "width": 669.57455164288524,
+    "height": 132.97912713472485,
+    "width": 355.21821631878561,
     "tabOrder": 1000
   },
   "visual": {
@@ -41,7 +41,7 @@
             "numericStart": {
               "expr": {
                 "Literal": {
-                  "Value": "2019D"
+                  "Value": "2018D"
                 }
               }
             },
@@ -85,7 +85,7 @@
                         },
                         "Right": {
                           "Literal": {
-                            "Value": "2019D"
+                            "Value": "2018D"
                           }
                         }
                       }
@@ -99,5 +99,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "de9f405923d59535eefe",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Years"
+              }
+            },
+            "Property": "Year"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

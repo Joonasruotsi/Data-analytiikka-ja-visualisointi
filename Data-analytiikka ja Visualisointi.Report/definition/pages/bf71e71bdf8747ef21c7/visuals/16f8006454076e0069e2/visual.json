@@ -101,51 +101,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "5d7f057956799d5ada89",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Years"
-              }
-            },
-            "Property": "Year Label"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "aa68180f7eb14fdfc8a6",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Energy measures"
-              }
-            },
-            "Property": "Median Profit Margin"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "5039a3503975e549282a",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Industry_groups"
-              }
-            },
-            "Property": "Group"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

@@ -1,0 +1,161 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "7a7fde2d85a2c744ba1b",
+  "position": {
+    "x": 0,
+    "y": 168.5370051635112,
+    "z": 2000,
+    "height": 561.79001721170391,
+    "width": 794.76764199655759,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Industry_groups"
+                    }
+                  },
+                  "Property": "NACE_division"
+                }
+              },
+              "queryRef": "Industry_groups.NACE_division",
+              "nativeQueryRef": "NACE_division",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy measures"
+                    }
+                  },
+                  "Property": "Energy Consumption (TJ)"
+                }
+              },
+              "queryRef": "Energy measures.Energy Consumption (TJ)",
+              "nativeQueryRef": "Energy Consumption (TJ)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy measures"
+                    }
+                  },
+                  "Property": "Gross Value Added (M€)"
+                }
+              },
+              "queryRef": "Energy measures.Gross Value Added (M€)",
+              "nativeQueryRef": "Gross Value Added (M€)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Industry_groups"
+                        }
+                      },
+                      "Property": "Group"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(Industry_groups.Group)",
+              "nativeQueryRef": "First Group"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy measures"
+                    }
+                  },
+                  "Property": "Energy Intensity (TJ/M€)"
+                }
+              },
+              "queryRef": "Energy measures.Energy Intensity (TJ/M€)",
+              "nativeQueryRef": "Energy Intensity (TJ/M€)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Energy measures"
+                  }
+                },
+                "Property": "Energy Intensity (TJ/M€)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Energy Intensity by Manufacturing Sub-sector'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Energy consumption relative to gross value added (TJ/M€) – 2019'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

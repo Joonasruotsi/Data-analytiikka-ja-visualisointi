@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "a843ae3406c0b88d7831",
   "position": {
-    "x": 960.24815573363037,
-    "y": 180.81008530353344,
-    "z": 4000,
-    "height": 165.98363359354141,
-    "width": 461.28009800995812,
-    "tabOrder": 4000
+    "x": 948.45112781954879,
+    "y": 124.15037593984962,
+    "z": 3000,
+    "height": 119.81954887218045,
+    "width": 306.04511278195486,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -37,5 +37,23 @@
       }
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6013d3d9e0debd7c21b2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Finance_ID"
+              }
+            },
+            "Property": "Profit Growth %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }
