@@ -3,10 +3,10 @@
   "name": "7a7fde2d85a2c744ba1b",
   "position": {
     "x": 0,
-    "y": 168.5370051635112,
+    "y": 168.5780885780886,
     "z": 2000,
-    "height": 561.79001721170391,
-    "width": 794.76764199655759,
+    "height": 504.24242424242425,
+    "width": 878.69463869463868,
     "tabOrder": 2000
   },
   "visual": {
@@ -42,44 +42,11 @@
                       "Entity": "Energy measures"
                     }
                   },
-                  "Property": "Energy Consumption (TJ)"
-                }
-              },
-              "queryRef": "Energy measures.Energy Consumption (TJ)",
-              "nativeQueryRef": "Energy Consumption (TJ)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Energy measures"
-                    }
-                  },
                   "Property": "Gross Value Added (M€)"
                 }
               },
               "queryRef": "Energy measures.Gross Value Added (M€)",
               "nativeQueryRef": "Gross Value Added (M€)"
-            },
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Industry_groups"
-                        }
-                      },
-                      "Property": "Group"
-                    }
-                  },
-                  "Function": 3
-                }
-              },
-              "queryRef": "Min(Industry_groups.Group)",
-              "nativeQueryRef": "First Group"
             }
           ]
         },
@@ -93,11 +60,11 @@
                       "Entity": "Energy measures"
                     }
                   },
-                  "Property": "Energy Intensity (TJ/M€)"
+                  "Property": "Energy Consumption (TJ)"
                 }
               },
-              "queryRef": "Energy measures.Energy Intensity (TJ/M€)",
-              "nativeQueryRef": "Energy Intensity (TJ/M€)"
+              "queryRef": "Energy measures.Energy Consumption (TJ)",
+              "nativeQueryRef": "Energy Consumption (TJ)"
             }
           ]
         }
@@ -112,7 +79,7 @@
                     "Entity": "Energy measures"
                   }
                 },
-                "Property": "Energy Intensity (TJ/M€)"
+                "Property": "Energy Consumption (TJ)"
               }
             },
             "direction": "Descending"
@@ -121,6 +88,21 @@
         "isDefaultSort": true
       }
     },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -128,7 +110,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Energy Intensity by Manufacturing Sub-sector'"
+                  "Value": "'Energy consumption by Manufacturing Sub-sector'"
                 }
               }
             }
@@ -157,5 +139,57 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e4fb66584c7295113491",
+        "type": "Exclude",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "i",
+              "Entity": "Industry_groups",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "i"
+                              }
+                            },
+                            "Property": "NACE_division"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'19'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "Exclude"
+      }
+    ]
   }
 }

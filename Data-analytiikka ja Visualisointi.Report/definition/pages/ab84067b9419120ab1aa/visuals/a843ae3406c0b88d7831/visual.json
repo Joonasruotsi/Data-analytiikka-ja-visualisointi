@@ -37,23 +37,5 @@
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "6013d3d9e0debd7c21b2",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Finance_ID"
-              }
-            },
-            "Property": "Profit Growth %"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

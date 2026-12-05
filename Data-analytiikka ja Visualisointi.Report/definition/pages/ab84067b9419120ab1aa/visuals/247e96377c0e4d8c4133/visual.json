@@ -37,23 +37,5 @@
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "b6cf73d59df38ce56682",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Finance_ID"
-              }
-            },
-            "Property": "Revenue Growth %"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

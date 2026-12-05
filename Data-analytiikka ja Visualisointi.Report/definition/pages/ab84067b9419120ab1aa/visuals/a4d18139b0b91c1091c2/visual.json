@@ -161,20 +161,6 @@
           ]
         },
         "howCreated": "Exclude"
-      },
-      {
-        "name": "59eb8b38922fc779015b",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "NACERev 2_EN"
-              }
-            },
-            "Property": "Industry name"
-          }
-        },
-        "type": "Categorical"
       }
     ]
   }

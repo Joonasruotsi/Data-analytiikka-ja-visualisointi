@@ -55,6 +55,21 @@ table Industry_groups
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Exposure Category' =
+			
+			SWITCH(
+			    'Industry_groups'[NACE_division],
+			    "17", "Paper",
+			    "20", "Chemicals",
+			    "23", "Non-metallic minerals",
+			    "24", "Basic metals",
+			    "Other manufacturing"
+			)
+		lineageTag: 289204e2-59e2-4106-8874-9bf5fbc62398
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Industry_groups = m
 		mode: import
 		source =

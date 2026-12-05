@@ -385,20 +385,6 @@
         "isLockedInViewMode": true
       },
       {
-        "name": "37cd0c5b1dc20205042d",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "NACERev 2_EN"
-              }
-            },
-            "Property": "Industry name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
         "name": "a4d01f882b05fd45a8cc",
         "field": {
           "Column": {
@@ -632,20 +618,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "9bcad437ba0f2f0f5388",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Finance_ID"
-              }
-            },
-            "Property": "Revenue Growth %"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }
