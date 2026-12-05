@@ -1,0 +1,73 @@
+table Operating_revenue
+	lineageTag: 3d7c9746-a70c-442b-9930-5e6224a81ad7
+
+	column 'Company name Latin alphabet'
+		dataType: string
+		lineageTag: ea8014f8-1f6b-4340-88fd-fdd980702916
+		summarizeBy: none
+		sourceColumn: Company name Latin alphabet
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BvD ID number'
+		dataType: string
+		lineageTag: 0203ef5b-0616-4c2b-92e2-d88bbfb055eb
+		summarizeBy: none
+		sourceColumn: BvD ID number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: cc49fad3-0fcf-45ae-aa27-dd02fe818f14
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Operating_revenue(eur)
+		dataType: int64
+		formatString: 0
+		lineageTag: fd75684a-23af-4c53-9a19-4ea56b795ece
+		summarizeBy: sum
+		sourceColumn: Operating_revenue(eur)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Operating_revenue = m
+		mode: import
+		source =
+				let
+				    Source =
+				        try Excel.Workbook(File.Contents(DataPath & "Revenue_combined.xlsx"), null, true)
+				        otherwise try Excel.Workbook(File.Contents(#"DataPath Markku" & "Revenue_combined.xlsx"), null, true)
+				        otherwise try Excel.Workbook(File.Contents(#"DataPath Pyry" & "Revenue_combined.xlsx"), null, true)
+				        otherwise Excel.Workbook(File.Contents(#"DataPath Aaro" & "Revenue_combined.xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Column1", type text}, {"Company name Latin alphabet", type text}, {"BvD ID number", type text}, {"Operating revenue (Turnover) th EUR 2025", type any}, {"Operating revenue (Turnover) th EUR 2024", type any}, {"Operating revenue (Turnover) th EUR 2023", type any}, {"Operating revenue (Turnover) th EUR 2022", type any}, {"Operating revenue (Turnover) th EUR 2021", type any}, {"Operating revenue (Turnover) th EUR 2020", type any}, {"Operating revenue (Turnover) th EUR 2019", type any}, {"Operating revenue (Turnover) th EUR 2018", type any}, {"Operating revenue (Turnover) th EUR 2017", type any}, {"Operating revenue (Turnover) th EUR 2016", type any}, {"Operating revenue (Turnover) th EUR 2015", type any}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type","n.a.",null,Replacer.ReplaceValue,{"Operating revenue (Turnover) th EUR 2025", "Operating revenue (Turnover) th EUR 2024", "Operating revenue (Turnover) th EUR 2023", "Operating revenue (Turnover) th EUR 2022", "Operating revenue (Turnover) th EUR 2021", "Operating revenue (Turnover) th EUR 2020", "Operating revenue (Turnover) th EUR 2019", "Operating revenue (Turnover) th EUR 2018", "Operating revenue (Turnover) th EUR 2017", "Operating revenue (Turnover) th EUR 2016", "Operating revenue (Turnover) th EUR 2015"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Replaced Value",{"Column1"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Removed Columns","n.a.",null,Replacer.ReplaceValue,{"Company name Latin alphabet", "BvD ID number"}),
+				  #"Unpivoted other columns" = Table.UnpivotOtherColumns(#"Replaced Value1", {"Company name Latin alphabet", "BvD ID number"}, "Attribute", "Value"),
+				  #"Renamed columns" = Table.RenameColumns(#"Unpivoted other columns", {{"Attribute", "Year"}}),
+				  #"Extracted last characters" = Table.TransformColumns(#"Renamed columns", {{"Year", each Text.End(_, 4), type text}}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Extracted last characters", {{"Year", Int64.Type}}),
+				  #"Renamed columns 1" = Table.RenameColumns(#"Changed column type", {{"Value", "Operating_revenue_k_eur"}}),
+				  #"Added custom" = Table.AddColumn(#"Renamed columns 1", "Custom", each if [Operating_revenue_k_eur] = "n.a." then null
+				else Number.From([Operating_revenue_k_eur]) * 1000),
+				  #"Renamed columns 2" = Table.RenameColumns(#"Added custom", {{"Custom", "Operating_revenue"}}),
+				  #"Changed column type 1" = Table.TransformColumnTypes(#"Renamed columns 2", {{"Operating_revenue", Int64.Type}}),
+				  #"Renamed columns 3" = Table.RenameColumns(#"Changed column type 1", {{"Operating_revenue", "Operating_revenue(eur)"}}),
+				  #"Added custom 1" = Table.AddColumn(#"Renamed columns 3", "Operating_revenue (Billion eur)", each [#"Operating_revenue(eur)"] / 1000000000),
+				  #"Changed column type 2" = Table.TransformColumnTypes(#"Added custom 1", {{"Operating_revenue (Billion eur)", Currency.Type}}),
+				  #"Filtered rows" = Table.SelectRows(#"Changed column type 2", each ([Operating_revenue_k_eur] <> 0 and [Operating_revenue_k_eur] <> 47656000 and [Operating_revenue_k_eur] <> 69031000 and [Operating_revenue_k_eur] <> 70946000 and [Operating_revenue_k_eur] <> 76625000 and [Operating_revenue_k_eur] <> 76857000 and [Operating_revenue_k_eur] <> 78456000 and [Operating_revenue_k_eur] <> 81553000 and [Operating_revenue_k_eur] <> 84461000 and [Operating_revenue_k_eur] <> 92593000 and [Operating_revenue_k_eur] <> 94525000 and [Operating_revenue_k_eur] <> 97973000 and [Operating_revenue_k_eur] <> 97982290.4762205 and [Operating_revenue_k_eur] <> 98640000 and [Operating_revenue_k_eur] <> 99550000 and [Operating_revenue_k_eur] <> 103750000 and [Operating_revenue_k_eur] <> 105052000 and [Operating_revenue_k_eur] <> 109844000 and [Operating_revenue_k_eur] <> 109978000 and [Operating_revenue_k_eur] <> 110747000 and [Operating_revenue_k_eur] <> 111018000 and [Operating_revenue_k_eur] <> 111829000 and [Operating_revenue_k_eur] <> 112696000 and [Operating_revenue_k_eur] <> 113266000 and [Operating_revenue_k_eur] <> 115410000 and [Operating_revenue_k_eur] <> 116352441.946811 and [Operating_revenue_k_eur] <> 118638000 and [Operating_revenue_k_eur] <> 118690000 and [Operating_revenue_k_eur] <> 119235000 and [Operating_revenue_k_eur] <> 119981000 and [Operating_revenue_k_eur] <> 121617544.386678 and [Operating_revenue_k_eur] <> 123660690 and [Operating_revenue_k_eur] <> 124523516.267556 and [Operating_revenue_k_eur] <> 126067000 and [Operating_revenue_k_eur] <> 126380075 and [Operating_revenue_k_eur] <> 129267443 and [Operating_revenue_k_eur] <> 131997803.190456 and [Operating_revenue_k_eur] <> 133681000 and [Operating_revenue_k_eur] <> 134038000 and [Operating_revenue_k_eur] <> 134214000 and [Operating_revenue_k_eur] <> 139584987.711953 and [Operating_revenue_k_eur] <> 139715000 and [Operating_revenue_k_eur] <> 143008000 and [Operating_revenue_k_eur] <> 143476000 and [Operating_revenue_k_eur] <> 143484000 and [Operating_revenue_k_eur] <> 145098248.62402 and [Operating_revenue_k_eur] <> 147330375.042878 and [Operating_revenue_k_eur] <> 147352378.152172 and [Operating_revenue_k_eur] <> 148070000 and [Operating_revenue_k_eur] <> 149419000 and [Operating_revenue_k_eur] <> 151339000 and [Operating_revenue_k_eur] <> 152569000 and [Operating_revenue_k_eur] <> 153508000 and [Operating_revenue_k_eur] <> 155395000 and [Operating_revenue_k_eur] <> 155484293.178224 and [Operating_revenue_k_eur] <> 155587000 and [Operating_revenue_k_eur] <> 156056000 and [Operating_revenue_k_eur] <> 156252000 and [Operating_revenue_k_eur] <> 156606052.987092 and [Operating_revenue_k_eur] <> 156878000 and [Operating_revenue_k_eur] <> 157115918.626544 and [Operating_revenue_k_eur] <> 161267167.64472 and [Operating_revenue_k_eur] <> 161371954.186286 and [Operating_revenue_k_eur] <> 163189960.996701 and [Operating_revenue_k_eur] <> 166028000 and [Operating_revenue_k_eur] <> 169552000 and [Operating_revenue_k_eur] <> 171330003.338617 and [Operating_revenue_k_eur] <> 173921901.682208 and [Operating_revenue_k_eur] <> 175507000 and [Operating_revenue_k_eur] <> 179592000 and [Operating_revenue_k_eur] <> 180060872.892156 and [Operating_revenue_k_eur] <> 180942000 and [Operating_revenue_k_eur] <> 182308025 and [Operating_revenue_k_eur] <> 183337264.577843 and [Operating_revenue_k_eur] <> 188434966.320406 and [Operating_revenue_k_eur] <> 189544000 and [Operating_revenue_k_eur] <> 191496746.63776 and [Operating_revenue_k_eur] <> 191771433.198274 and [Operating_revenue_k_eur] <> 191924794.11754 and [Operating_revenue_k_eur] <> 198610770.594393 and [Operating_revenue_k_eur] <> 199500135 and [Operating_revenue_k_eur] <> 200563368 and [Operating_revenue_k_eur] <> 200597920.015936 and [Operating_revenue_k_eur] <> 205087731.191194 and [Operating_revenue_k_eur] <> 206815949 and [Operating_revenue_k_eur] <> 221315906.865399 and [Operating_revenue_k_eur] <> 226950230.770563 and [Operating_revenue_k_eur] <> 227589842.650193 and [Operating_revenue_k_eur] <> 227604986 and [Operating_revenue_k_eur] <> 231189236.197681 and [Operating_revenue_k_eur] <> 241976489.620706 and [Operating_revenue_k_eur] <> 243412340.743464 and [Operating_revenue_k_eur] <> 247080561.07389 and [Operating_revenue_k_eur] <> 248127146.429966 and [Operating_revenue_k_eur] <> 254653638.379342 and [Operating_revenue_k_eur] <> 261195501.569658 and [Operating_revenue_k_eur] <> 274226706.995049 and [Operating_revenue_k_eur] <> 287146477.466973 and [Operating_revenue_k_eur] <> 307153324.670267 and [Operating_revenue_k_eur] <> 339286291.913523 and [Operating_revenue_k_eur] <> 356895914.718264)),
+				  #"Removed columns 1" = Table.RemoveColumns(#"Filtered rows", {"Operating_revenue_k_eur", "Operating_revenue (Billion eur)"})
+				in
+				    #"Removed columns 1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "d4fef0fab7a1fecea7ec",
+  "position": {
+    "x": 0,
+    "y": 526,
+    "z": 7000,
+    "height": 554,
+    "width": 1017,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NACERev 2_EN"
+                    }
+                  },
+                  "Property": "Industry"
+                }
+              },
+              "queryRef": "NACERev 2_EN.Industry",
+              "nativeQueryRef": "Industry",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NACERev 2_EN"
+                    }
+                  },
+                  "Property": "Sub-sector"
+                }
+              },
+              "queryRef": "NACERev 2_EN.Titel",
+              "nativeQueryRef": "Titel",
+              "active": false
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Finance_ID"
+                    }
+                  },
+                  "Property": "Stock market cap"
+                }
+              },
+              "queryRef": "Finance_ID.Stock market cap",
+              "nativeQueryRef": "Stock market cap"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Finance_ID"
+                  }
+                },
+                "Property": "Stock market cap"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

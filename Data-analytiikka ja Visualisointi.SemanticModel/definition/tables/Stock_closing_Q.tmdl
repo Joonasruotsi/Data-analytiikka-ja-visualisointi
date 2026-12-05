@@ -1,0 +1,84 @@
+table Stock_closing_Q
+	lineageTag: 63525793-0ac2-437b-aea7-c24936132790
+
+	column 'BvD ID number'
+		dataType: string
+		lineageTag: c03ee6fe-e778-40e8-a166-b8ef22f86d9e
+		summarizeBy: none
+		sourceColumn: BvD ID number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ticker symbol'
+		dataType: string
+		lineageTag: f6369d29-cd4b-4499-a701-b73562ab64d0
+		summarizeBy: none
+		sourceColumn: Ticker symbol
+
+		annotation SummarizationSetBy = Automatic
+
+	column Attribute
+		dataType: string
+		lineageTag: 24417848-6d18-4056-89eb-450c08ef5053
+		summarizeBy: none
+		sourceColumn: Attribute
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		lineageTag: 6f86bab4-7fcf-4e4f-b4c8-b8d83fc254f2
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aa35351b-1d3a-41d6-bdc1-59d0a88dcbbf
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Stock_closing_Q = m
+		mode: import
+		source = ```
+				let
+				    Source = 
+				                    try Excel.Workbook(File.Contents(DataPath & "Stock_closing_data_2.xlsx"), null, true)
+				        otherwise   try Excel.Workbook(File.Contents(#"DataPath Markku" & "Stock_closing_data_2.xlsx"), null, true)
+				        otherwise try Excel.Workbook(File.Contents(#"DataPath Pyry" & "Stock_closing_data_2.xlsx"), null, true)
+				        otherwise Excel.Workbook(File.Contents(#"DataPath Aaro" & "Stock_closing_data_2.xlsx"), null, true),
+				    Results_Sheet = Source{[Item="Results",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Results_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"BvD ID number", type text}, {"Ticker symbol", type text}, {"Monthly - Closing price - March EUR 2025", type any}, {"Monthly - Closing price - March EUR 2024", type any}, {"Monthly - Closing price - March EUR 2023", type any}, {"Monthly - Closing price - March EUR 2022", type any}, {"Monthly - Closing price - March EUR 2021", type any}, {"Monthly - Closing price - March EUR 2020", type any}, {"Monthly - Closing price - March EUR 2019", type any}, {"Monthly - Closing price - March EUR 2018", type any}, {"Monthly - Closing price - March EUR 2017", type any}, {"Monthly - Closing price - March EUR 2016", type any}, {"Monthly - Closing price - March EUR 2015", type any}, {"Monthly - Closing price - June EUR 2025", type any}, {"Monthly - Closing price - June EUR 2024", type any}, {"Monthly - Closing price - June EUR 2023", type any}, {"Monthly - Closing price - June EUR 2022", type any}, {"Monthly - Closing price - June EUR 2021", type any}, {"Monthly - Closing price - June EUR 2020", type any}, {"Monthly - Closing price - June EUR 2019", type any}, {"Monthly - Closing price - June EUR 2018", type any}, {"Monthly - Closing price - June EUR 2017", type any}, {"Monthly - Closing price - June EUR 2016", type any}, {"Monthly - Closing price - June EUR 2015", type any}, {"Monthly - Closing price - September EUR 2025", type any}, {"Monthly - Closing price - September EUR 2024", type any}, {"Monthly - Closing price - September EUR 2023", type any}, {"Monthly - Closing price - September EUR 2022", type any}, {"Monthly - Closing price - September EUR 2021", type any}, {"Monthly - Closing price - September EUR 2020", type any}, {"Monthly - Closing price - September EUR 2019", type any}, {"Monthly - Closing price - September EUR 2018", type any}, {"Monthly - Closing price - September EUR 2017", type any}, {"Monthly - Closing price - September EUR 2016", type any}, {"Monthly - Closing price - September EUR 2015", type any}, {"Monthly - Closing price - December EUR 2025", type any}, {"Monthly - Closing price - December EUR 2024", type any}, {"Monthly - Closing price - December EUR 2023", type any}, {"Monthly - Closing price - December EUR 2022", type any}, {"Monthly - Closing price - December EUR 2021", type any}, {"Monthly - Closing price - December EUR 2020", type any}, {"Monthly - Closing price - December EUR 2019", type any}, {"Monthly - Closing price - December EUR 2018", type any}, {"Monthly - Closing price - December EUR 2017", type any}, {"Monthly - Closing price - December EUR 2016", type any}, {"Monthly - Closing price - December EUR 2015", type any}}),
+				  #"Unpivoted other columns" = Table.UnpivotOtherColumns(#"Changed Type", {"Ticker symbol", "BvD ID number"}, "Attribute", "Value"),
+				  #"Added custom" = Table.AddColumn(#"Unpivoted other columns", "Date", each let
+				    MonthText = Text.BeforeDelimiter(
+				        Text.AfterDelimiter([Attribute], " - ", {0, RelativePosition.FromEnd}),
+				        " "
+				    ),
+				    YearText = Text.End(Text.Trim([Attribute]), 4)
+				in
+				    Date.EndOfMonth(
+				        Date.FromText(
+				            "1 " & MonthText & " " & YearText,
+				            [Format = "d MMMM yyyy", Culture = "en-US"]
+				        )
+				    )),
+				  #"Replaced value" = Table.ReplaceValue(#"Added custom", "n.a.", "", Replacer.ReplaceValue, {"Value"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Replaced value", {{"Value", type number}, {"Date", type date}})
+				in
+				    #"Changed column type"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

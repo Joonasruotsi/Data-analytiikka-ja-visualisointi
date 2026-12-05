@@ -1,0 +1,98 @@
+table Stock_market_cap
+	lineageTag: c9acf7a9-1fea-40c1-9c56-20934f7d7bef
+
+	column 'BvD ID number'
+		dataType: string
+		lineageTag: d760626c-b555-4d57-a267-3922c7a748cf
+		summarizeBy: none
+		sourceColumn: BvD ID number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ticker symbol'
+		dataType: string
+		lineageTag: 5b323bef-5fa0-4848-9918-ad99a627bead
+		summarizeBy: none
+		sourceColumn: Ticker symbol
+
+		annotation SummarizationSetBy = Automatic
+
+	column Attribute
+		dataType: string
+		lineageTag: 706a8c9d-c351-43ed-99ea-c199675c6ec6
+		summarizeBy: none
+		sourceColumn: Attribute
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value_k_eur
+		dataType: double
+		lineageTag: 1a17dbc2-eebb-41c3-bfc1-22f0b4950e41
+		summarizeBy: sum
+		sourceColumn: Value_k_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 22fde1b5-7815-4459-803c-558a56d74658
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Value(eur)
+		dataType: int64
+		formatString: 0
+		lineageTag: b5ec48c5-15e9-45f1-b371-44ae8daad9bc
+		summarizeBy: sum
+		sourceColumn: Value(eur)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Stock_market_cap = m
+		mode: import
+		source = ```
+				let
+				    Source = 
+				                    try Excel.Workbook(File.Contents(DataPath & "Stock_market_cap_2.xlsx"), null, true)
+				        otherwise   try Excel.Workbook(File.Contents(#"DataPath Markku" & "Stock_market_cap_2.xlsx"), null, true)
+				        otherwise try Excel.Workbook(File.Contents(#"DataPath Pyry" & "Stock_market_cap_2.xlsx"), null, true)
+				        otherwise Excel.Workbook(File.Contents(#"DataPath Aaro" & "Stock_market_cap_2.xlsx"), null, true),
+				    Results_Sheet = Source{[Item="Results",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Results_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"BvD ID number", type text}, {"Ticker symbol", type text}, {"Monthly - Market Capitalisation - March th EUR 2025", type any}, {"Monthly - Market Capitalisation - March th EUR 2024", type any}, {"Monthly - Market Capitalisation - March th EUR 2023", type any}, {"Monthly - Market Capitalisation - March th EUR 2022", type any}, {"Monthly - Market Capitalisation - March th EUR 2021", type any}, {"Monthly - Market Capitalisation - March th EUR 2020", type any}, {"Monthly - Market Capitalisation - March th EUR 2019", type any}, {"Monthly - Market Capitalisation - March th EUR 2018", type any}, {"Monthly - Market Capitalisation - March th EUR 2017", type any}, {"Monthly - Market Capitalisation - March th EUR 2016", type any}, {"Monthly - Market Capitalisation - March th EUR 2015", type any}, {"Monthly - Market Capitalisation - June th EUR 2025", type any}, {"Monthly - Market Capitalisation - June th EUR 2024", type any}, {"Monthly - Market Capitalisation - June th EUR 2023", type any}, {"Monthly - Market Capitalisation - June th EUR 2022", type any}, {"Monthly - Market Capitalisation - June th EUR 2021", type any}, {"Monthly - Market Capitalisation - June th EUR 2020", type any}, {"Monthly - Market Capitalisation - June th EUR 2019", type any}, {"Monthly - Market Capitalisation - June th EUR 2018", type any}, {"Monthly - Market Capitalisation - June th EUR 2017", type any}, {"Monthly - Market Capitalisation - June th EUR 2016", type any}, {"Monthly - Market Capitalisation - June th EUR 2015", type any}, {"Monthly - Market Capitalisation - September th EUR 2025", type any}, {"Monthly - Market Capitalisation - September th EUR 2024", type any}, {"Monthly - Market Capitalisation - September th EUR 2023", type any}, {"Monthly - Market Capitalisation - September th EUR 2022", type any}, {"Monthly - Market Capitalisation - September th EUR 2021", type any}, {"Monthly - Market Capitalisation - September th EUR 2020", type any}, {"Monthly - Market Capitalisation - September th EUR 2019", type any}, {"Monthly - Market Capitalisation - September th EUR 2018", type any}, {"Monthly - Market Capitalisation - September th EUR 2017", type any}, {"Monthly - Market Capitalisation - September th EUR 2016", type any}, {"Monthly - Market Capitalisation - September th EUR 2015", type any}, {"Monthly - Market Capitalisation - December th EUR 2025", type any}, {"Monthly - Market Capitalisation - December th EUR 2024", type any}, {"Monthly - Market Capitalisation - December th EUR 2023", type any}, {"Monthly - Market Capitalisation - December th EUR 2022", type any}, {"Monthly - Market Capitalisation - December th EUR 2021", type any}, {"Monthly - Market Capitalisation - December th EUR 2020", type any}, {"Monthly - Market Capitalisation - December th EUR 2019", type any}, {"Monthly - Market Capitalisation - December th EUR 2018", type any}, {"Monthly - Market Capitalisation - December th EUR 2017", type any}, {"Monthly - Market Capitalisation - December th EUR 2016", type any}, {"Monthly - Market Capitalisation - December th EUR 2015", type any}}),
+				  #"Unpivoted other columns" = Table.UnpivotOtherColumns(#"Changed Type", {"BvD ID number", "Ticker symbol"}, "Attribute", "Value"),
+				  #"Renamed columns" = Table.RenameColumns(#"Unpivoted other columns", {{"Value", "Value_k_eur"}}),
+				  #"Replaced value" = Table.ReplaceValue(#"Renamed columns", "n.a.", "", Replacer.ReplaceValue, {"Value_k_eur"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Replaced value", {{"Value_k_eur", type number}}),
+				  #"Added custom" = Table.AddColumn(#"Changed column type", "Date", each let
+				    MonthText = Text.BeforeDelimiter(
+				        Text.AfterDelimiter([Attribute], " - ", {0, RelativePosition.FromEnd}),
+				        " "
+				    ),
+				    YearText = Text.End(Text.Trim([Attribute]), 4)
+				in
+				    Date.EndOfMonth(
+				        Date.FromText(
+				            "1 " & MonthText & " " & YearText,
+				            [Format = "d MMMM yyyy", Culture = "en-US"]
+				        )
+				    )),
+				  #"Added custom 1" = Table.AddColumn(#"Added custom", "Value", each if [Value_k_eur] = "n.a." then null
+				else Number.From([Value_k_eur])*1000),
+				  #"Renamed columns 1" = Table.RenameColumns(#"Added custom 1", {{"Value", "Value(eur)"}}),
+				  #"Changed column type 1" = Table.TransformColumnTypes(#"Renamed columns 1", {{"Date", type date}, {"Value(eur)", Int64.Type}})
+				in
+				    #"Changed column type 1"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

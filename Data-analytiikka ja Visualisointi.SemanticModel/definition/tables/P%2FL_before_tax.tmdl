@@ -1,0 +1,82 @@
+table P/L_before_tax
+	lineageTag: 1323385d-f8d0-4dc4-ae6b-a03aa10106d9
+
+	column 'Company name Latin alphabet'
+		dataType: string
+		lineageTag: d5502fe8-01d2-489e-914d-5e374441c30d
+		summarizeBy: none
+		sourceColumn: Company name Latin alphabet
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BvD ID number'
+		dataType: string
+		lineageTag: f7f21d43-659e-414f-8597-098994d00456
+		summarizeBy: none
+		sourceColumn: BvD ID number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: a5bf17b2-2249-429a-8d3c-5498b82a9c98
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column P/L_before_tax(eur)
+		dataType: int64
+		formatString: 0
+		lineageTag: a4b8a3d4-3518-4a62-8eb0-e1c7b3fd2bd4
+		summarizeBy: sum
+		sourceColumn: P/L_before_tax(eur)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Profit or Loss'
+		dataType: string
+		lineageTag: 46512579-cda1-4aa1-be42-0c9102232757
+		summarizeBy: none
+		sourceColumn: Profit or Loss
+
+		annotation SummarizationSetBy = Automatic
+
+	partition P/L_before_tax = m
+		mode: import
+		source =
+				let
+				    Source =
+				        try Excel.Workbook(File.Contents(DataPath & "Profit or Loss_combined.xlsx"), null, true)
+				        otherwise try Excel.Workbook(File.Contents(#"DataPath Markku" & "Profit or Loss_combined.xlsx"), null, true)
+				        otherwise try Excel.Workbook(File.Contents(#"DataPath Pyry" & "Profit or Loss_combined.xlsx"), null, true)
+				        otherwise Excel.Workbook(File.Contents(#"DataPath Aaro" & "Profit or Loss_combined.xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Column1", type text}, {"Company name Latin alphabet", type text}, {"BvD ID number", type text}, {"P/L before tax th EUR 2024", type any}, {"P/L before tax th EUR 2025", type any}, {"P/L before tax th EUR 2023", type any}, {"P/L before tax th EUR 2022", type any}, {"P/L before tax th EUR 2021", type any}, {"P/L before tax th EUR 2020", type any}, {"P/L before tax th EUR 2019", type any}, {"P/L before tax th EUR 2018", type any}, {"P/L before tax th EUR 2017", type any}, {"P/L before tax th EUR 2016", type any}, {"P/L before tax th EUR 2015", type any}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Removed Columns","n.a.",null,Replacer.ReplaceValue,{"Company name Latin alphabet", "BvD ID number", "P/L before tax th EUR 2024", "P/L before tax th EUR 2025", "P/L before tax th EUR 2023", "P/L before tax th EUR 2022", "P/L before tax th EUR 2021", "P/L before tax th EUR 2020", "P/L before tax th EUR 2019", "P/L before tax th EUR 2018", "P/L before tax th EUR 2017", "P/L before tax th EUR 2016", "P/L before tax th EUR 2015"}),
+				  #"Unpivoted other columns" = Table.UnpivotOtherColumns(#"Replaced Value", {"Company name Latin alphabet", "BvD ID number"}, "Attribute", "Value"),
+				  #"Renamed columns" = Table.RenameColumns(#"Unpivoted other columns", {{"Attribute", "Year"}}),
+				  #"Extracted last characters" = Table.TransformColumns(#"Renamed columns", {{"Year", each Text.End(_, 4), type text}}),
+				  #"Renamed columns 1" = Table.RenameColumns(#"Extracted last characters", {{"Value", "P/L_before_tax_k_eur"}}),
+				  #"Added custom" = Table.AddColumn(#"Renamed columns 1", "Custom", each if [#"P/L_before_tax_k_eur"] = "n.a." then null
+				else Number.From([#"P/L_before_tax_k_eur"]) * 1000),
+				  #"Renamed columns 2" = Table.RenameColumns(#"Added custom", {{"Custom", "P/L_before_tax"}}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Renamed columns 2", {{"P/L_before_tax", Int64.Type}}),
+				  #"Added custom 1" = Table.AddColumn(#"Changed column type", "P/L_before_tax (bn eur)", each [#"P/L_before_tax"] / 1000000000),
+				  #"Changed column type 1" = Table.TransformColumnTypes(#"Added custom 1", {{"P/L_before_tax (bn eur)", Currency.Type}}),
+				  #"Added custom 2" = Table.AddColumn(#"Changed column type 1", "Profit or Loss", each if [#"P/L_before_tax"] = null then null
+				else if [#"P/L_before_tax"] > 0 then "Profit"
+				else "Loss"),
+				  #"Changed column type 2" = Table.TransformColumnTypes(#"Added custom 2", {{"Year", Int64.Type}}),
+				  #"Removed columns 1" = Table.RemoveColumns(#"Changed column type 2", {"P/L_before_tax_k_eur", "P/L_before_tax (bn eur)"}),
+				  #"Renamed columns 3" = Table.RenameColumns(#"Removed columns 1", {{"P/L_before_tax", "P/L_before_tax(eur)"}})
+				in
+				    #"Renamed columns 3"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
