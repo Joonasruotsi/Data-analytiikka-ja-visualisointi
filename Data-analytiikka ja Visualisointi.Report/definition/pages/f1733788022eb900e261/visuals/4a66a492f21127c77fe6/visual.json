@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "4a66a492f21127c77fe6",
   "position": {
-    "x": 1005.6406124093473,
-    "y": 168.638195004029,
-    "z": 2001,
-    "height": 504.36744560838031,
-    "width": 857.11522965350525,
-    "tabOrder": 2001
+    "x": 879.49522188768162,
+    "y": 0,
+    "z": 3000,
+    "height": 376.40947768032464,
+    "width": 1040.5550464720513,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "barChart",
@@ -95,7 +95,20 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Revenue by energy intensive sub-sectors and region'"
+                  "Value": "'Energy-Intensive Revenue by Region and Sub-sector'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Total operating revenue (€)'"
                 }
               }
             }
@@ -119,21 +132,65 @@
             "Property": "Region"
           }
         },
-        "type": "Categorical"
-      },
-      {
-        "name": "1209e36970c25fb3accc",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Finance_ID"
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "c",
+              "Entity": "Country_Codes",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "c"
+                              }
+                            },
+                            "Property": "Region"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
               }
-            },
-            "Property": "Revenue(€)"
-          }
+            }
+          ]
         },
-        "type": "Advanced"
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
       },
       {
         "name": "b041be6139a86c2d85d0",

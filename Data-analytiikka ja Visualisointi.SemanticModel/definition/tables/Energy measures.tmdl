@@ -98,6 +98,79 @@ table 'Energy measures'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 'Manufacturing Revenue' =
+			
+			CALCULATE(
+			    [Revenue(€)],
+			    REMOVEFILTERS('Industry_groups'),
+			    REMOVEFILTERS('NACERev 2_EN'),
+			    FILTER(
+			        ALL('Main_ID'[NACE_division (2-digit code)]),
+			        VAR Division =
+			            IFERROR(
+			                VALUE('Main_ID'[NACE_division (2-digit code)]),
+			                BLANK()
+			            )
+			        RETURN
+			            Division >= 10 &&
+			            Division <= 33
+			    )
+			)
+		formatString: 0
+		lineageTag: b1593b07-6fe6-476e-8690-e74f057f5e65
+
+	measure 'Energy-Intensive Revenue' =
+			
+			CALCULATE(
+			    [Revenue(€)],
+			    REMOVEFILTERS('Industry_groups'),
+			    REMOVEFILTERS('NACERev 2_EN'),
+			    FILTER(
+			        ALL('Main_ID'[NACE_division (2-digit code)]),
+			        VAR Division =
+			            IFERROR(
+			                VALUE('Main_ID'[NACE_division (2-digit code)]),
+			                BLANK()
+			            )
+			        RETURN
+			            Division IN {17, 20, 23, 24}
+			    )
+			)
+		formatString: 0
+		lineageTag: 2e21132b-013e-4171-b9ab-8afc81b7de41
+
+	measure 'Energy-Intensive Manufacturing Share %' =
+			
+			DIVIDE(
+			    [Energy-Intensive Revenue],
+			    [Manufacturing Revenue]
+			)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: a99cd502-cd26-4fd3-b8d2-e47aacbfaeb0
+
+	measure 'Energy-Intensive Manufacturing Share 2019 %' =
+			
+			CALCULATE(
+			    [Energy-Intensive Manufacturing Share %],
+			    REMOVEFILTERS('DATES'),
+			    REMOVEFILTERS('Years'),
+			    'CompanyFinancials'[Year] = 2019
+			)
+		lineageTag: 904d1667-c121-498f-aead-770e43fad295
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Manufacturing Revenue 2019' =
+			
+			CALCULATE(
+			    [Manufacturing Revenue],
+			    REMOVEFILTERS('DATES'),
+			    REMOVEFILTERS('Years'),
+			    'CompanyFinancials'[Year] = 2019
+			)
+		formatString: 0
+		lineageTag: 389642fc-a66e-4197-95ed-979e7ee0b1db
+
 	partition 'Energy measures' = m
 		mode: import
 		source =

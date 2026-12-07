@@ -3,10 +3,10 @@
   "name": "7a7fde2d85a2c744ba1b",
   "position": {
     "x": 0,
-    "y": 168.5780885780886,
+    "y": 246.11388925251995,
     "z": 2000,
-    "height": 504.24242424242425,
-    "width": 878.69463869463868,
+    "height": 403.98583294951,
+    "width": 880.18169401076818,
     "tabOrder": 2000
   },
   "visual": {
@@ -101,6 +101,11 @@
             }
           }
         }
+      ],
+      "valueAxis": [
+        {
+          "properties": {}
+        }
       ]
     },
     "visualContainerObjects": {
@@ -110,7 +115,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Energy consumption by Manufacturing Sub-sector'"
+                  "Value": "'Energy consumption by Manufacturing Sub-sector (TJ)'"
                 }
               }
             }
@@ -120,17 +125,30 @@
       "subTitle": [
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Energy consumption relative to gross value added (TJ/M€) – 2019'"
+                  "Value": "'Energy use per gross value added (TJ/M€), 2019'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Data labels'"
                 }
               }
             }
