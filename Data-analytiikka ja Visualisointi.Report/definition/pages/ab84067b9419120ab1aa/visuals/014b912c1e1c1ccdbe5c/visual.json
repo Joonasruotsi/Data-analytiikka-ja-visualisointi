@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "014b912c1e1c1ccdbe5c",
   "position": {
-    "x": 948.45112781954879,
-    "y": 362.3458646616541,
+    "x": 949.25314710199723,
+    "y": 362.57461856678975,
     "z": 6000,
-    "height": 717.47368421052624,
-    "width": 971.5488721804511,
+    "height": 717.86130510208625,
+    "width": 971.11694319647711,
     "tabOrder": 6000
   },
   "visual": {
@@ -29,6 +29,24 @@
               "queryRef": "Country_Codes.European Country",
               "nativeQueryRef": "European Country",
               "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Country_Codes"
+                    }
+                  },
+                  "Property": "Region"
+                }
+              },
+              "queryRef": "Country_Codes.Region",
+              "nativeQueryRef": "Region"
             }
           ]
         },
@@ -191,6 +209,38 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
                 }
               }
             }

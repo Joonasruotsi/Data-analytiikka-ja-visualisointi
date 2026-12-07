@@ -81,9 +81,8 @@ table Finance_ID
 			        Growth,
 			        BLANK()
 			    )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
 		lineageTag: cfbd77dd-402b-40ed-a2ac-e0786e1bcb3e
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Profit Growth %' =
 			
@@ -149,9 +148,8 @@ table Finance_ID
 			        Growth,
 			        BLANK()
 			    )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
 		lineageTag: fa50641e-4052-4c16-8005-74628083c48f
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Profit Margin %' =
 			
@@ -160,9 +158,8 @@ table Finance_ID
 			    [Revenue(€)],
 			    BLANK()
 			)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
 		lineageTag: 8e1db465-e3a6-4b14-9780-e37d98b5dad8
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure Companies =
 			

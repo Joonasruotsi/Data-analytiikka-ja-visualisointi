@@ -55,17 +55,52 @@ table Industry_groups
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Exposure Category' =
+	column 'Manufacturing Sub-sector' =
 			
 			SWITCH(
-			    'Industry_groups'[NACE_division],
-			    "17", "Paper",
-			    "20", "Chemicals",
-			    "23", "Non-metallic minerals",
-			    "24", "Basic metals",
-			    "Other manufacturing"
+			    VALUE(Industry_groups[NACE_division]),
+			    10, "Food products",
+			    11, "Beverages",
+			    12, "Tobacco products",
+			    13, "Textiles",
+			    14, "Wearing apparel",
+			    15, "Leather products",
+			    16, "Wood products",
+			    17, "Paper products",
+			    18, "Printing",
+			    19, "Coke and refined petroleum",
+			    20, "Chemicals",
+			    21, "Pharmaceuticals",
+			    22, "Rubber and plastics",
+			    23, "Non-metallic minerals",
+			    24, "Basic metals",
+			    25, "Fabricated metal products",
+			    26, "Electronics and optical products",
+			    27, "Electrical equipment",
+			    28, "Machinery and equipment",
+			    29, "Motor vehicles",
+			    30, "Other transport equipment",
+			    31, "Furniture",
+			    32, "Other manufacturing",
+			    33, "Repair and installation",
+			    BLANK()
 			)
 		lineageTag: 289204e2-59e2-4106-8874-9bf5fbc62398
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Manufacturing Sub-sector Top 4' =
+			
+			SWITCH(
+			    VALUE(Industry_groups[NACE_division]),
+			    17, "Paper products",
+			    20, "Chemicals",
+			    23, "Non-metallic minerals",
+			    24, "Basic metals",
+			    "Other manufacturing"
+			)
+		lineageTag: ccf662c8-b237-42e0-a4e0-6742419f5840
 		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic

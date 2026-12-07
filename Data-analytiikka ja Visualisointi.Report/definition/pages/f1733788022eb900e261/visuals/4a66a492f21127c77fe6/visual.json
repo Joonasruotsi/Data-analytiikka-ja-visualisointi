@@ -42,11 +42,11 @@
                       "Entity": "Industry_groups"
                     }
                   },
-                  "Property": "Exposure Category"
+                  "Property": "Manufacturing Sub-sector Top 4"
                 }
               },
-              "queryRef": "Industry_groups.Exposure Category",
-              "nativeQueryRef": "Exposure Category"
+              "queryRef": "Industry_groups.Manufacturing Sub-sector Top 4",
+              "nativeQueryRef": "Manufacturing Sub-sector Top 4"
             }
           ]
         },
@@ -109,6 +109,38 @@
               "expr": {
                 "Literal": {
                   "Value": "'Total operating revenue (€)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
                 }
               }
             }
@@ -201,7 +233,7 @@
                 "Entity": "Industry_groups"
               }
             },
-            "Property": "Exposure Category"
+            "Property": "Manufacturing Sub-sector"
           }
         },
         "type": "Categorical",
@@ -228,7 +260,7 @@
                                 "Source": "i"
                               }
                             },
-                            "Property": "Exposure Category"
+                            "Property": "Manufacturing Sub-sector"
                           }
                         }
                       ],
@@ -240,6 +272,93 @@
                             }
                           }
                         ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'Other manufacturing'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "c3cbb59dddccce9ba18b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Finance_ID"
+              }
+            },
+            "Property": "Revenue(€)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f156db71f048828c7d19",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Industry_groups"
+              }
+            },
+            "Property": "Manufacturing Sub-sector Top 4"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "i",
+              "Entity": "Industry_groups",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "i"
+                              }
+                            },
+                            "Property": "Manufacturing Sub-sector Top 4"
+                          }
+                        }
+                      ],
+                      "Values": [
                         [
                           {
                             "Literal": {

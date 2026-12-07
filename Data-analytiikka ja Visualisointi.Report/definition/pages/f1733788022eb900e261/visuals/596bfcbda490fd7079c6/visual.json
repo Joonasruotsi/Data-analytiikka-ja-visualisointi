@@ -3,10 +3,10 @@
   "name": "596bfcbda490fd7079c6",
   "position": {
     "x": 0,
-    "y": 72.252154672195843,
+    "y": 72.879320314932613,
     "z": 0,
-    "height": 98.871369551425886,
-    "width": 644.56527457564187,
+    "height": 85.633201370045825,
+    "width": 644.98198478715358,
     "tabOrder": 0
   },
   "visual": {
@@ -125,6 +125,47 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
                 }
               }
             }
