@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e71c90bdc3705d8a0808",
   "position": {
     "x": 0,
-    "y": 0,
+    "y": 135.70759926373916,
     "z": 2000,
-    "height": 1080,
-    "width": 488,
+    "height": 445.89639758085724,
+    "width": 732.390218248751,
     "tabOrder": 2000
   },
   "visual": {
@@ -44,14 +44,14 @@
                           "Entity": "GDP_2015-2026"
                         }
                       },
-                      "Property": "GDP_Meur"
+                      "Property": "GDP_eur"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(GDP_2015-2026.GDP_Meur)",
-              "nativeQueryRef": "Sum of GDP_Meur"
+              "queryRef": "Sum(GDP_2015-2026.GDP_eur)",
+              "nativeQueryRef": "Sum of GDP_eur"
             }
           ]
         }
@@ -68,7 +68,7 @@
                         "Entity": "GDP_2015-2026"
                       }
                     },
-                    "Property": "GDP_Meur"
+                    "Property": "GDP_eur"
                   }
                 },
                 "Function": 0
@@ -76,7 +76,8 @@
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -278,7 +279,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'GDP M€ by countries'"
+                  "Value": "'GDP by countries '"
                 }
               }
             },
@@ -399,7 +400,8 @@
               }
             }
           ]
-        }
+        },
+        "howCreated": "User"
       },
       {
         "name": "a37b34071e9869092b0d",
@@ -413,7 +415,94 @@
             "Property": "Country_name"
           }
         },
-        "type": "TopN",
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "subquery",
+              "Expression": {
+                "Subquery": {
+                  "Query": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "g",
+                        "Entity": "GDP_2015-2026",
+                        "Type": 0
+                      }
+                    ],
+                    "Select": [
+                      {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "g"
+                            }
+                          },
+                          "Property": "Country_name"
+                        },
+                        "Name": "field"
+                      }
+                    ],
+                    "OrderBy": [
+                      {
+                        "Direction": 2,
+                        "Expression": {
+                          "Aggregation": {
+                            "Expression": {
+                              "Column": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Source": "g"
+                                  }
+                                },
+                                "Property": "GDP_Meur"
+                              }
+                            },
+                            "Function": 0
+                          }
+                        }
+                      }
+                    ],
+                    "Top": 20
+                  }
+                }
+              },
+              "Type": 2
+            },
+            {
+              "Name": "g",
+              "Entity": "GDP_2015-2026",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "g"
+                          }
+                        },
+                        "Property": "Country_name"
+                      }
+                    }
+                  ],
+                  "Table": {
+                    "SourceRef": {
+                      "Source": "subquery"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
         "objects": {
           "general": [
             {

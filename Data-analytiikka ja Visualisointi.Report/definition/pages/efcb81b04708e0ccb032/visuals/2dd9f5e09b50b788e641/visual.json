@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "2dd9f5e09b50b788e641",
   "position": {
-    "x": 732.5,
+    "x": 773.33333333333337,
     "y": 135,
     "z": 0,
-    "height": 892.5,
-    "width": 1145,
+    "height": 945,
+    "width": 1146.6666666666667,
     "tabOrder": 0
   },
   "visual": {
@@ -46,6 +46,29 @@
               },
               "queryRef": "GDP_2015-2026.GDP group",
               "nativeQueryRef": "GDP group"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "GDP_2015-2026"
+                        }
+                      },
+                      "Property": "Country_name"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(GDP_2015-2026.Country_name)",
+              "nativeQueryRef": "First Country_name"
             }
           ]
         },
@@ -521,6 +544,25 @@
                   "Value": "true"
                 }
               }
+            },
+            "heading": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Normal'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -605,5 +647,56 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "62aeaf7fdb0f56a183af",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country_Codes"
+              }
+            },
+            "Property": "Country_ISO_Code"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e91bddff6ca2796c9bad",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "GDP_2015-2026"
+              }
+            },
+            "Property": "GDP group"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "0648eba1a9e87fd3f685",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "GDP_2015-2026"
+                  }
+                },
+                "Property": "Year"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }
