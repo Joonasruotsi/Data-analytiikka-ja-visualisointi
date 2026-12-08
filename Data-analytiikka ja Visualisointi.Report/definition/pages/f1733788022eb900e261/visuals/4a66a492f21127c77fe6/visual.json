@@ -305,20 +305,6 @@
         }
       },
       {
-        "name": "c3cbb59dddccce9ba18b",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Finance_ID"
-              }
-            },
-            "Property": "Revenue(€)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
         "name": "f156db71f048828c7d19",
         "field": {
           "Column": {

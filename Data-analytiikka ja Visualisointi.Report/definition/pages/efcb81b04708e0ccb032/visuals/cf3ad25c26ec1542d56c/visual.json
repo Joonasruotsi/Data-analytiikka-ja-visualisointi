@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "cf3ad25c26ec1542d56c",
+  "position": {
+    "x": 264.44444444444446,
+    "y": 51.111111111111107,
+    "z": 4001,
+    "height": 84.009466210886146,
+    "width": 241.25795424664739,
+    "tabOrder": 4001
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GDP_2015-2026"
+                    }
+                  },
+                  "Property": "GDP per capita (EUR)"
+                }
+              },
+              "queryRef": "GDP_2015-2026.GDP per capita (EUR)",
+              "nativeQueryRef": "GDP per capita (EUR)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GDP_2015-2026"
+                    }
+                  },
+                  "Property": "GDP Card Title"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Arial'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "01c39a09bc01e40c97b5",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "GDP_2015-2026"
+              }
+            },
+            "Property": "GDP per capita (EUR)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

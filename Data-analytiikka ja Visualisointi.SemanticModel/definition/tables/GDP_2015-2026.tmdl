@@ -1,6 +1,36 @@
 table GDP_2015-2026
 	lineageTag: f34e2a59-d0c7-4c81-b0b0-88ea0f30e9fa
 
+	measure 'GDP Card Title' =
+			
+			VAR _n =
+			    DISTINCTCOUNT ( 'GDP_2015-2026'[Country_name] )
+			VAR _total =
+			    CALCULATE (
+			        DISTINCTCOUNT ( 'GDP_2015-2026'[Country_name] ),
+			        ALL ( 'GDP_2015-2026'[Country_name] )
+			    )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        _n = 1, SELECTEDVALUE ( 'GDP_2015-2026'[Country_name] ),
+			        _n < _total, "Selected countries",
+			        "EU total"
+			    )
+		lineageTag: bbfc065f-e04b-4cb3-b4c0-11e9603bd4bb
+
+	measure 'GDP per capita (EUR)' =
+			
+			VAR _year = MAX ( 'GDP_2015-2026'[Year] )
+			RETURN
+			    DIVIDE (
+			        CALCULATE ( SUM ( 'GDP_2015-2026'[GDP_eur] ),        'GDP_2015-2026'[Year] = _year ),
+			        CALCULATE ( SUM ( 'european_population_2015_2025'[population] ), european_population_2015_2025[year] = _year )
+			    )
+		lineageTag: 5c8e0c62-2854-4cbb-ba7b-8d538130d68c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column Country_name
 		dataType: string
 		lineageTag: c69ed14f-c22d-44a7-9476-ecdea49ed386
