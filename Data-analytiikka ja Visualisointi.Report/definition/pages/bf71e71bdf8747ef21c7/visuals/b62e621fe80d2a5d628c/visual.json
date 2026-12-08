@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "b62e621fe80d2a5d628c",
   "position": {
-    "x": 760.53336138652912,
-    "y": 587.09728322331216,
+    "x": 943.08967355096593,
+    "y": 622.5865423051298,
     "z": 7000,
-    "height": 493.37716645188436,
-    "width": 650.65460379244143,
+    "height": 457.73004663557623,
+    "width": 650.21612258494326,
     "tabOrder": 7000
   },
   "visual": {
@@ -96,6 +96,38 @@
               "expr": {
                 "Literal": {
                   "Value": "'Energy price index by region (2019 = 100)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
                 }
               }
             }

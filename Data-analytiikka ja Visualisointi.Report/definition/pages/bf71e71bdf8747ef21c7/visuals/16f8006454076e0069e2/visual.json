@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "16f8006454076e0069e2",
   "position": {
-    "x": 760.53336138652912,
-    "y": 205.75335980853694,
+    "x": 943.08967355096593,
+    "y": 241.29833444370416,
     "z": 8000,
     "height": 342.56318544039135,
     "width": 650.65460379244143,
@@ -93,6 +93,38 @@
               "expr": {
                 "Literal": {
                   "Value": "'Median profit margin by energy intensity'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
                 }
               }
             }

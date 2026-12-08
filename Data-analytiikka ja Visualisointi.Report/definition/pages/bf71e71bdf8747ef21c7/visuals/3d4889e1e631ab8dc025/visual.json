@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "3d4889e1e631ab8dc025",
   "position": {
-    "x": 1411.3250597394588,
-    "y": 96.824687170790611,
+    "x": 1550.940439706862,
+    "y": 128.017055296469,
     "z": 6000,
     "height": 109.45399419306766,
     "width": 369.40723040160333,
@@ -79,6 +79,45 @@
               "expr": {
                 "Literal": {
                   "Value": "'negative = energy-intensive firms lost more margin'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
                 }
               }
             }
