@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "d8da2d0c26f9b3c90920",
+  "name": "0bbbb4f2ef8d536fa74c",
   "position": {
-    "x": 32.82408460876362,
-    "y": 1051.5864143177973,
-    "z": 15000,
-    "height": 27.961257259317158,
-    "width": 621.22619389178556,
-    "tabOrder": 15000
+    "x": 60,
+    "y": 600,
+    "z": 6500,
+    "height": 60,
+    "width": 500,
+    "tabOrder": 3
   },
   "visual": {
     "visualType": "textbox",
@@ -19,10 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Sources: Eurostat nrg_pc_205, nrg_pc_203, env_ac_pefa04 and nama_10_a64, and Orbis",
-                    "textStyle": {
-                      "fontSize": "12pt"
-                    }
+                    "value": ""
                   }
                 ]
               }

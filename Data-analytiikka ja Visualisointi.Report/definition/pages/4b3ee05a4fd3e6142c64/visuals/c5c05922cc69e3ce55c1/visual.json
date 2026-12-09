@@ -1,0 +1,250 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c5c05922cc69e3ce55c1",
+  "position": {
+    "x": 59.700933906753278,
+    "y": 539.51955086102964,
+    "z": 4000,
+    "height": 540.62512371115463,
+    "width": 1799.8726000035988,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Data sources:",
+                    "textStyle": {
+                      "fontSize": "16pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Eurostat. 2026. Electricity prices for non-household consumers – bi-annual data (from 2007 onwards) (nrg_pc_205). Luxembourg: Eurostat. Cited [date]. Available at "
+                  },
+                  {
+                    "value": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table?lang=en",
+                    "textStyle": {},
+                    "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table?lang=en"
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " Use: electricity price change and price index (Energy prices & profitability)."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Eurostat. 2026. Gas prices for non-household consumers – bi-annual data (from 2007 onwards) (nrg_pc_203). Luxembourg: Eurostat. Cited [date]. Available at "
+                  },
+                  {
+                    "value": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_203/default/table?lang=en",
+                    "textStyle": {},
+                    "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_203/default/table?lang=en"
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " Use: gas price change and price index (Energy prices & profitability)."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Eurostat. 2026. Key indicators of physical energy flow accounts by NACE Rev. 2 activity (env_ac_pefa04). Luxembourg: Eurostat. Cited [date]. Available at "
+                  },
+                  {
+                    "value": "https://ec.europa.eu/eurostat/databrowser/view/env_ac_pefa04/default/table?lang=en",
+                    "textStyle": {},
+                    "url": "https://ec.europa.eu/eurostat/databrowser/view/env_ac_pefa04/default/table?lang=en"
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " Use: energy use by industry in 2019, to classify energy-intensive industries (Energy prices & profitability)."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Eurostat. 2026. National accounts aggregates by industry (up to NACE A*64) (nama_10_a64). Luxembourg: Eurostat. Cited [date]. Available at "
+                  },
+                  {
+                    "value": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_a64/default/table?lang=en",
+                    "textStyle": {},
+                    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_a64/default/table?lang=en"
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " Use: gross value added by industry in 2019, to calculate energy intensity (Energy prices & profitability)."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Bureau van Dijk. 2026. Orbis. [Place]: Bureau van Dijk, a Moody's Analytics company. Cited [date]. Available at "
+                  },
+                  {
+                    "value": "https://orbis.bvdinfo.com",
+                    "textStyle": {},
+                    "url": "https://orbis.bvdinfo.com"
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " Use: company financials and company identifiers (CompanyFinancials, Finance_ID, Main_ID), used on all company-level pages."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "[Yahoo Finance or Euronext]. 2026. [Name of the stock data, for example historical share prices of selected companies]. [Place]: [Publisher]. Cited [date]. Available at [URL]"
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " Use: stock price development and market capitalization (CompanyStock, Stock market comparison)."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "[OECD or Eurostat]. 2026. [Name of the GDP dataset]. [Paris: OECD or Luxembourg: Eurostat]. Cited [date]. Available at [URL]"
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " Use: GDP and GDP growth (GDP_2015-2026, GDP_growth_rate_2015-2025, Europe overview)."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "[Publisher]. 2026. [Name of the population dataset]. [Place]: [Publisher]. Cited [date]. Available at [URL]"
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " Use: population (european_population_2015_2025, [page])."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Eurostat. 2008. NACE Rev. 2: Statistical classification of economic activities in the European Community. Luxembourg: Office for Official Publications of the European Communities."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " Use: industry names and codes (NACERev 2_EN)."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

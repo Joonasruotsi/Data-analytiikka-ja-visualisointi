@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "42e884815342b5811295",
+  "displayName": "Tooltip - companies",
+  "displayOption": "ActualSize",
+  "height": 180,
+  "width": 271,
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
+}

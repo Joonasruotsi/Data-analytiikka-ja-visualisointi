@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "38415b25f489f74f89a3",
   "position": {
-    "x": 992.44467786120845,
-    "y": 127.32594285389845,
+    "x": 992.80441941230447,
+    "y": 127.14087776438198,
     "z": 1,
-    "height": 725.58345516742133,
-    "width": 910.46770095527381,
+    "height": 836.918647544671,
+    "width": 909.886455652925,
     "tabOrder": 1
   },
   "visual": {
@@ -65,7 +65,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Luxembourg recorded the steepest increases in both electricity and gas prices. In the Netherlands, electricity prices more than tripled and median pre-tax margins fell among energy-intensive firms. Latvia and Poland experienced similar gas price increases, yet margins fell more in Latvia and barely changed in Poland.",
+                    "value": "From 2019 to 2022–23, the average non-household electricity price in the 26 analysed countries rose by 113 %. Despite this, the median pre-tax margin of energy-intensive firms rose by 1.3 percentage points, 0.6 points more than in other manufacturing. Basic metals and paper gained most, while chemicals fell slightly behind other manufacturing.",
                     "textStyle": {
                       "fontSize": "20pt"
                     }
@@ -82,7 +82,24 @@
               {
                 "textRuns": [
                   {
-                    "value": "Larger increases in electricity prices were associated with weaker profitability trends among energy-intensive firms between 2019 and 2023. However, the change in profit margins varied considerably across countries, and the comparison alone cannot establish how much of that change was due to energy costs.",
+                    "value": "Across countries, however, larger electricity price increases were associated with weaker margins for energy-intensive firms relative to other manufacturing (r = −0.58, p = 0.002). Denmark fell furthest behind (−2.4 pp) and Portugal gained the most (+1.8 pp). For gas, the relationship was not statistically significant.",
+                    "textStyle": {
+                      "fontSize": "20pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The price shock therefore did not reduce profitability across the board, but its size explains part of the differences between countries. The comparison shows an association, not how much of the change was caused by energy costs.",
                     "textStyle": {
                       "fontSize": "20pt"
                     }

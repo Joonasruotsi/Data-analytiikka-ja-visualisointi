@@ -256,6 +256,19 @@ table 'Energy measures'
 			[Selected Energy Type] & " price increase vs margin gap by country, 2019 → 2022–23"
 		lineageTag: 41f08f87-a217-408d-bfc9-f0b90b7e1195
 
+	measure 'Panel Companies' =
+			
+			COUNTROWS (
+			    FILTER (
+			        VALUES ( Main_ID[BvD ID number] ),
+			        CALCULATE ( SUM ( CompanyFinancials[Operating_revenue(eur)] ), Years[Year] = 2019 ) > 0
+			            && CALCULATE ( SUM ( CompanyFinancials[Operating_revenue(eur)] ), Years[Year] = 2022 ) > 0
+			            && CALCULATE ( SUM ( CompanyFinancials[Operating_revenue(eur)] ), Years[Year] = 2023 ) > 0
+			    )
+			)
+		formatString: 0
+		lineageTag: 0897a11e-cbff-422b-be1b-4fedc981d295
+
 	partition 'Energy measures' = m
 		mode: import
 		source =
