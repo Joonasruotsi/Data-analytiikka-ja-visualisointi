@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "314bf84c2e758cb813e8",
   "position": {
-    "x": 1111.1560493485165,
-    "y": 241.92566063496147,
+    "x": 1111.0289602988209,
+    "y": 263.96787354617379,
     "z": 10000,
-    "height": 803.58221949602785,
-    "width": 806.01363317075106,
+    "height": 781.06911836610368,
+    "width": 805.69298716705271,
     "tabOrder": 10000
   },
   "visual": {
@@ -207,8 +207,20 @@
           "properties": {
             "text": {
               "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy measures"
+                    }
+                  },
+                  "Property": "Title Scatter"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
                 "Literal": {
-                  "Value": "'Higher price shock, weaker relative margins?'"
+                  "Value": "true"
                 }
               }
             }
@@ -227,8 +239,20 @@
             },
             "text": {
               "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy measures"
+                    }
+                  },
+                  "Property": "Scatter Subtitle"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
                 "Literal": {
-                  "Value": "'Dashed line = trend. Below the zero line, energy-intensive firms lost more margin than other manufacturing'"
+                  "Value": "true"
                 }
               }
             }

@@ -58,8 +58,10 @@ table 'Energy measures'
 			VAR LowIntensity = CALCULATE ( [Margin Change 2019 to 2022-23 (pp)], Industry_groups[Group] = "Low-intensity" )
 			RETURN
 			    IF ( NOT ISBLANK ( Intensive ) && NOT ISBLANK ( LowIntensity ), Intensive - LowIntensity )
-		formatString: 0.0
+		formatString: """0,0 """"pp"""""""
 		lineageTag: 88c0a03a-4b95-4861-add2-b54a1795be30
+
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	measure 'Companies With Financials' =
 			
@@ -223,6 +225,36 @@ table 'Energy measures'
 			
 			[Selected Energy Type] & " price change, 2019 → 2022–23"
 		lineageTag: 62723f3b-f7fc-4762-b50a-2bf4e1d576ec
+
+	measure 'Scatter Subtitle' =
+			
+			VAR T =
+			    FILTER (
+			        ADDCOLUMNS (
+			            VALUES ( Country_Codes[Country_name] ),
+			            "@x", [Energy Price Change 2019 to 2022-23 %],
+			            "@y", [Energy-Intensive Margin Gap (pp)]
+			        ),
+			        NOT ISBLANK ( [@x] ) && NOT ISBLANK ( [@y] )
+			    )
+			VAR N = COUNTROWS ( T )
+			VAR R = [Price–Gap Correlation (r)]
+			VAR TStat = DIVIDE ( R * SQRT ( N - 2 ), SQRT ( 1 - R ^ 2 ) )
+			VAR P = T.DIST.2T ( ABS ( TStat ), N - 2 )
+			RETURN
+			    IF (
+			        N < 8,
+			        "Too few countries selected to measure the relationship",
+			        "Correlation r = " & FORMAT ( R, "0.00" ) & " across " & N
+			            & " countries (p = " & FORMAT ( P, "0.000" )
+			            & "). Dashed line = trend. Below zero, energy-intensive firms lost more margin than other manufacturing."
+			    )
+		lineageTag: b072a969-5468-4c09-9cb0-33403f81aea7
+
+	measure 'Title Scatter' =
+			
+			[Selected Energy Type] & " price increase vs margin gap by country, 2019 → 2022–23"
+		lineageTag: 41f08f87-a217-408d-bfc9-f0b90b7e1195
 
 	partition 'Energy measures' = m
 		mode: import

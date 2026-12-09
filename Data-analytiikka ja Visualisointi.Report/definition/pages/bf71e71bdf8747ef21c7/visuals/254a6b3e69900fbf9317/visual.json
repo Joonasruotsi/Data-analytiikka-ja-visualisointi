@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "PP = percentage point",
+                    "value": "pp = percentage point",
                     "textStyle": {
                       "fontSize": "12pt"
                     }

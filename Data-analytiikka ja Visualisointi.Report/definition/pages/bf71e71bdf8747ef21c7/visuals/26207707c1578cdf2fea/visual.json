@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "26207707c1578cdf2fea",
   "position": {
-    "x": 577.95694327052161,
-    "y": 122.18962859841893,
+    "x": 1440.9888022315381,
+    "y": 122.13438925270727,
     "z": 13000,
-    "height": 119.74583602645056,
-    "width": 266.37339034455329,
+    "height": 141.83348429346651,
+    "width": 478.68800949044942,
     "tabOrder": 13000
   },
   "visual": {
@@ -23,15 +23,33 @@
                       "Entity": "Energy measures"
                     }
                   },
-                  "Property": "Price–Gap Correlation (r)"
+                  "Property": "Energy-Intensive Margin Gap (pp)"
                 }
               },
-              "queryRef": "Energy measures.Price–Gap Correlation (r)",
-              "nativeQueryRef": "Price–Gap Correlation (r)"
+              "queryRef": "Energy measures.Energy-Intensive Margin Gap (pp)",
+              "nativeQueryRef": "Energy-Intensive Margin Gap (pp)"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "label": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "visualHeader": [
@@ -100,29 +118,38 @@
                   "Value": "true"
                 }
               }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Margin gap vs other manufacturing, 2019 → 2022–23'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Energy-intensive - other manufacturing margin change (positive = energy intensive firms did better)'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "d12d3d44cf6f932c7c51",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Energy measures"
-              }
-            },
-            "Property": "Price–Gap Correlation (r)"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "16f8006454076e0069e2",
   "position": {
-    "x": 577.95694327052161,
-    "y": 241.9354646248695,
+    "x": 578.16843944628363,
+    "y": 263.96787354617379,
     "z": 8000,
-    "height": 370.23457465320939,
-    "width": 532.74678068910657,
+    "height": 348.67398222143851,
+    "width": 532.86052085253732,
     "tabOrder": 8000
   },
   "visual": {
@@ -98,6 +98,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Median profit margin (%)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "lineChartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'linear'"
                 }
               }
             }

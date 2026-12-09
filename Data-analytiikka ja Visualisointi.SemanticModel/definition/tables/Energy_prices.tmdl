@@ -36,24 +36,16 @@ table Energy_prices
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column Half_years_with_data
-		dataType: int64
-		formatString: 0
-		lineageTag: 66d99386-5755-4b78-8619-f13b6ae307f6
-		summarizeBy: sum
-		sourceColumn: Half_years_with_data
-
-		annotation SummarizationSetBy = Automatic
-
 	partition Energy_prices = m
 		mode: import
 		source =
 				let
 				  Source = Table.Combine({Electricity_staging, Gas_staging}),
 				  #"Grouped rows" = Table.Group(Source, {"geo", "Year", "Energy_type"}, {{"Price_EUR_kWh", each List.Average([OBS_VALUE]), type nullable number}, {"Half_years_with_data", each Table.RowCount(_), Int64.Type}}),
-				  #"Renamed columns" = Table.RenameColumns(#"Grouped rows", {{"geo", "Country_ISO_Code"}})
+				  #"Renamed columns" = Table.RenameColumns(#"Grouped rows", {{"geo", "Country_ISO_Code"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed columns",{"Half_years_with_data"})
 				in
-				  #"Renamed columns"
+				  #"Removed Columns"
 
 	annotation PBI_ResultType = Table
 
