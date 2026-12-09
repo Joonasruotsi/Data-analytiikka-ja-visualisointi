@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "4595a5518711f9f3637b",
   "position": {
-    "x": 60,
-    "y": 135,
-    "z": 1000,
-    "height": 70,
-    "width": 1200,
+    "x": 80,
+    "y": 122,
+    "z": 7100,
+    "height": 50,
+    "width": 1500,
     "tabOrder": 1
   },
   "visual": {
@@ -21,7 +21,10 @@
                   {
                     "value": "How is industrial competitiveness affecting the economic situation in Europe?",
                     "textStyle": {
-                      "fontSize": "16pt"
+                      "fontSize": "18pt",
+                      "fontFamily": "Georgia",
+                      "fontStyle": "italic",
+                      "color": "#D3E0FF"
                     }
                   }
                 ]

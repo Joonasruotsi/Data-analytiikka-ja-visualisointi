@@ -217,9 +217,20 @@
               "solid": {
                 "color": {
                   "expr": {
+                    "Literal": {
+                      "Value": "'#D3E0FF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
                     "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": -0.2
+                      "ColorId": 1,
+                      "Percent": 0
                     }
                   }
                 }
@@ -309,7 +320,7 @@
                           "max": {
                             "color": {
                               "Literal": {
-                                "Value": "'#01D532'"
+                                "Value": "'#118DFF'"
                               }
                             }
                           },
@@ -368,7 +379,7 @@
                           "max": {
                             "color": {
                               "Literal": {
-                                "Value": "'#01D532'"
+                                "Value": "'#118DFF'"
                               }
                             }
                           },
@@ -427,7 +438,7 @@
                           "max": {
                             "color": {
                               "Literal": {
-                                "Value": "'#01D532'"
+                                "Value": "'#118DFF'"
                               }
                             }
                           },
@@ -486,7 +497,7 @@
                           "max": {
                             "color": {
                               "Literal": {
-                                "Value": "'#01D532'"
+                                "Value": "'#118DFF'"
                               }
                             }
                           },
@@ -526,9 +537,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 1,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#A9C1E8'"
                     }
                   }
                 }
@@ -545,6 +555,37 @@
               "expr": {
                 "Literal": {
                   "Value": "3D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

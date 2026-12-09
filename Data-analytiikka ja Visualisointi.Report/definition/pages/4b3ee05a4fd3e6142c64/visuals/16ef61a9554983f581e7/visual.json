@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "16ef61a9554983f581e7",
   "position": {
-    "x": 60,
+    "x": 80,
     "y": 250,
     "z": 2000,
-    "height": 180,
+    "height": 200,
     "width": 600,
     "tabOrder": 2
   },
@@ -21,7 +21,10 @@
                   {
                     "value": "Group 14",
                     "textStyle": {
-                      "fontSize": "16pt"
+                      "fontSize": "16pt",
+                      "fontFamily": "Arial",
+                      "color": "#12239E",
+                      "fontWeight": "bold"
                     }
                   }
                 ]
@@ -31,7 +34,9 @@
                   {
                     "value": "Joonas Ruotsi",
                     "textStyle": {
-                      "fontSize": "16pt"
+                      "fontSize": "16pt",
+                      "fontFamily": "Arial",
+                      "color": "#242424"
                     }
                   }
                 ]
@@ -41,7 +46,9 @@
                   {
                     "value": "Aaro Markkanen",
                     "textStyle": {
-                      "fontSize": "16pt"
+                      "fontSize": "16pt",
+                      "fontFamily": "Arial",
+                      "color": "#242424"
                     }
                   }
                 ]
@@ -51,7 +58,9 @@
                   {
                     "value": "Pyry Mannila",
                     "textStyle": {
-                      "fontSize": "16pt"
+                      "fontSize": "16pt",
+                      "fontFamily": "Arial",
+                      "color": "#242424"
                     }
                   }
                 ]
@@ -61,7 +70,9 @@
                   {
                     "value": "Aaro Ajalin",
                     "textStyle": {
-                      "fontSize": "16pt"
+                      "fontSize": "16pt",
+                      "fontFamily": "Arial",
+                      "color": "#242424"
                     }
                   }
                 ]

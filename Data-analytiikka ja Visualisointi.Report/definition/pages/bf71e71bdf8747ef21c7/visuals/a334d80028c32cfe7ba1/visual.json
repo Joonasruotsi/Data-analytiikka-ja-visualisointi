@@ -130,6 +130,17 @@
                   }
                 }
               }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D3E0FF'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -216,7 +227,7 @@
                           "min": {
                             "color": {
                               "Literal": {
-                                "Value": "'#FF0000'"
+                                "Value": "'#FF7171'"
                               }
                             }
                           },
@@ -230,7 +241,7 @@
                           "max": {
                             "color": {
                               "Literal": {
-                                "Value": "'#00FF00'"
+                                "Value": "'#118DFF'"
                               }
                             }
                           },
@@ -432,9 +443,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 1,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#A9C1E8'"
                     }
                   }
                 }
@@ -530,6 +540,37 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

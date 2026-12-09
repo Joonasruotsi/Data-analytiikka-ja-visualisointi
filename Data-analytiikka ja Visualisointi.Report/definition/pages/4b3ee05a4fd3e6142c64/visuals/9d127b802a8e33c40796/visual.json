@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "9d127b802a8e33c40796",
   "position": {
-    "x": 60,
-    "y": 50,
-    "z": 0,
-    "height": 92.12820575507908,
-    "width": 1200,
+    "x": 80,
+    "y": 32,
+    "z": 7000,
+    "height": 90,
+    "width": 1500,
     "tabOrder": 0
   },
   "visual": {
@@ -21,7 +21,10 @@
                   {
                     "value": "The State of European Industry",
                     "textStyle": {
-                      "fontSize": "36pt"
+                      "fontSize": "40pt",
+                      "fontFamily": "Georgia",
+                      "fontWeight": "bold",
+                      "color": "#FFFFFF"
                     }
                   }
                 ]
