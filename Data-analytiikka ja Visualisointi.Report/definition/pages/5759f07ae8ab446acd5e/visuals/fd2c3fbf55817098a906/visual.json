@@ -61,7 +61,8 @@
                 }
               },
               "queryRef": "Finance_ID.Revenue",
-              "nativeQueryRef": "Revenue(€)1"
+              "nativeQueryRef": "Revenue(€)1",
+              "format": "#,0"
             },
             {
               "field": {
@@ -75,7 +76,8 @@
                 }
               },
               "queryRef": "Finance_ID.Profit before tax(€)",
-              "nativeQueryRef": "Profit before tax(€)"
+              "nativeQueryRef": "Profit before tax(€)",
+              "format": "#,0"
             },
             {
               "field": {
@@ -119,7 +121,7 @@
                     "Entity": "Finance_ID"
                   }
                 },
-                "Property": "Revenue(€)"
+                "Property": "Profit before tax(€)"
               }
             },
             "direction": "Descending"
@@ -177,6 +179,34 @@
           },
           "selector": {
             "metadata": "NACERev 2_EN.Industry"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "90.13936203158873D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Finance_ID.Profit before tax(%)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "143.68022942898526D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Finance_ID.Profit before tax(€)"
           }
         }
       ],
@@ -523,5 +553,57 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "5f39254d2efb7fee97db",
+        "type": "Exclude",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "n",
+              "Entity": "NACERev 2_EN",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "n"
+                              }
+                            },
+                            "Property": "Industry"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "Exclude"
+      }
+    ]
   }
 }

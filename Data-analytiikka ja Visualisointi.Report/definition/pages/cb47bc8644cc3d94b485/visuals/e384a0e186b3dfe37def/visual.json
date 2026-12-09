@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "CompanyStock.Stock market cap at snapshot",
-              "nativeQueryRef": "Stock market cap at snapshot"
+              "nativeQueryRef": "Stock market cap at snapshot",
+              "format": "#,0"
             }
           ]
         },
