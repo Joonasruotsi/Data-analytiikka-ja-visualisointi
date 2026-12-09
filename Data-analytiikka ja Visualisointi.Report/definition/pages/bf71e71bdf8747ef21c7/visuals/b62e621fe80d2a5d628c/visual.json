@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "b62e621fe80d2a5d628c",
   "position": {
-    "x": 943.08967355096593,
-    "y": 622.5865423051298,
+    "x": 577.46074774676731,
+    "y": 644.32462380165623,
     "z": 7000,
-    "height": 457.73004663557623,
-    "width": 650.21612258494326,
+    "height": 401.18325632933312,
+    "width": 533.69530160174918,
     "tabOrder": 7000
   },
   "visual": {
@@ -94,8 +94,13 @@
           "properties": {
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Energy price index by region (2019 = 100)'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy measures"
+                    }
+                  },
+                  "Property": "Title Price Index"
                 }
               }
             }
@@ -133,8 +138,67 @@
             }
           }
         }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Average non-household price excl. VAT, 2019 = 100'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "dd37d527b11b9b900525",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Years"
+              }
+            },
+            "Property": "Year"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5a0e71a4a022c6f8baf0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country_Codes"
+              }
+            },
+            "Property": "Region"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8254bc75ce4bfb7597dc",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Energy measures"
+              }
+            },
+            "Property": "Energy Price Index (2019 base)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

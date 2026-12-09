@@ -37,6 +37,17 @@ table Country_Codes
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'In Energy Sample' =
+			
+			VAR Firms = CALCULATE ( [Energy-Intensive Companies 2019] )
+			VAR HasCrisisPrices = CALCULATE ( COUNTROWS ( Energy_prices ), Energy_prices[Year] = 2022 ) > 0
+			RETURN Firms >= 20 && HasCrisisPrices
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d6e22706-f5c8-4ad4-bf1e-57cc72a07687
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Country_Codes = m
 		mode: import
 		source =

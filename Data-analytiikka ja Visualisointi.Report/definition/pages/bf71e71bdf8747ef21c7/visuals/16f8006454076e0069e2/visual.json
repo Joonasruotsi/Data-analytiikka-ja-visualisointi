@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "16f8006454076e0069e2",
   "position": {
-    "x": 943.08967355096593,
-    "y": 241.29833444370416,
+    "x": 577.95694327052161,
+    "y": 241.9354646248695,
     "z": 8000,
-    "height": 342.56318544039135,
-    "width": 650.65460379244143,
+    "height": 370.23457465320939,
+    "width": 532.74678068910657,
     "tabOrder": 8000
   },
   "visual": {
@@ -83,6 +83,26 @@
             }
           }
         }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Median profit margin (%)'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -130,8 +150,67 @@
             }
           }
         }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Profit before tax ÷ revenue'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ae8465e9b4c7e6ab710f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Years"
+              }
+            },
+            "Property": "Year Label"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c7683c3b3e38d09795b8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Industry_groups"
+              }
+            },
+            "Property": "Group"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "49f511fa6bd81fb9e8ce",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Energy measures"
+              }
+            },
+            "Property": "Median Profit Margin"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

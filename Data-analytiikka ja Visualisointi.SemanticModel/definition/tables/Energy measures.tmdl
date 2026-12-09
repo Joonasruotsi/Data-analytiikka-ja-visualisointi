@@ -47,8 +47,10 @@ table 'Energy measures'
 			VAR MCrisis = CALCULATE ( [Median Profit Margin], Years[Year] IN { 2022, 2023 }, Firms )
 			RETURN
 			    IF ( NOT ISEMPTY ( Firms ), ( MCrisis - M2019 ) * 100 )
-		formatString: 0.0
+		formatString: 0.0 "pp"
 		lineageTag: e32bf567-d8ec-43c8-a0dc-0285436f8255
+
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	measure 'Energy-Intensive Margin Gap (pp)' =
 			
@@ -170,6 +172,57 @@ table 'Energy measures'
 			)
 		formatString: 0
 		lineageTag: 389642fc-a66e-4197-95ed-979e7ee0b1db
+
+	measure 'Industry Margin Gap vs Low-Intensity (pp)' =
+			
+			VAR Industry = [Margin Change 2019 to 2022-23 (pp)]
+			VAR LowIntensity =
+			    CALCULATE (
+			        [Margin Change 2019 to 2022-23 (pp)],
+			        REMOVEFILTERS ( Industry_groups ),
+			        Industry_groups[Group] = "Low-intensity"
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( Industry ) && NOT ISBLANK ( LowIntensity ), Industry - LowIntensity )
+		lineageTag: 8ea96b74-e916-4d6c-be44-54b8e4de80ef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Price–Gap Correlation (r)' =
+			
+			VAR T =
+			    FILTER (
+			        ADDCOLUMNS (
+			            VALUES ( Country_Codes[Country_name] ),
+			            "@x", [Energy Price Change 2019 to 2022-23 %],
+			            "@y", [Energy-Intensive Margin Gap (pp)]
+			        ),
+			        NOT ISBLANK ( [@x] ) && NOT ISBLANK ( [@y] )
+			    )
+			VAR MeanX = AVERAGEX ( T, [@x] )
+			VAR MeanY = AVERAGEX ( T, [@y] )
+			VAR Cov = SUMX ( T, ( [@x] - MeanX ) * ( [@y] - MeanY ) )
+			VAR SX = SQRT ( SUMX ( T, ( [@x] - MeanX ) ^ 2 ) )
+			VAR SY = SQRT ( SUMX ( T, ( [@y] - MeanY ) ^ 2 ) )
+			RETURN DIVIDE ( Cov, SX * SY )
+		lineageTag: 5c2803f3-f949-4f85-a816-a92b8aadb8b9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Selected Energy Type' =
+			
+			SELECTEDVALUE ( Energy_prices[Energy_type], "Energy" )
+		lineageTag: 492d126b-7e4b-4e53-9e6a-688fce7d6a89
+
+	measure 'Title Price Index' =
+			
+			[Selected Energy Type] & " price index by region"
+		lineageTag: 0ab2843f-03c5-4d89-ae62-720d8e89a79f
+
+	measure 'Title Price Change' =
+			
+			[Selected Energy Type] & " price change, 2019 → 2022–23"
+		lineageTag: 62723f3b-f7fc-4762-b50a-2bf4e1d576ec
 
 	partition 'Energy measures' = m
 		mode: import

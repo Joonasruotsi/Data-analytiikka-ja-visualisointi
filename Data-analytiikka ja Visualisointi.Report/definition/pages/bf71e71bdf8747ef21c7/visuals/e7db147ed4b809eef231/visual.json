@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e7db147ed4b809eef231",
   "position": {
-    "x": 909.01319120586265,
-    "y": 128.017055296469,
+    "x": 846.77412618704329,
+    "y": 122.18962859841893,
     "z": 4000,
-    "height": 109.45399419306766,
-    "width": 319.9424445643516,
+    "height": 118.52393974046637,
+    "width": 467.98627753194455,
     "tabOrder": 4000
   },
   "visual": {
@@ -64,8 +64,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Energy price change, 2019 → 2022–23'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Energy measures"
+                    }
+                  },
+                  "Property": "Title Price Change"
                 }
               }
             },
@@ -85,7 +90,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Average across selected countries'"
+                  "Value": "'Average non-household price, excl. VAT'"
                 }
               }
             }
@@ -159,5 +164,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a984d1c54c7958087a09",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Energy measures"
+              }
+            },
+            "Property": "Energy Price Change 2019 to 2022-23 %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

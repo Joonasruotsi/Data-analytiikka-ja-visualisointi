@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d474ebb26ce10cb968ae",
   "position": {
-    "x": 10.524422518564197,
-    "y": 0,
+    "x": 20.667016235147464,
+    "y": 14.588482048339385,
     "z": 0,
-    "height": 41.04524782240037,
-    "width": 758.81086358847858,
+    "height": 113.06073587463024,
+    "width": 1142.7644271199185,
     "tabOrder": 0
   },
   "visual": {
@@ -21,7 +21,8 @@
                   {
                     "value": "Energy price shock and profitability of energy-intensive industry",
                     "textStyle": {
-                      "fontSize": "20pt"
+                      "fontWeight": "bold",
+                      "fontSize": "28pt"
                     }
                   }
                 ]

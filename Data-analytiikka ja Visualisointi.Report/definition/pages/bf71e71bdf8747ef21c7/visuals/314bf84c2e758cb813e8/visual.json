@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "314bf84c2e758cb813e8",
   "position": {
-    "x": 0,
-    "y": 241.29833444370416,
+    "x": 1111.1560493485165,
+    "y": 241.92566063496147,
     "z": 10000,
-    "height": 839.01825449700186,
-    "width": 943.08967355096593,
+    "height": 803.58221949602785,
+    "width": 806.01363317075106,
     "tabOrder": 10000
   },
   "visual": {
@@ -176,6 +176,26 @@
                   "Value": "true"
                 }
               }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Margin gap vs other manufacturing (pp)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Energy price increase, 2019 → 2022–23 (%)'"
+                }
+              }
             }
           }
         }
@@ -201,7 +221,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dashed line = trend. Below the zero line, energy-intensive firms lost more margin than other manufacturing'"
                 }
               }
             }
@@ -239,6 +266,26 @@
             }
           }
         }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
@@ -246,7 +293,21 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "6825b8da31c6fa0a9039",
+        "name": "b12108c87f6fae7134f4",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country_Codes"
+              }
+            },
+            "Property": "Country_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "2946590fc096f09805ad",
         "field": {
           "Measure": {
             "Expression": {
@@ -257,41 +318,35 @@
             "Property": "Energy-Intensive Companies 2019"
           }
         },
-        "type": "Advanced",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "e",
-              "Entity": "Energy measures",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "Comparison": {
-                  "ComparisonKind": 2,
-                  "Left": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Source": "e"
-                        }
-                      },
-                      "Property": "Energy-Intensive Companies 2019"
-                    }
-                  },
-                  "Right": {
-                    "Literal": {
-                      "Value": "20L"
-                    }
-                  }
-                }
+        "type": "Advanced"
+      },
+      {
+        "name": "449593b5e8aae00b8b19",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Energy measures"
               }
-            }
-          ]
-        }
+            },
+            "Property": "Energy Price Change 2019 to 2022-23 %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9e627a11b1fc613e3509",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Energy measures"
+              }
+            },
+            "Property": "Energy-Intensive Margin Gap (pp)"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

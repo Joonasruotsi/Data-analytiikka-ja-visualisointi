@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "a57b7fc704cb1065cd26",
   "position": {
-    "x": 769.02331778814118,
+    "x": 1197.4712348011913,
     "y": 0,
     "z": 1000,
-    "height": 106.83437708194536,
-    "width": 129.85902731512323,
+    "height": 120.35497689879993,
+    "width": 186.00314611632717,
     "tabOrder": 1000
   },
   "visual": {
@@ -81,7 +81,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Gas'"
+                                "Value": "'Electricity'"
                               }
                             }
                           ]
@@ -102,6 +102,19 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -148,8 +161,46 @@
             }
           }
         }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Energy type'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "9caa3ac1254f2f3cb0bb",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Energy_prices"
+              }
+            },
+            "Property": "Energy_type"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

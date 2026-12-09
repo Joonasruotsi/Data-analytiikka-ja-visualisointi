@@ -105,6 +105,21 @@ table Industry_groups
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Industry Name' =
+			
+			SWITCH (
+			    Industry_groups[Eurostat_code],
+			    "C17", "Paper (C17)",
+			    "C20", "Chemicals (C20)",
+			    "C23", "Non-metallic minerals (C23)",
+			    "C24", "Basic metals (C24)",
+			    Industry_groups[Eurostat_code]
+			)
+		lineageTag: 8890ca1f-d132-4615-887b-407abf28b464
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Industry_groups = m
 		mode: import
 		source =

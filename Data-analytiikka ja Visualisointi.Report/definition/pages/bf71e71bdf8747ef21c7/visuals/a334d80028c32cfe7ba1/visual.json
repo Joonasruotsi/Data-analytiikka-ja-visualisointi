@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "a334d80028c32cfe7ba1",
   "position": {
-    "x": 1593.3057961359093,
-    "y": 241.29833444370416,
+    "x": 0,
+    "y": 122.18962859841893,
     "z": 11000,
-    "height": 839.01825449700186,
-    "width": 326.95003331112588,
+    "height": 923.75359220404721,
+    "width": 577.95694327052161,
     "tabOrder": 11000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "Industry_groups"
                     }
                   },
-                  "Property": "Eurostat_code"
+                  "Property": "Industry Name"
                 }
               },
-              "queryRef": "Industry_groups.Eurostat_code",
-              "nativeQueryRef": "Eurostat_code",
+              "queryRef": "Industry_groups.Industry Name",
+              "nativeQueryRef": "Industry Name",
               "active": true
             }
           ]
@@ -61,17 +61,109 @@
                       "Entity": "Energy measures"
                     }
                   },
-                  "Property": "Margin Change 2019 to 2022-23 (pp)"
+                  "Property": "Industry Margin Gap vs Low-Intensity (pp)"
                 }
               },
-              "queryRef": "Energy measures.Margin Change 2019 to 2022-23 (pp)",
-              "nativeQueryRef": "Margin Change 2019 to 2022-23 (pp)"
+              "queryRef": "Energy measures.Industry Margin Gap vs Low-Intensity (pp)",
+              "nativeQueryRef": "Industry Margin Gap vs Low-Intensity (pp)"
             }
           ]
         }
       }
     },
     "objects": {
+      "blankRows": [
+        {
+          "properties": {
+            "showBlankRows": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showExpandCollapseButtons": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "showExpandCollapseButtons": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "rowSubtotalsLabel": {
+              "expr": {
+                "Literal": {
+                  "Value": "'All countries'"
+                }
+              }
+            },
+            "columnSubtotalsLabel": {
+              "expr": {
+                "Literal": {
+                  "Value": "'All energy-intensive'"
+                }
+              }
+            },
+            "rowSubtotalsPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            }
+          }
+        }
+      ],
       "values": [
         {
           "properties": {
@@ -87,7 +179,7 @@
                               "Entity": "Energy measures"
                             }
                           },
-                          "Property": "Margin Change 2019 to 2022-23 (pp)"
+                          "Property": "Industry Margin Gap vs Low-Intensity (pp)"
                         }
                       },
                       "FillRule": {
@@ -136,7 +228,149 @@
                 }
               }
             ],
-            "metadata": "Energy measures.Margin Change 2019 to 2022-23 (pp)"
+            "metadata": "Energy measures.Industry Margin Gap vs Low-Intensity (pp)"
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.89752657226303D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Industry_groups"
+                          }
+                        },
+                        "Property": "Industry Name"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Basic metals (C24)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "73.75414120860356D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Industry_groups"
+                          }
+                        },
+                        "Property": "Industry Name"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Chemicals (C20)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "99.3939322782135D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Industry_groups"
+                          }
+                        },
+                        "Property": "Industry Name"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Non-metallic minerals (C23)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "84.6926577483047D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "total": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Industry_groups"
+                        }
+                      },
+                      "Property": "Industry Name"
+                    }
+                  }
+                ]
+              }
+            ]
           }
         }
       ]
@@ -188,6 +422,85 @@
               "expr": {
                 "Literal": {
                   "Value": "3D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Margin gap by country and industry'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "actionButtonSection": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Energy-intensive vs other manufacturing, 2019 → 2022–23 (pp)'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -254,7 +567,21 @@
         "howCreated": "User"
       },
       {
-        "name": "ce688ba6c5e68f4f5b93",
+        "name": "3dba38d43e68c5aa64a4",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country_Codes"
+              }
+            },
+            "Property": "Country_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "326ac80c128cf1758bcb",
         "field": {
           "Measure": {
             "Expression": {
@@ -262,45 +589,24 @@
                 "Entity": "Energy measures"
               }
             },
-            "Property": "Energy-Intensive Companies 2019"
+            "Property": "Industry Margin Gap vs Low-Intensity (pp)"
           }
         },
-        "type": "Advanced",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "e",
-              "Entity": "Energy measures",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "Comparison": {
-                  "ComparisonKind": 2,
-                  "Left": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Source": "e"
-                        }
-                      },
-                      "Property": "Energy-Intensive Companies 2019"
-                    }
-                  },
-                  "Right": {
-                    "Literal": {
-                      "Value": "20L"
-                    }
-                  }
-                }
+        "type": "Advanced"
+      },
+      {
+        "name": "6eabd967c446f1d26277",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Industry_groups"
               }
-            }
-          ]
+            },
+            "Property": "Industry Name"
+          }
         },
-        "howCreated": "User"
+        "type": "Categorical"
       }
     ]
   }

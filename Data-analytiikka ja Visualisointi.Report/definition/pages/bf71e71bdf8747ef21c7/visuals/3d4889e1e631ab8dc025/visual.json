@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "3d4889e1e631ab8dc025",
   "position": {
-    "x": 1550.940439706862,
-    "y": 128.017055296469,
+    "x": 432.79163410073511,
+    "y": 329.45655292499782,
     "z": 6000,
-    "height": 109.45399419306766,
-    "width": 369.40723040160333,
+    "height": 120.35497689879993,
+    "width": 404.83037684141794,
     "tabOrder": 6000
   },
   "visual": {
@@ -65,7 +65,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Margin gap vs. low-intensity firms'"
+                  "Value": "'Margin gap vs other manufacturing'"
                 }
               }
             }
@@ -78,7 +78,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'negative = energy-intensive firms lost more margin'"
+                  "Value": "'Positive = energy-intensive firms did better on average'"
                 }
               }
             }
@@ -126,5 +126,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3b128fc870193eea8fde",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Energy measures"
+              }
+            },
+            "Property": "Energy-Intensive Margin Gap (pp)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }
