@@ -58,7 +58,7 @@ table 'Energy measures'
 			VAR LowIntensity = CALCULATE ( [Margin Change 2019 to 2022-23 (pp)], Industry_groups[Group] = "Low-intensity" )
 			RETURN
 			    IF ( NOT ISBLANK ( Intensive ) && NOT ISBLANK ( LowIntensity ), Intensive - LowIntensity )
-		formatString: """0,0 """"pp"""""""
+		formatString: 0.0 ""pp"
 		lineageTag: 88c0a03a-4b95-4861-add2-b54a1795be30
 
 		annotation PBI_FormatHint = {"isCustom":true}
