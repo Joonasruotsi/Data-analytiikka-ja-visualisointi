@@ -6,7 +6,8 @@
     "y": 288,
     "z": 3000,
     "height": 245,
-    "width": 540
+    "width": 540,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "pageNavigator",

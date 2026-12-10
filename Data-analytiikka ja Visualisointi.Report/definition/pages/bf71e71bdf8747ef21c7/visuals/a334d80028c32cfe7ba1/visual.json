@@ -635,48 +635,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "3dba38d43e68c5aa64a4",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Country_Codes"
-              }
-            },
-            "Property": "Country_name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "326ac80c128cf1758bcb",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Energy measures"
-              }
-            },
-            "Property": "Industry Margin Gap vs Low-Intensity (pp)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "6eabd967c446f1d26277",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Industry_groups"
-              }
-            },
-            "Property": "Industry Name"
-          }
-        },
-        "type": "Categorical"
       }
     ]
   }

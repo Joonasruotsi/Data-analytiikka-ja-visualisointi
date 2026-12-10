@@ -7,7 +7,7 @@
     "z": 0,
     "height": 200,
     "width": 1920,
-    "tabOrder": 3
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "textbox",
@@ -28,7 +28,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "background": [
         {
@@ -61,6 +60,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

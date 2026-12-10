@@ -4,10 +4,10 @@
   "position": {
     "x": 0,
     "y": 51.111111111111107,
-    "z": 4002,
+    "z": 6000,
     "height": 84.009466210886146,
     "width": 232.64159873783854,
-    "tabOrder": 4002
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -39,28 +39,5 @@
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "a960036027c7db55f65e",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "GDP_growth_rate_2015-2025"
-                  }
-                },
-                "Property": "GDP_Growth(%)"
-              }
-            },
-            "Function": 1
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

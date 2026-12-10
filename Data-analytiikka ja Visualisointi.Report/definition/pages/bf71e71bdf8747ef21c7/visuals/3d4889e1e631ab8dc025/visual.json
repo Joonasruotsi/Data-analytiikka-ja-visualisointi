@@ -157,23 +157,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "3b128fc870193eea8fde",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Energy measures"
-              }
-            },
-            "Property": "Energy-Intensive Margin Gap (pp)"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

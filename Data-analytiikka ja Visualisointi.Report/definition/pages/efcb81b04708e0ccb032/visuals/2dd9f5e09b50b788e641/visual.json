@@ -484,14 +484,14 @@
             "autoZoom": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
             "selectionZoom": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -647,56 +647,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "62aeaf7fdb0f56a183af",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Country_Codes"
-              }
-            },
-            "Property": "Country_ISO_Code"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "e91bddff6ca2796c9bad",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "GDP_2015-2026"
-              }
-            },
-            "Property": "GDP group"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "0648eba1a9e87fd3f685",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "GDP_2015-2026"
-                  }
-                },
-                "Property": "Year"
-              }
-            },
-            "Function": 0
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

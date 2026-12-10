@@ -213,20 +213,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "d04a8b9f4d2293422bfc",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Energy measures"
-              }
-            },
-            "Property": "Margin Change 2019 to 2022-23 (pp)"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

@@ -81,7 +81,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Electricity'"
+                                "Value": "'Gas'"
                               }
                             }
                           ]
@@ -212,23 +212,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "9caa3ac1254f2f3cb0bb",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Energy_prices"
-              }
-            },
-            "Property": "Energy_type"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }
