@@ -53,7 +53,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Eurostat. 2026. Electricity prices for non-household consumers – bi-annual data (from 2007 onwards) (nrg_pc_205). Luxembourg: Eurostat. Cited [date]. Available at ",
+                    "value": "Eurostat. 2026. Electricity prices for non-household consumers – bi-annual data (from 2007 onwards) (nrg_pc_205). Luxembourg: Eurostat. Cited [17.11.]. Available at ",
                     "textStyle": {
                       "color": "#424242"
                     }
@@ -85,7 +85,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Eurostat. 2026. Gas prices for non-household consumers – bi-annual data (from 2007 onwards) (nrg_pc_203). Luxembourg: Eurostat. Cited [date]. Available at ",
+                    "value": "Eurostat. 2026. Gas prices for non-household consumers – bi-annual data (from 2007 onwards) (nrg_pc_203). Luxembourg: Eurostat. Cited [17.11.]. Available at ",
                     "textStyle": {
                       "color": "#424242"
                     }
@@ -117,7 +117,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Eurostat. 2026. Key indicators of physical energy flow accounts by NACE Rev. 2 activity (env_ac_pefa04). Luxembourg: Eurostat. Cited [date]. Available at ",
+                    "value": "Eurostat. 2026. Key indicators of physical energy flow accounts by NACE Rev. 2 activity (env_ac_pefa04). Luxembourg: Eurostat. Cited [17.11.]. Available at ",
                     "textStyle": {
                       "color": "#424242"
                     }
@@ -149,7 +149,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Eurostat. 2026. National accounts aggregates by industry (up to NACE A*64) (nama_10_a64). Luxembourg: Eurostat. Cited [date]. Available at ",
+                    "value": "Eurostat. 2026. National accounts aggregates by industry (up to NACE A*64) (nama_10_a64). Luxembourg: Eurostat. Cited [17.11.]. Available at ",
                     "textStyle": {
                       "color": "#424242"
                     }
@@ -213,7 +213,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "[Yahoo Finance or Euronext]. 2026. [Name of the stock data, for example historical share prices of selected companies]. [Place]: [Publisher]. Cited [date]. Available at [URL]",
+                    "value": "[Orbis]. 2026. [Query from Orbis]. [Orbis]. Cited [30.10.].",
                     "textStyle": {
                       "color": "#424242"
                     }
@@ -240,7 +240,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "[OECD or Eurostat]. 2026. [Name of the GDP dataset]. [Paris: OECD or Luxembourg: Eurostat]. Cited [date]. Available at [URL]",
+                    "value": "[Orbis database]. 2026. [Query from Orbis]. [Orbis]. Cited [30.10.]. ",
                     "textStyle": {
                       "color": "#424242"
                     }
@@ -250,7 +250,7 @@
               {
                 "textRuns": [
                   {
-                    "value": " Use: GDP and GDP growth (GDP_2015-2026, GDP_growth_rate_2015-2025, Europe overview).",
+                    "value": "Use: GDP and GDP growth (GDP_2015-2026, GDP_growth_rate_2015-2025, Europe overview).",
                     "textStyle": {
                       "color": "#424242"
                     }
@@ -267,17 +267,22 @@
               {
                 "textRuns": [
                   {
-                    "value": "[Publisher]. 2026. [Name of the population dataset]. [Place]: [Publisher]. Cited [date]. Available at [URL]",
+                    "value": "[Claude]. 2026. World population. World bank: [Data world bank]. Cited [17.11.]. Available at ",
                     "textStyle": {
                       "color": "#424242"
                     }
+                  },
+                  {
+                    "value": "https://raw.githubusercontent.com/datasets/population/main/data/population.csv",
+                    "textStyle": {},
+                    "url": "https://raw.githubusercontent.com/datasets/population/main/data/population.csv"
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": " Use: population (european_population_2015_2025, [page]).",
+                    "value": " Use: population (european_population_2015_2025, Europe overview).",
                     "textStyle": {
                       "color": "#424242"
                     }

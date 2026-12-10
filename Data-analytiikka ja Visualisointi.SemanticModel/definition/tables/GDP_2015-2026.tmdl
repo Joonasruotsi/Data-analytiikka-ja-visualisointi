@@ -21,15 +21,51 @@ table GDP_2015-2026
 
 	measure 'GDP per capita (EUR)' =
 			
-			VAR _year = MAX ( 'GDP_2015-2026'[Year] )
-			RETURN
-			    DIVIDE (
-			        CALCULATE ( SUM ( 'GDP_2015-2026'[GDP_eur] ),        'GDP_2015-2026'[Year] = _year ),
-			        CALCULATE ( SUM ( 'european_population_2015_2025'[population] ), european_population_2015_2025[year] = _year )
+			VAR _year =
+			    MIN (
+			        MAX ( 'GDP_2015-2026'[Year] ),
+			        CALCULATE ( MAX ( 'european_population_2015_2025'[year] ), ALL ( 'european_population_2015_2025' ) )
 			    )
+			VAR _gdpCountries =
+			    CALCULATETABLE (
+			        VALUES ( 'GDP_2015-2026'[Country_name] ),
+			        'GDP_2015-2026'[Year] = _year,
+			        KEEPFILTERS ( 'GDP_2015-2026'[GDP group] <> "No data" ),
+			        NOT ISBLANK ( 'GDP_2015-2026'[GDP_eur] )
+			    )
+			VAR _popCountries =
+			    CALCULATETABLE (
+			        VALUES ( 'european_population_2015_2025'[country] ),
+			        'european_population_2015_2025'[year] = _year,
+			        NOT ISBLANK ( 'european_population_2015_2025'[population] )
+			    )
+			VAR _countries = INTERSECT ( _gdpCountries, _popCountries )
+			VAR _gdp =
+			    CALCULATE (
+			        SUM ( 'GDP_2015-2026'[GDP_eur] ),
+			        'GDP_2015-2026'[Year] = _year,
+			        TREATAS ( _countries, 'GDP_2015-2026'[Country_name] )
+			    )
+			VAR _pop =
+			    CALCULATE (
+			        SUM ( 'european_population_2015_2025'[population] ),
+			        'european_population_2015_2025'[year] = _year,
+			        TREATAS ( _countries, 'european_population_2015_2025'[country] )
+			    )
+			RETURN
+			    DIVIDE ( _gdp, _pop )
 		lineageTag: 5c8e0c62-2854-4cbb-ba7b-8d538130d68c
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'GDP Total' =
+			
+			CALCULATE (
+			    SUM ( 'GDP_2015-2026'[GDP_eur] ),
+			    KEEPFILTERS ( 'GDP_2015-2026'[GDP group] <> "No data" )
+			)
+		formatString: 0
+		lineageTag: 81ac9883-b101-49f1-8868-679303ffae6e
 
 	column Country_name
 		dataType: string

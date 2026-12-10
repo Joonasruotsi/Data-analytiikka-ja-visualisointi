@@ -17,22 +17,17 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "GDP_2015-2026"
-                        }
-                      },
-                      "Property": "GDP_eur"
+                    "SourceRef": {
+                      "Entity": "GDP_2015-2026"
                     }
                   },
-                  "Function": 0
+                  "Property": "GDP Total"
                 }
               },
-              "queryRef": "Sum(GDP_2015-2026.GDP_eur)",
-              "nativeQueryRef": "Sum of GDP_eur"
+              "queryRef": "GDP_2015-2026.GDP Total",
+              "nativeQueryRef": "GDP Total"
             }
           ]
         }
@@ -197,28 +192,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "1f2622eab0d259be989a",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "GDP_2015-2026"
-                  }
-                },
-                "Property": "GDP_eur"
-              }
-            },
-            "Function": 0
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
